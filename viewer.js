@@ -53,7 +53,7 @@ function setHash(state) {
   const qs = new URLSearchParams();
   qs.set("p", String(state.page));
   qs.set("mode", state.mode);
-  if (state.mode === "memorize" && state.fs != null) qs.set("fs", String(clampFontSizePx(state.fs)));
+  if ((state.mode === "memorize" || state.mode === "single") && state.fs != null) qs.set("fs", String(clampFontSizePx(state.fs)));
   if (state.mode === "memorize" && state.dim != null) qs.set("d", String(clampDimLevel(state.dim)));
   const next = `#${qs.toString()}`;
   if (location.hash !== next) location.hash = next;
@@ -352,6 +352,16 @@ async function main() {
       if (dimRange) dimRange.value = String(clampDimLevel(dimLevel));
       if (dimValue) dimValue.textContent = `${clampDimLevel(dimLevel)}%`;
 
+    } else if (mode === "single") {
+      document.body.classList.remove("memorize-mode");
+      fontSizeWrap.classList.add("visible");
+      dimWrap.classList.remove("visible");
+      if (dimValue) dimValue.textContent = "";
+      const fs = next.fs != null ? clampFontSizePx(next.fs) : getStoredFontSize();
+      fontSize.value = String(fs);
+      fontSizeValue.textContent = `${fs}px`;
+      setMushafFontSize(fs);
+
     } else {
       document.body.classList.remove("memorize-mode");
       fontSizeWrap.classList.remove("visible");
@@ -370,7 +380,8 @@ async function main() {
     const cur = getState();
     const next = { ...cur, ...partial };
     next.page = normalizePageForMode(next.mode, clampPage(next.page));
-    if (next.mode !== "memorize") { next.fs = null; next.dim = null; }
+    if (next.mode === "spread") { next.fs = null; next.dim = null; }
+    else if (next.mode === "single") { next.dim = null; }
     setHash(next);
   }
 
@@ -393,7 +404,7 @@ async function main() {
   modeSelect.addEventListener("change", () => {
     const cur = getState();
     const nextMode = modeSelect.value;
-    const fs = nextMode === "memorize" ? getStoredFontSize() : null;
+    const fs = (nextMode === "memorize" || nextMode === "single") ? getStoredFontSize() : null;
     const dim = nextMode === "memorize" ? getStoredDimLevel() : null;
     update({ mode: nextMode, page: cur.page, fs, dim });
   });
@@ -404,7 +415,7 @@ async function main() {
     fontSizeValue.textContent = `${fs}px`;
     setStoredFontSize(fs);
     setMushafFontSize(fs);
-    if (cur.mode === "memorize") {
+    if (cur.mode === "memorize" || cur.mode === "single") {
       const dim = dimRange ? clampDimLevel(Number(dimRange.value)) : getStoredDimLevel();
       setHash({ page: cur.page, mode: cur.mode, fs, dim });
     }

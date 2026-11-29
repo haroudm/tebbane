@@ -145,7 +145,7 @@
 
       .page {
         flex: 0 0 auto;
-        width: min(520px, 92vw);
+        width: min(520px, calc(100vw - 110px));
         background: var(--panel);
         border: 1px solid var(--border);
         border-radius: 14px;
@@ -169,7 +169,7 @@
 
       .page .mushaf {
         font-family: arab;
-        font-size: 2vw;
+        font-size: 28px;
         line-height: 1.55;
         text-align: right;
         direction: rtl;
@@ -177,12 +177,6 @@
         padding: 10px 10px;
         border-radius: 10px;
         overflow: hidden;
-      }
-
-      @media (min-width: 900px) {
-        .page .mushaf {
-          font-size: 20px;
-        }
       }
 
       .status {
@@ -194,9 +188,9 @@
 
       .side-spacer {
         flex: 0 0 auto;
-        width: 2cm;
-        min-width: 40px;
-        max-width: 76px;
+        width: 40px;
+        min-width: 0;
+        max-width: 40px;
         align-self: stretch;
         min-height: 260px;
         background: #f2efe8;
@@ -228,6 +222,10 @@
         width: 100%;
         max-width: 100%;
         flex: 1 1 auto;
+      }
+
+      body.memorize-mode .side-spacer {
+        display: none;
       }
     </style>
   </head>

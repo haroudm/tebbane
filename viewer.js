@@ -171,7 +171,7 @@ function surahLabel(obj) {
   const name = obj?.sura_name_en ? String(obj.sura_name_en) : "";
   const no = obj?.sura_no ? Number(obj.sura_no) : null;
   const link = (no >= 1 && no <= 114)
-    ? ` <a href="tafseer/${no}.html" title="التفسير" style="color:#1a0dab;">التفسير</a>`
+    ? ` <a href="tafseer/${no}" title="التفسير" style="color:#1a0dab;">التفسير</a>`
     : "";
   return escapeHtml(name) + link;
 }
@@ -333,7 +333,7 @@ async function main() {
     if (suraNo != null) suraSelect.value = String(suraNo);
     if (tafseerLink) {
       if (suraNo != null) {
-        tafseerLink.href = `tafseer/${suraNo}.html`;
+        tafseerLink.href = `tafseer/${suraNo}`;
         tafseerLink.style.display = "";
       } else {
         tafseerLink.style.display = "none";

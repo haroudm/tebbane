@@ -1,0 +1,16 @@
+# 1. Initialiser Git (si ce n'est pas déjà fait)
+git init -b main
+
+# 2. Définir l'auteur local pour ce dépôt
+git config user.name "haroudm"
+git config user.email "haroudm@gmail.com"
+
+# 3. Ajouter les fichiers et faire le premier commit
+git add .
+git commit -m "Initial commit"
+
+# 4. Lier le dépôt distant en utilisant ton alias SSH
+git remote add origin git@github-haroudm:haroudm/tebbane.git
+
+# 5. Pousser vers GitHub
+git push -u origin main

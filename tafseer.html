@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>التفسير — موقع الشيخ العربي التبّان رحمه الله</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #faf6ee;
+        --card: #ffffff;
+        --ink: #3a3528;
+        --green: #1e6b52;
+        --green-dark: #15533f;
+        --gold: #b48a3f;
+        --border: #e7dcc3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 50% 0%, #f3ead5 0%, var(--cream) 46%);
+        color: var(--ink);
+        font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+        line-height: 2;
+      }
+
+      .frame {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 4rem;
+      }
+
+      nav.top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 1.4rem;
+      }
+
+      nav.top a {
+        color: var(--green-dark);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      nav.top a:hover {
+        color: var(--gold);
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 1.6rem;
+      }
+
+      .basmala {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--green);
+      }
+
+      h1 {
+        margin: 0.6rem 0 0;
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 700;
+        color: var(--green-dark);
+        line-height: 1.5;
+      }
+
+      .section-title {
+        margin: 1.4rem 0 1rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .section-title::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .topics {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 0.7rem;
+      }
+
+      .card {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 0.75rem 1rem;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        text-decoration: none;
+        color: var(--ink);
+        box-shadow: 0 1px 2px rgba(90, 70, 30, 0.04);
+        transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      }
+
+      a.card:hover {
+        transform: translateY(-2px);
+        border-color: var(--gold);
+        box-shadow: 0 8px 22px rgba(90, 70, 30, 0.1);
+      }
+
+      .card .dot {
+        flex: 0 0 auto;
+        width: 2rem;
+        height: 2rem;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--green);
+        color: #fff;
+        font-size: 0.8rem;
+      }
+
+      .card .label {
+        font-size: 1.02rem;
+        font-weight: 600;
+      }
+
+      .card .hint {
+        margin-inline-start: auto;
+        font-size: 0.75rem;
+        color: #a89a7d;
+      }
+
+      footer {
+        margin-top: 3rem;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #a89a7d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <nav class="top">
+        <a href="./">→ الرئيسية</a>
+        <a href="mushaf">مصحف ورش ←</a>
+      </nav>
+
+      <header>
+        <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <h1>التفسير</h1>
+      </header>
+
+      <div class="section-title">سور القرآن الكريم</div>
+      <div class="topics">
+        <a class="card surah" href="tafseer/1"><span class="dot">١</span><span class="label">الفاتحة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/2"><span class="dot">٢</span><span class="label">البقرة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/3"><span class="dot">٣</span><span class="label">آل عمران</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/4"><span class="dot">٤</span><span class="label">النساء</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/5"><span class="dot">٥</span><span class="label">المائدة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/6"><span class="dot">٦</span><span class="label">الأنعام</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/7"><span class="dot">٧</span><span class="label">الأعراف</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/8"><span class="dot">٨</span><span class="label">الأنفال</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/9"><span class="dot">٩</span><span class="label">التوبة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/10"><span class="dot">١٠</span><span class="label">يونس</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/11"><span class="dot">١١</span><span class="label">هود</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/12"><span class="dot">١٢</span><span class="label">يوسف</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/13"><span class="dot">١٣</span><span class="label">الرعد</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/14"><span class="dot">١٤</span><span class="label">ابراهيم</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/15"><span class="dot">١٥</span><span class="label">الحجر</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/16"><span class="dot">١٦</span><span class="label">النحل</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/17"><span class="dot">١٧</span><span class="label">الإسراء</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/18"><span class="dot">١٨</span><span class="label">الكهف</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/19"><span class="dot">١٩</span><span class="label">مريم</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/20"><span class="dot">٢٠</span><span class="label">طه</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/21"><span class="dot">٢١</span><span class="label">الأنبياء</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/22"><span class="dot">٢٢</span><span class="label">الحج</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/23"><span class="dot">٢٣</span><span class="label">المؤمنون</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/24"><span class="dot">٢٤</span><span class="label">النور</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/25"><span class="dot">٢٥</span><span class="label">الفرقان</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/26"><span class="dot">٢٦</span><span class="label">الشعراء</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/27"><span class="dot">٢٧</span><span class="label">النمل</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/28"><span class="dot">٢٨</span><span class="label">القصص</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/29"><span class="dot">٢٩</span><span class="label">العنكبوت</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/30"><span class="dot">٣٠</span><span class="label">الروم</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/31"><span class="dot">٣١</span><span class="label">لقمان</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/32"><span class="dot">٣٢</span><span class="label">السجدة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/33"><span class="dot">٣٣</span><span class="label">الأحزاب</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/34"><span class="dot">٣٤</span><span class="label">سبإ</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/35"><span class="dot">٣٥</span><span class="label">فاطر</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/36"><span class="dot">٣٦</span><span class="label">يس</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/37"><span class="dot">٣٧</span><span class="label">الصافات</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/38"><span class="dot">٣٨</span><span class="label">ص</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/39"><span class="dot">٣٩</span><span class="label">الزمر</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/40"><span class="dot">٤٠</span><span class="label">غافر</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/41"><span class="dot">٤١</span><span class="label">فصلت</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/42"><span class="dot">٤٢</span><span class="label">الشورى</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/43"><span class="dot">٤٣</span><span class="label">الزخرف</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/44"><span class="dot">٤٤</span><span class="label">الدخان</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/45"><span class="dot">٤٥</span><span class="label">الجاثية</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/46"><span class="dot">٤٦</span><span class="label">الأحقاف</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/47"><span class="dot">٤٧</span><span class="label">محمد</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/48"><span class="dot">٤٨</span><span class="label">الفتح</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/49"><span class="dot">٤٩</span><span class="label">الحجرات</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/50"><span class="dot">٥٠</span><span class="label">ق</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/51"><span class="dot">٥١</span><span class="label">الذاريات</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/52"><span class="dot">٥٢</span><span class="label">الطور</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/53"><span class="dot">٥٣</span><span class="label">النجم</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/54"><span class="dot">٥٤</span><span class="label">القمر</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/55"><span class="dot">٥٥</span><span class="label">الرحمن</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/56"><span class="dot">٥٦</span><span class="label">الواقعة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/57"><span class="dot">٥٧</span><span class="label">الحديد</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/58"><span class="dot">٥٨</span><span class="label">المجادلة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/59"><span class="dot">٥٩</span><span class="label">الحشر</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/60"><span class="dot">٦٠</span><span class="label">الممتحنة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/61"><span class="dot">٦١</span><span class="label">الصف</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/62"><span class="dot">٦٢</span><span class="label">الجمعة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/63"><span class="dot">٦٣</span><span class="label">المنافقون</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/64"><span class="dot">٦٤</span><span class="label">التغابن</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/65"><span class="dot">٦٥</span><span class="label">الطلاق</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/66"><span class="dot">٦٦</span><span class="label">التحريم</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/67"><span class="dot">٦٧</span><span class="label">الملك</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/68"><span class="dot">٦٨</span><span class="label">القلم</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/69"><span class="dot">٦٩</span><span class="label">الحاقة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/70"><span class="dot">٧٠</span><span class="label">المعارج</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/71"><span class="dot">٧١</span><span class="label">نوح</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/72"><span class="dot">٧٢</span><span class="label">الجن</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/73"><span class="dot">٧٣</span><span class="label">المزمل</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/74"><span class="dot">٧٤</span><span class="label">المدثر</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/75"><span class="dot">٧٥</span><span class="label">القيامة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/76"><span class="dot">٧٦</span><span class="label">الانسان</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/77"><span class="dot">٧٧</span><span class="label">المرسلات</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/78"><span class="dot">٧٨</span><span class="label">النبإ</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/79"><span class="dot">٧٩</span><span class="label">النازعات</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/80"><span class="dot">٨٠</span><span class="label">عبس</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/81"><span class="dot">٨١</span><span class="label">التكوير</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/82"><span class="dot">٨٢</span><span class="label">الإنفطار</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/83"><span class="dot">٨٣</span><span class="label">المطففين</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/84"><span class="dot">٨٤</span><span class="label">الإنشقاق</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/85"><span class="dot">٨٥</span><span class="label">البروج</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/86"><span class="dot">٨٦</span><span class="label">الطارق</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/87"><span class="dot">٨٧</span><span class="label">الأعلى</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/88"><span class="dot">٨٨</span><span class="label">الغاشية</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/89"><span class="dot">٨٩</span><span class="label">الفجر</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/90"><span class="dot">٩٠</span><span class="label">البلد</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/91"><span class="dot">٩١</span><span class="label">الشمس</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/92"><span class="dot">٩٢</span><span class="label">الليل</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/93"><span class="dot">٩٣</span><span class="label">الضحى</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/94"><span class="dot">٩٤</span><span class="label">الشرح</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/95"><span class="dot">٩٥</span><span class="label">التين</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/96"><span class="dot">٩٦</span><span class="label">العلق</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/97"><span class="dot">٩٧</span><span class="label">القدر</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/98"><span class="dot">٩٨</span><span class="label">البينة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/99"><span class="dot">٩٩</span><span class="label">الزلزلة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/100"><span class="dot">١٠٠</span><span class="label">العاديات</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/101"><span class="dot">١٠١</span><span class="label">القارعة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/102"><span class="dot">١٠٢</span><span class="label">التكاثر</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/103"><span class="dot">١٠٣</span><span class="label">العصر</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/104"><span class="dot">١٠٤</span><span class="label">الهمزة</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/105"><span class="dot">١٠٥</span><span class="label">الفيل</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/106"><span class="dot">١٠٦</span><span class="label">قريش</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/107"><span class="dot">١٠٧</span><span class="label">الماعون</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/108"><span class="dot">١٠٨</span><span class="label">الكوثر</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/109"><span class="dot">١٠٩</span><span class="label">الكافرون</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/110"><span class="dot">١١٠</span><span class="label">النصر</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/111"><span class="dot">١١١</span><span class="label">المسد</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/112"><span class="dot">١١٢</span><span class="label">الإخلاص</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/113"><span class="dot">١١٣</span><span class="label">الفلق</span><span class="hint">فتح ←</span></a>
+        <a class="card surah" href="tafseer/114"><span class="dot">١١٤</span><span class="label">الناس</span><span class="hint">فتح ←</span></a>
+      </div>
+
+      <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
+    </div>
+  </body>
+</html>

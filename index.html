@@ -94,6 +94,25 @@
         font-size: 0.95rem;
       }
 
+      .tarjama-link {
+        display: inline-block;
+        margin-top: 1.2rem;
+        padding: 0.6rem 1.6rem;
+        background: var(--green);
+        color: #fff;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        box-shadow: 0 2px 8px rgba(30, 107, 82, 0.18);
+        transition: background 0.12s ease, transform 0.12s ease;
+      }
+
+      .tarjama-link:hover {
+        background: var(--green-dark);
+        transform: translateY(-1px);
+      }
+
       .section-title {
         margin: 2.4rem 0 1.1rem;
         font-size: 1.15rem;
@@ -182,6 +201,7 @@
         <div class="ornament"><span>﴾ ﴿</span></div>
         <h1>موقع الشيخ العربي التبّان رحمه الله</h1>
         <p class="subtitle">مجموعة من الدروس والمتون والتراجم</p>
+        <a class="tarjama-link" href="tarjama">ترجمة الشيخ العربي التبّان رحمه الله ←</a>
       </header>
 
       <main>
@@ -205,20 +225,14 @@
             <span class="hint">فتح ←</span>
           </a>
 
-          <a class="card" href="tarjama">
-            <span class="dot">٤</span>
-            <span class="label">ترجمة الشيخ العربي التبّان رحمه الله</span>
-            <span class="hint">فتح ←</span>
-          </a>
-
           <a class="card" href="mushaf">
-            <span class="dot">٥</span>
+            <span class="dot">٤</span>
             <span class="label">مصحف ورش مع تفسير مختصر</span>
             <span class="hint">فتح ←</span>
           </a>
 
           <a class="card" href="tafseer">
-            <span class="dot">٦</span>
+            <span class="dot">٥</span>
             <span class="label">التفسير<span class="sub">تفسير القرآن الكريم — ١١٤ سورة</span></span>
             <span class="hint">فتح ←</span>
           </a>

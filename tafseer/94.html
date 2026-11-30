@@ -40,6 +40,13 @@
       .tnav a { color:#1a0dab; text-decoration:none; }
       .tnav a:hover { text-decoration:underline; }
       .tnav .spacer { flex:1; }
+    
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; position:sticky; top:0; z-index:10; }
+      .vnav select { font-family:inherit; font-size:1rem; padding:.3rem .5rem; border:1px solid #d8d2c4; border-radius:8px; background:#fff; max-width:10rem; }
+      .vnav button { font-family:inherit; font-size:1rem; padding:.3rem .9rem; cursor:pointer; background:#1e6b52; color:#fff; border:none; border-radius:8px; }
+      .vnav button:hover { background:#15533f; }
+      .vnav .vnum { font-weight:700; min-width:3.4rem; text-align:center; }
+
     </style>
 </head>
 <body>
@@ -48,6 +55,17 @@
 
   <h1>سورة الشرح</h1>
   <p class="sub">Ash-Sharh — 8 آيات</p>
+<div class="vnav">
+  <button type="button" id="prevVerse">← السابقة</button>
+  <span class="vnum" id="vnum">آية —</span>
+  <button type="button" id="nextVerse">التالية →</button>
+  <select id="verseSelect" aria-label="الانتقال إلى آية">
+    <option value="">الانتقال إلى آية…</option>
+<option value="1">١</option>
+<option value="5">٥</option>
+  </select>
+</div>
+
   <section class="verses">
 <p class="verse"><span class="num">1.</span> أَلَمۡ نَشۡرَحۡ لَكَ صَدۡرَكَ</p>
 <p class="verse"><span class="num">2.</span> وَوَضَعۡنَا عَنكَ وِزۡرَكَ</p>
@@ -59,10 +77,51 @@
 <p class="verse"><span class="num">8.</span> وَإِلَىٰ رَبِّكَ فَٱرۡغَب</p>
   </section>
   <section class="tafseer">
-<p class="t">1 -4 - أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ اسْتَفْهَمَ عن انتفاء الشَّرْحِ على وَجْهِ الإنكار فأَفادَ إثباتَ الشَّرْحِ ، فكأنه قيل : شَرَحْنا لَكَ صَدرَك، أي : فسحناه بما أودعناه من العلوم والحِكَم حتى وسع هموم النبوة ودعوة الثقلين <span class="note">(أي : الإنس والجن.)</span> ، وأزلنا عنه الضيق والحرج الذي يكون مع العمى والجهل، وعن الحسن : مُلِئَ حكمةً وعلمًا ﴿وَوَضَعْنَا عَنكَ وِزْرَكَ وَخَفَّفْنا عنك أعباء النبوة والقيام بأمرها ، وقيل : هو زَلَّةٌ لا تُعرف بعينها، وهي ترك الأفضل مع إتيان الفاضل، والأنبياءُ يُعاتبون بمثلها الَّذِي أَنقَضَ أَثْقَلَهُ حتى سُمِعَ نَقِيضُهُ <span class="note">(أصل الإنقاض صُويت مثل النَّقر ، أي : صوت خفيف مثل النقر. ويكون المعنى على هذا مَثَلًا بمعنى أن الأعباء والتعب الذي حططناه وأزلناه عنك لو كان حِملًا يُحملُ لَسُمعَ نقيضه، أو نقيض الظهر منه أي صوت ثقله على الظهر.)</span> ، وهو صوتُ الانتقاض <span class="note">(صوت الانتقاض : هو صوت انفكاك الأحمال من المحامل والرحال لثقلها.)</span> وَرَفَعْنَا ظهرك لَكَ ذِكْرَكَ وَرَفْعُ ذِكرهِ أن قُرِنَ بذِكرِ اللهِ في كَلِمَةِ الشهادةِ والأَذانِ</p>
+<p class="t" id="v-1">1 -4 - أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ اسْتَفْهَمَ عن انتفاء الشَّرْحِ على وَجْهِ الإنكار فأَفادَ إثباتَ الشَّرْحِ ، فكأنه قيل : شَرَحْنا لَكَ صَدرَك، أي : فسحناه بما أودعناه من العلوم والحِكَم حتى وسع هموم النبوة ودعوة الثقلين <span class="note">(أي : الإنس والجن.)</span> ، وأزلنا عنه الضيق والحرج الذي يكون مع العمى والجهل، وعن الحسن : مُلِئَ حكمةً وعلمًا ﴿وَوَضَعْنَا عَنكَ وِزْرَكَ وَخَفَّفْنا عنك أعباء النبوة والقيام بأمرها ، وقيل : هو زَلَّةٌ لا تُعرف بعينها، وهي ترك الأفضل مع إتيان الفاضل، والأنبياءُ يُعاتبون بمثلها الَّذِي أَنقَضَ أَثْقَلَهُ حتى سُمِعَ نَقِيضُهُ <span class="note">(أصل الإنقاض صُويت مثل النَّقر ، أي : صوت خفيف مثل النقر. ويكون المعنى على هذا مَثَلًا بمعنى أن الأعباء والتعب الذي حططناه وأزلناه عنك لو كان حِملًا يُحملُ لَسُمعَ نقيضه، أو نقيض الظهر منه أي صوت ثقله على الظهر.)</span> ، وهو صوتُ الانتقاض <span class="note">(صوت الانتقاض : هو صوت انفكاك الأحمال من المحامل والرحال لثقلها.)</span> وَرَفَعْنَا ظهرك لَكَ ذِكْرَكَ وَرَفْعُ ذِكرهِ أن قُرِنَ بذِكرِ اللهِ في كَلِمَةِ الشهادةِ والأَذانِ</p>
 <p class="t">والإقامة والخطب والتشهدِ وفي غير موضع من القرءان وفي تسميته رسول الله ونبي الله، ومنه ذِكرُهُ في كُتب الأولين .</p>
-<p class="t">5-6 - فَإِنَّ مَعَ الْعُسْرِ يُسْرًا إِنَّ مَعَ الْعُسْرِ يُسْرًا إن مع الشِّدَّةِ التي أنت فيها مِن مُقاسَاةِ بلاءِ المشركين يُسرًا بإظهاري إياك عليهم حتى تغلبهم ، وجيء بلفظ مَعَ لغاية مُقارَبَةِ اليسر العُسر زيادة في التسلية ولتقوية القلوب. وإنما قال عليه الصلاة والسلام عند نزولها : «لن يغلب عُسْرٌ يُسرين لأن العسر أُعيد معرفةً فكان واحدًا، لأن المعرفة إذا أعيدت معرفة كانت الثانية عين الأولى، واليسرُ أُعيد نكرةً والنكرة إذا أعيدت نكرة كانت الثانية غير الأولى، فصار المعنى: إن مع العسر يُسرين -- فَإِذَا فَرَغْتَ فَانصَبْ ) فإذا فرغت من دعوة الخلق فاجتهد في عبادة الرب، وعن ابن عباس رضي الله عنهما : فإذا فرغت من صلاتك فاجتهد في الدعاء ووجه الاتصال بما قبله أنه تعالى بعدما عدد عليه نِعَمَه السالفة ووعده الآنفة بعثه على الشكر والاجتهاد في العبادة وَإِلَى رَبِّكَ فَأَرْغَب واجْعَلْ رَغبتَكَ إليه خصوصًا، ولا تسأل إلا فَضْلَه، متوكلا عليه .</p>
+<p class="t" id="v-5">5-6 - فَإِنَّ مَعَ الْعُسْرِ يُسْرًا إِنَّ مَعَ الْعُسْرِ يُسْرًا إن مع الشِّدَّةِ التي أنت فيها مِن مُقاسَاةِ بلاءِ المشركين يُسرًا بإظهاري إياك عليهم حتى تغلبهم ، وجيء بلفظ مَعَ لغاية مُقارَبَةِ اليسر العُسر زيادة في التسلية ولتقوية القلوب. وإنما قال عليه الصلاة والسلام عند نزولها : «لن يغلب عُسْرٌ يُسرين لأن العسر أُعيد معرفةً فكان واحدًا، لأن المعرفة إذا أعيدت معرفة كانت الثانية عين الأولى، واليسرُ أُعيد نكرةً والنكرة إذا أعيدت نكرة كانت الثانية غير الأولى، فصار المعنى: إن مع العسر يُسرين -- فَإِذَا فَرَغْتَ فَانصَبْ ) فإذا فرغت من دعوة الخلق فاجتهد في عبادة الرب، وعن ابن عباس رضي الله عنهما : فإذا فرغت من صلاتك فاجتهد في الدعاء ووجه الاتصال بما قبله أنه تعالى بعدما عدد عليه نِعَمَه السالفة ووعده الآنفة بعثه على الشكر والاجتهاد في العبادة وَإِلَى رَبِّكَ فَأَرْغَب واجْعَلْ رَغبتَكَ إليه خصوصًا، ولا تسأل إلا فَضْلَه، متوكلا عليه .</p>
   </section>
 </main>
+
+<script>
+(function(){
+  var anchors = Array.prototype.slice.call(document.querySelectorAll('.tafseer [id^="v-"]'))
+    .map(function(el){ return parseInt(el.id.slice(2), 10); })
+    .filter(function(n){ return !isNaN(n); });
+  var select = document.getElementById('verseSelect');
+  var vnum = document.getElementById('vnum');
+  function el(n){ return document.getElementById('v-' + n); }
+  function currentVerse(){
+    var cur = anchors[0];
+    for (var i = 0; i < anchors.length; i++){
+      var e = el(anchors[i]);
+      if (e && e.getBoundingClientRect().top <= 140) cur = anchors[i];
+    }
+    return cur;
+  }
+  function show(n){
+    vnum.textContent = 'آية ' + String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+    if (select) select.value = String(n);
+  }
+  function go(n){
+    var e = el(n);
+    if (e){ e.scrollIntoView({block:'start', behavior:'smooth'}); show(n); }
+  }
+  document.getElementById('prevVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i > 0) go(anchors[i-1]);
+  });
+  document.getElementById('nextVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i >= 0 && i < anchors.length-1) go(anchors[i+1]);
+  });
+  select.addEventListener('change', function(){
+    if (select.value !== '') go(parseInt(select.value, 10));
+  });
+  window.addEventListener('scroll', function(){ show(currentVerse()); }, {passive:true});
+  if (anchors.length) show(anchors[0]);
+})();
+</script>
+
 </body>
 </html>

@@ -40,6 +40,13 @@
       .tnav a { color:#1a0dab; text-decoration:none; }
       .tnav a:hover { text-decoration:underline; }
       .tnav .spacer { flex:1; }
+    
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; position:sticky; top:0; z-index:10; }
+      .vnav select { font-family:inherit; font-size:1rem; padding:.3rem .5rem; border:1px solid #d8d2c4; border-radius:8px; background:#fff; max-width:10rem; }
+      .vnav button { font-family:inherit; font-size:1rem; padding:.3rem .9rem; cursor:pointer; background:#1e6b52; color:#fff; border:none; border-radius:8px; }
+      .vnav button:hover { background:#15533f; }
+      .vnav .vnum { font-weight:700; min-width:3.4rem; text-align:center; }
+
     </style>
 </head>
 <body>
@@ -48,6 +55,18 @@
 
   <h1>سورة الضحى</h1>
   <p class="sub">Ad-Duhaa — 11 آيات</p>
+<div class="vnav">
+  <button type="button" id="prevVerse">← السابقة</button>
+  <span class="vnum" id="vnum">آية —</span>
+  <button type="button" id="nextVerse">التالية →</button>
+  <select id="verseSelect" aria-label="الانتقال إلى آية">
+    <option value="">الانتقال إلى آية…</option>
+<option value="1">١</option>
+<option value="6">٦</option>
+<option value="9">٩</option>
+  </select>
+</div>
+
   <section class="verses">
 <p class="verse"><span class="num">1.</span> وَٱلضُّحَىٰ</p>
 <p class="verse"><span class="num">2.</span> وَٱلَّيۡلِ إِذَا سَجَىٰ</p>
@@ -62,11 +81,52 @@
 <p class="verse"><span class="num">11.</span> وَأَمَّا بِنِعۡمَةِ رَبِّكَ فَحَدِّثۡ</p>
   </section>
   <section class="tafseer">
-<p class="t">1 - 5 - وَالضُّحَى قسم من الله جل ثناؤه بالضحى، و] المراد به وَقتُ الضحى، وهو صَدْرُ النهار حين ترتفع الشمس، وإنما خُصَّ وَقتُ الضحى بالقسم لأنها الساعةُ التي كَلَّم الله فيها موسى عليه السلام، وأُلقي فيها السحرةُ سُجَّدًا، أو النهار كله، لمقابلته بالليل في قوله تعالى: ﴿وَالَّيْلِ إِذَا سَجَى سَكَنَ ، والمُراد سكون الناس والأصوات فيه، وجواب القسم : مَا وَدَعَكَ رَبُّكَ ما ترككَ، وما قطع عنك الوحي قطع التارك لك وَمَا قَلَى ﴾ [أي: وما قلاك، يعني]: وما أبغَضَكَ، والتوديع : مبالغةٌ في الوَدْع <span class="note">(الوَدْعُ : الترك.)</span> . روي أن الوحي تأخَّرَ عن رسول الله ﷺ أيامًا فقال المشركون : إن محمدًا وَدَّعَهُ رَبُّهُ وَقَلَاهُ <span class="note">(من القِلَى : وهو البُغْضُ.)</span> فنزلت . وَالآخِرَةُ خَيْرٌ لَكَ مِنَ الْأُولَى ) أي : ما أُعِدَّ لَكَ في الآخرة مِنَ المَقامِ المَحمود <span class="note">(المقام المحمود : هو مقام الشفاعة يوم القيامة ، أي : المقام الذي يقومه عليه الصلاة والسلام للشفاعة للناس فيَحمَدُه فيه الأولون والآخرون، وهو المقصود بقوله تعالى : عَسَى أَن يَبْعَثَكَ رَبُّكَ مَقَامًا تَحْمُودًا [سورة الإسراء].)</span> ، والحَوْضِ المَوْرودِ ، والخيرِ الموعود، خير مما</p>
+<p class="t" id="v-1">1 - 5 - وَالضُّحَى قسم من الله جل ثناؤه بالضحى، و] المراد به وَقتُ الضحى، وهو صَدْرُ النهار حين ترتفع الشمس، وإنما خُصَّ وَقتُ الضحى بالقسم لأنها الساعةُ التي كَلَّم الله فيها موسى عليه السلام، وأُلقي فيها السحرةُ سُجَّدًا، أو النهار كله، لمقابلته بالليل في قوله تعالى: ﴿وَالَّيْلِ إِذَا سَجَى سَكَنَ ، والمُراد سكون الناس والأصوات فيه، وجواب القسم : مَا وَدَعَكَ رَبُّكَ ما ترككَ، وما قطع عنك الوحي قطع التارك لك وَمَا قَلَى ﴾ [أي: وما قلاك، يعني]: وما أبغَضَكَ، والتوديع : مبالغةٌ في الوَدْع <span class="note">(الوَدْعُ : الترك.)</span> . روي أن الوحي تأخَّرَ عن رسول الله ﷺ أيامًا فقال المشركون : إن محمدًا وَدَّعَهُ رَبُّهُ وَقَلَاهُ <span class="note">(من القِلَى : وهو البُغْضُ.)</span> فنزلت . وَالآخِرَةُ خَيْرٌ لَكَ مِنَ الْأُولَى ) أي : ما أُعِدَّ لَكَ في الآخرة مِنَ المَقامِ المَحمود <span class="note">(المقام المحمود : هو مقام الشفاعة يوم القيامة ، أي : المقام الذي يقومه عليه الصلاة والسلام للشفاعة للناس فيَحمَدُه فيه الأولون والآخرون، وهو المقصود بقوله تعالى : عَسَى أَن يَبْعَثَكَ رَبُّكَ مَقَامًا تَحْمُودًا [سورة الإسراء].)</span> ، والحَوْضِ المَوْرودِ ، والخيرِ الموعود، خير مما</p>
 <p class="t">أعجبك في الدنيا فليس يقطع عنك كرامة في الدنيا ولا في الآخرة] وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَى في الآخرة من الثواب وَمَقامِ الشفاعة وغير ذلك . ثم عدد عليه نِعَمَهُ مِنْ أُولِ حَالِهِ ليَقِيْسَ المُتَرَقَّبَ مِنْ فَضْلِ الله على ما سَلَفَ منه، لِئَلَّا يَتَوقَّعَ إلا الحُسْنَى وزيادة الخير، ولا يَضِيقَ صَدرُه ولا يقل صبره، فقال :</p>
-<p class="t">6 - 8- أَلَمْ يَجِدُكَ يَتِيمًا والمعنى : أَلَم تكن يتيما حين مات أبواك فَتَاوَى أي : فاواكَ إِلى عَمِّكَ أبي طالب وضَمَّكَ إليه حتى كَفَلَكَ وربَّاكَ وَوَجَدَكَ ضَالَّا غير عالم ولا واقِفٍ على معالم النُّبوة وأحكام الشريعة وما طريقُهُ السَّمْعُ فَهَدَى * فعرَّفكَ الشرائع والقرءان، ولا يجوز أن يُفهم [منه] عُدول عن حَقِّ ووقوع في غَيّ)، فقد كان عليه الصلاة والسلام من أول حاله إلى نزولِ الوَحْي عليه معصومًا من عبادة الأوثان، وقاذورات أهل الفسق والعصيان وَوَجَدَكَ عَابِلًا فقيرًا فَأَغْنَى فأغناك بمال خديجة، أو بما أفاءَ عليكَ منَ الغنائم <span class="note">(معناه : أعطاك الكفاية، وليس معناه الغِنَى بالعُرفِ المعروف بين الناس.)</span> .</p>
-<p class="t">9 - 11 - فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ فلا تَغْلِبُهُ على ماله وَحَقِّهِ لضَعْفِهِ وَأَمَّا السَّابِلَ فَلَا تَنْهَرْ فلا تَزْجُرْهُ ، فابذُلْ قليلًا أو رُدَّ جميلًا ﴿وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثُ ) أي : حدّث بالنبوة التي اتاك الله ، وهي أجل النِّعم، والصحيح أنها تَعمُّ جميع نِعَم الله عليه، ويدخُلُ تحته تعليم القرءان والشرائع</p>
+<p class="t" id="v-6">6 - 8- أَلَمْ يَجِدُكَ يَتِيمًا والمعنى : أَلَم تكن يتيما حين مات أبواك فَتَاوَى أي : فاواكَ إِلى عَمِّكَ أبي طالب وضَمَّكَ إليه حتى كَفَلَكَ وربَّاكَ وَوَجَدَكَ ضَالَّا غير عالم ولا واقِفٍ على معالم النُّبوة وأحكام الشريعة وما طريقُهُ السَّمْعُ فَهَدَى * فعرَّفكَ الشرائع والقرءان، ولا يجوز أن يُفهم [منه] عُدول عن حَقِّ ووقوع في غَيّ)، فقد كان عليه الصلاة والسلام من أول حاله إلى نزولِ الوَحْي عليه معصومًا من عبادة الأوثان، وقاذورات أهل الفسق والعصيان وَوَجَدَكَ عَابِلًا فقيرًا فَأَغْنَى فأغناك بمال خديجة، أو بما أفاءَ عليكَ منَ الغنائم <span class="note">(معناه : أعطاك الكفاية، وليس معناه الغِنَى بالعُرفِ المعروف بين الناس.)</span> .</p>
+<p class="t" id="v-9">9 - 11 - فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ فلا تَغْلِبُهُ على ماله وَحَقِّهِ لضَعْفِهِ وَأَمَّا السَّابِلَ فَلَا تَنْهَرْ فلا تَزْجُرْهُ ، فابذُلْ قليلًا أو رُدَّ جميلًا ﴿وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثُ ) أي : حدّث بالنبوة التي اتاك الله ، وهي أجل النِّعم، والصحيح أنها تَعمُّ جميع نِعَم الله عليه، ويدخُلُ تحته تعليم القرءان والشرائع</p>
   </section>
 </main>
+
+<script>
+(function(){
+  var anchors = Array.prototype.slice.call(document.querySelectorAll('.tafseer [id^="v-"]'))
+    .map(function(el){ return parseInt(el.id.slice(2), 10); })
+    .filter(function(n){ return !isNaN(n); });
+  var select = document.getElementById('verseSelect');
+  var vnum = document.getElementById('vnum');
+  function el(n){ return document.getElementById('v-' + n); }
+  function currentVerse(){
+    var cur = anchors[0];
+    for (var i = 0; i < anchors.length; i++){
+      var e = el(anchors[i]);
+      if (e && e.getBoundingClientRect().top <= 140) cur = anchors[i];
+    }
+    return cur;
+  }
+  function show(n){
+    vnum.textContent = 'آية ' + String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+    if (select) select.value = String(n);
+  }
+  function go(n){
+    var e = el(n);
+    if (e){ e.scrollIntoView({block:'start', behavior:'smooth'}); show(n); }
+  }
+  document.getElementById('prevVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i > 0) go(anchors[i-1]);
+  });
+  document.getElementById('nextVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i >= 0 && i < anchors.length-1) go(anchors[i+1]);
+  });
+  select.addEventListener('change', function(){
+    if (select.value !== '') go(parseInt(select.value, 10));
+  });
+  window.addEventListener('scroll', function(){ show(currentVerse()); }, {passive:true});
+  if (anchors.length) show(anchors[0]);
+})();
+</script>
+
 </body>
 </html>

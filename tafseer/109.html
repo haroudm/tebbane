@@ -40,6 +40,13 @@
       .tnav a { color:#1a0dab; text-decoration:none; }
       .tnav a:hover { text-decoration:underline; }
       .tnav .spacer { flex:1; }
+    
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; position:sticky; top:0; z-index:10; }
+      .vnav select { font-family:inherit; font-size:1rem; padding:.3rem .5rem; border:1px solid #d8d2c4; border-radius:8px; background:#fff; max-width:10rem; }
+      .vnav button { font-family:inherit; font-size:1rem; padding:.3rem .9rem; cursor:pointer; background:#1e6b52; color:#fff; border:none; border-radius:8px; }
+      .vnav button:hover { background:#15533f; }
+      .vnav .vnum { font-weight:700; min-width:3.4rem; text-align:center; }
+
     </style>
 </head>
 <body>
@@ -48,6 +55,16 @@
 
   <h1>سورة الكافرون</h1>
   <p class="sub">Al-Kafirun — 6 آيات</p>
+<div class="vnav">
+  <button type="button" id="prevVerse">← السابقة</button>
+  <span class="vnum" id="vnum">آية —</span>
+  <button type="button" id="nextVerse">التالية →</button>
+  <select id="verseSelect" aria-label="الانتقال إلى آية">
+    <option value="">الانتقال إلى آية…</option>
+<option value="1">١</option>
+  </select>
+</div>
+
   <section class="verses">
 <p class="verse"><span class="num">1.</span> قُلۡ يَـٰٓأَيُّهَا ٱلۡكَٰفِرُونَ</p>
 <p class="verse"><span class="num">2.</span> لَآ أَعۡبُدُ مَا تَعۡبُدُونَ</p>
@@ -57,9 +74,50 @@
 <p class="verse"><span class="num">6.</span> لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ</p>
   </section>
   <section class="tafseer">
-<p class="t">1 - 6 - ﴿قُلْ يَتَأَيُّهَا الْكَافِرُونَ ﴾ المخاطَبُونَ كَفَرَةٌ مَخصوصونَ قد عَلِمَ اللهُ أنهم لا يؤمنون، رُوي أن رَهْدًا <span class="note">(الرَّهْطُ : عدد يجمع ما بين الثلاثة إلى العشرة. لَكُمْ دِينَكُمْ وَلِيَ دِينِ)</span> من قريش قالوا: يا محمد، هَلُمَّ فاتبع ديننا ونتبع دينك، تعبد الهتنا سنةً ونعبد إلهك سنة، فقال عليه الصلاة والسلام : معاذ الله أن أُشرِكَ بالله غيره، قالوا : فاستَلِمْ بعض الهتنا نُصَدِّقْكَ ونعبد إلهك، فنزلت، فغدا إلى المسجد الحرام وفيه الملأ من قريش فقرأها عليهم فَأَيِسُوا ﴿وَلَا أَعْبُدُ مَا تَعْبُدُونَ ﴾ أي : لَستُ في حالي هذه عابدًا ما تعبدونَ ﴿وَلَا أَنتُمْ عَابِدُونَ الساعة مَا أَعْبُدُ يعني : الله ﴿وَلَا أَنَا عَابِدُ مَا عَبَدتُّمْ ﴾ ولا أعبد فيما أستقبلُ منَ الزمان ما عبدتم ﴿وَلَا أَنتُمْ فيما تستقبلونَ عَابِدُونَ مَا أَعْبُدُ وَذُكِرَ بلفظ <span class="note">(ما)</span> لأن المراد به الصفة، أي: لا أعبد الباطل ولا تعبدون الحَقَّ، أو ذُكِرَ بلفظ <span class="note">(ما)</span> ليتقابل اللفظان، ولم يصح في</p>
+<p class="t" id="v-1">1 - 6 - ﴿قُلْ يَتَأَيُّهَا الْكَافِرُونَ ﴾ المخاطَبُونَ كَفَرَةٌ مَخصوصونَ قد عَلِمَ اللهُ أنهم لا يؤمنون، رُوي أن رَهْدًا <span class="note">(الرَّهْطُ : عدد يجمع ما بين الثلاثة إلى العشرة. لَكُمْ دِينَكُمْ وَلِيَ دِينِ)</span> من قريش قالوا: يا محمد، هَلُمَّ فاتبع ديننا ونتبع دينك، تعبد الهتنا سنةً ونعبد إلهك سنة، فقال عليه الصلاة والسلام : معاذ الله أن أُشرِكَ بالله غيره، قالوا : فاستَلِمْ بعض الهتنا نُصَدِّقْكَ ونعبد إلهك، فنزلت، فغدا إلى المسجد الحرام وفيه الملأ من قريش فقرأها عليهم فَأَيِسُوا ﴿وَلَا أَعْبُدُ مَا تَعْبُدُونَ ﴾ أي : لَستُ في حالي هذه عابدًا ما تعبدونَ ﴿وَلَا أَنتُمْ عَابِدُونَ الساعة مَا أَعْبُدُ يعني : الله ﴿وَلَا أَنَا عَابِدُ مَا عَبَدتُّمْ ﴾ ولا أعبد فيما أستقبلُ منَ الزمان ما عبدتم ﴿وَلَا أَنتُمْ فيما تستقبلونَ عَابِدُونَ مَا أَعْبُدُ وَذُكِرَ بلفظ <span class="note">(ما)</span> لأن المراد به الصفة، أي: لا أعبد الباطل ولا تعبدون الحَقَّ، أو ذُكِرَ بلفظ <span class="note">(ما)</span> ليتقابل اللفظان، ولم يصح في</p>
 <p class="t">الأول (أي: لم يصح في قوله تعالى : لَا أَعْبُدُ مَا تَعْبُدُونَ <span class="note">(مَنْ)</span> بدل <span class="note">(ما)</span> لأنهم لا يعبدون عاقلا، بل حجارة ونحوها، ولا يقال فيها <span class="note">(مَنْ)</span>، بل <span class="note">(ما)</span>، وأما في الثاني في قوله تعالى وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ فيصح فيها <span class="note">(مَنْ)</span> وهو الأصل إن أريد به الذات فيها <span class="note">(ما)</span> بمعنى الذي ، فصح تقابل اللفظين بما ولم يصح بمن. ويصح) <span class="note">(مَنْ)</span> وصَح في الثاني <span class="note">(ما)</span> بمعنى : الذي لَكُمْ دِينَكُمْ وَلِيَ لكم شرككُم وَلِيَ توحيدي .</p>
   </section>
 </main>
+
+<script>
+(function(){
+  var anchors = Array.prototype.slice.call(document.querySelectorAll('.tafseer [id^="v-"]'))
+    .map(function(el){ return parseInt(el.id.slice(2), 10); })
+    .filter(function(n){ return !isNaN(n); });
+  var select = document.getElementById('verseSelect');
+  var vnum = document.getElementById('vnum');
+  function el(n){ return document.getElementById('v-' + n); }
+  function currentVerse(){
+    var cur = anchors[0];
+    for (var i = 0; i < anchors.length; i++){
+      var e = el(anchors[i]);
+      if (e && e.getBoundingClientRect().top <= 140) cur = anchors[i];
+    }
+    return cur;
+  }
+  function show(n){
+    vnum.textContent = 'آية ' + String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+    if (select) select.value = String(n);
+  }
+  function go(n){
+    var e = el(n);
+    if (e){ e.scrollIntoView({block:'start', behavior:'smooth'}); show(n); }
+  }
+  document.getElementById('prevVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i > 0) go(anchors[i-1]);
+  });
+  document.getElementById('nextVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i >= 0 && i < anchors.length-1) go(anchors[i+1]);
+  });
+  select.addEventListener('change', function(){
+    if (select.value !== '') go(parseInt(select.value, 10));
+  });
+  window.addEventListener('scroll', function(){ show(currentVerse()); }, {passive:true});
+  if (anchors.length) show(anchors[0]);
+})();
+</script>
+
 </body>
 </html>

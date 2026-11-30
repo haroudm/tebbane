@@ -75,6 +75,11 @@ JS = """
 def process(surah_html: Path):
     s = surah_html.read_text(encoding='utf-8')
 
+    # idempotence : ne pas traiter deux fois
+    if 'id="verseSelect"' in s:
+        print(f'  {surah_html.name} : déjà traité, ignoré')
+        return 0
+
     # 1) ancres sur les blocs de tafseer qui commencent un verset
     sec_start = s.find('<section class="tafseer">')
     if sec_start < 0:

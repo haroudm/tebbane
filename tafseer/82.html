@@ -40,6 +40,13 @@
       .tnav a { color:#1a0dab; text-decoration:none; }
       .tnav a:hover { text-decoration:underline; }
       .tnav .spacer { flex:1; }
+    
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; position:sticky; top:0; z-index:10; }
+      .vnav select { font-family:inherit; font-size:1rem; padding:.3rem .5rem; border:1px solid #d8d2c4; border-radius:8px; background:#fff; max-width:10rem; }
+      .vnav button { font-family:inherit; font-size:1rem; padding:.3rem .9rem; cursor:pointer; background:#1e6b52; color:#fff; border:none; border-radius:8px; }
+      .vnav button:hover { background:#15533f; }
+      .vnav .vnum { font-weight:700; min-width:3.4rem; text-align:center; }
+
     </style>
 </head>
 <body>
@@ -48,6 +55,18 @@
 
   <h1>سورة الإنفطار</h1>
   <p class="sub">Al-Infitar — 19 آيات</p>
+<div class="vnav">
+  <button type="button" id="prevVerse">← السابقة</button>
+  <span class="vnum" id="vnum">آية —</span>
+  <button type="button" id="nextVerse">التالية →</button>
+  <select id="verseSelect" aria-label="الانتقال إلى آية">
+    <option value="">الانتقال إلى آية…</option>
+<option value="1">١</option>
+<option value="9">٩</option>
+<option value="13">١٣</option>
+  </select>
+</div>
+
   <section class="verses">
 <p class="verse"><span class="num">1.</span> إِذَا ٱلسَّمَآءُ ٱنفَطَرَتۡ</p>
 <p class="verse"><span class="num">2.</span> وَإِذَا ٱلۡكَوَاكِبُ ٱنتَثَرَتۡ</p>
@@ -70,12 +89,53 @@
 <p class="verse"><span class="num">19.</span> يَوۡمَ لَا تَمۡلِكُ نَفۡسٞ لِّنَفۡسٖ شَيۡـٔٗاۖ وَٱلۡأَمۡرُ يَوۡمَئِذٖ لِّلَّهِ</p>
   </section>
   <section class="tafseer">
-<p class="t">1 - 5 - إِذَا السَّمَاءُ انْفَطَرَتْ انشَقَّتْ وَإِذَا الْكَوَاكِبُ أَنثَرَتْ تساقطت وَإِذَا الْبِحَارُ فُجِّرَتْ فُتِحَ بعضُها إلى بعض وصارت البحار بحرًا واحدًا وَإِذَا الْقُبُورُ بُعْثِرَتْ يُحِثَتْ <span class="note">(البحث : طلبك الشيء في التراب، أي: أثيرت وقلب ترابها.)</span> وأُخرج موتاها، وجواب إِذَا عَلِمَتْ نَفْسُ أي : كلُّ نفسٍ بَرَّةٍ وفاجرة <span class="note">(أي : مطيعة صالحة، وعاصية فاسقة.)</span> مَا قَدَّمَتْ ما عَمِلَت من طاعة وَأَخَرَتْ وتركت فلم تعمل .</p>
+<p class="t" id="v-1">1 - 5 - إِذَا السَّمَاءُ انْفَطَرَتْ انشَقَّتْ وَإِذَا الْكَوَاكِبُ أَنثَرَتْ تساقطت وَإِذَا الْبِحَارُ فُجِّرَتْ فُتِحَ بعضُها إلى بعض وصارت البحار بحرًا واحدًا وَإِذَا الْقُبُورُ بُعْثِرَتْ يُحِثَتْ <span class="note">(البحث : طلبك الشيء في التراب، أي: أثيرت وقلب ترابها.)</span> وأُخرج موتاها، وجواب إِذَا عَلِمَتْ نَفْسُ أي : كلُّ نفسٍ بَرَّةٍ وفاجرة <span class="note">(أي : مطيعة صالحة، وعاصية فاسقة.)</span> مَا قَدَّمَتْ ما عَمِلَت من طاعة وَأَخَرَتْ وتركت فلم تعمل .</p>
 <p class="t">- - - يَأَيُّهَا الْإِنسَانُ قيل : الخطاب لمنكري البعث مَا غَرَّكَ بِرَبِّكَ الْكَرِيمِ الَّذِي خَلَقَكَ أَيُّ شَيْء خَدَعَك حتى ضَيَّعت ما وجب عليك مع كَرَمِ ربك، حيث أنعم عليكَ بالخَلْقِ والتسوية والتعديل، وعنه عليه السلام حين تلاها : غَرَّهُ جَهلُه ، وعن عمر رضي الله عنه : غَرَّه حمقه، وعن الحسن : غَرَّه شيطانه. فَسَوَّنَكَ فَجَعَلك مستوي الخلق سالم الأعضاء فَعَدَ لَكَ فَصَيَّركَ معتدلاً متناسب الخلق من غير</p>
 <p class="t">تفاوت فيه، فلم يَجْعَلْ إحدى اليدين أطول، ولا إحدى العينين أوسع، ولا بعض الأعضاء أبيض وبعضها أسود، أو جَعلكَ مُعتدل الخَلْقِ تمشي قائما لا كالبهائم في أَتِي صُورَةٍ مَا شَاءَ رَكَبَكَ ما مزيدة للتوكيد ، أي : رَكَّبَكَ في أي صورة اقتضتها مشيئته منَ الصُّوَرِ المختلفة في الحسن والقُبح والطول والقصر.</p>
-<p class="t">9 - 12 - كَلَّا رَدْعُ عن الغَفْلَةِ عن الله تعالى بَلْ تُكَذِّبُونَ بالدِّين أَصْلًا، وهو الجزاء، أو دين الإسلام، فلا تصدقون ثوابًا ولا عقابًا وَإِنَّ عَلَيْكُمْ لَحَافِظِينَ أعمالكم وأقوالكم من الملائكة كِرَامًا كَسِبِينَ يعني أنكم تُكَذِّبُونَ بالجزاء والكاتبون يكتبون عليكم أعمالكم لِتُجازَوا بها يَعْلَمُونَ مَا تَفْعَلُونَ ﴾ لا يخفى عليهم شيء من أعمالكم، وفيه إنذار وتهويل للمجرمين، ولطف للمتقين. وعن الفضيل أنه كان إذا قرأها قال : ما أشدَّها من ءاية على الغافلين</p>
-<p class="t">13 - 19 - إِنَّ الْأَبْرَارَ لَفِي نَعِيمٍ إن المؤمنين لفي نعيم الجنة وَإِنَّ الْفُجَّارَ لَفِي جَحِيمِ وإن الكفار لفي النار يَصْلَوْنَهَا يَوْمَ الدِّينِ يَدخلونها يوم الجزاء وَمَا هُمْ عَنْهَا بِغَابِينَ لا يخرجون منها كقوله تعالى : ﴿وَمَا هُم بِخَارِجِينَ مِنْهَا ﴾ [سورة المائدة، ثُم عَظم شأن يوم القيامة فقال : ﴿وَمَا أَدْرَكَ مَا يَوْمُ الدِّينِ ثُمَّ مَا أَدْرَنكَ مَا يَوْمُ الدِّينِ فَكَرَّرَ للتأكيد والتهويل، وبينه بقوله : يَوْمَ لَا تَمْلِكُ نَفْسُ لِنَفْسٍ شَيْئًا لا تستطيع دفعًا عنها ولا نفعًا لها بوجه، وإنما تَمْلِكُ الشفاعة بالإذن وَالْأَمْرُ يَوْمَئِذٍ لِلَّهِ لا أَمرَ إلا الله تعالى وحده، فهو القاضي فيه دون غيره.</p>
+<p class="t" id="v-9">9 - 12 - كَلَّا رَدْعُ عن الغَفْلَةِ عن الله تعالى بَلْ تُكَذِّبُونَ بالدِّين أَصْلًا، وهو الجزاء، أو دين الإسلام، فلا تصدقون ثوابًا ولا عقابًا وَإِنَّ عَلَيْكُمْ لَحَافِظِينَ أعمالكم وأقوالكم من الملائكة كِرَامًا كَسِبِينَ يعني أنكم تُكَذِّبُونَ بالجزاء والكاتبون يكتبون عليكم أعمالكم لِتُجازَوا بها يَعْلَمُونَ مَا تَفْعَلُونَ ﴾ لا يخفى عليهم شيء من أعمالكم، وفيه إنذار وتهويل للمجرمين، ولطف للمتقين. وعن الفضيل أنه كان إذا قرأها قال : ما أشدَّها من ءاية على الغافلين</p>
+<p class="t" id="v-13">13 - 19 - إِنَّ الْأَبْرَارَ لَفِي نَعِيمٍ إن المؤمنين لفي نعيم الجنة وَإِنَّ الْفُجَّارَ لَفِي جَحِيمِ وإن الكفار لفي النار يَصْلَوْنَهَا يَوْمَ الدِّينِ يَدخلونها يوم الجزاء وَمَا هُمْ عَنْهَا بِغَابِينَ لا يخرجون منها كقوله تعالى : ﴿وَمَا هُم بِخَارِجِينَ مِنْهَا ﴾ [سورة المائدة، ثُم عَظم شأن يوم القيامة فقال : ﴿وَمَا أَدْرَكَ مَا يَوْمُ الدِّينِ ثُمَّ مَا أَدْرَنكَ مَا يَوْمُ الدِّينِ فَكَرَّرَ للتأكيد والتهويل، وبينه بقوله : يَوْمَ لَا تَمْلِكُ نَفْسُ لِنَفْسٍ شَيْئًا لا تستطيع دفعًا عنها ولا نفعًا لها بوجه، وإنما تَمْلِكُ الشفاعة بالإذن وَالْأَمْرُ يَوْمَئِذٍ لِلَّهِ لا أَمرَ إلا الله تعالى وحده، فهو القاضي فيه دون غيره.</p>
   </section>
 </main>
+
+<script>
+(function(){
+  var anchors = Array.prototype.slice.call(document.querySelectorAll('.tafseer [id^="v-"]'))
+    .map(function(el){ return parseInt(el.id.slice(2), 10); })
+    .filter(function(n){ return !isNaN(n); });
+  var select = document.getElementById('verseSelect');
+  var vnum = document.getElementById('vnum');
+  function el(n){ return document.getElementById('v-' + n); }
+  function currentVerse(){
+    var cur = anchors[0];
+    for (var i = 0; i < anchors.length; i++){
+      var e = el(anchors[i]);
+      if (e && e.getBoundingClientRect().top <= 140) cur = anchors[i];
+    }
+    return cur;
+  }
+  function show(n){
+    vnum.textContent = 'آية ' + String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+    if (select) select.value = String(n);
+  }
+  function go(n){
+    var e = el(n);
+    if (e){ e.scrollIntoView({block:'start', behavior:'smooth'}); show(n); }
+  }
+  document.getElementById('prevVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i > 0) go(anchors[i-1]);
+  });
+  document.getElementById('nextVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i >= 0 && i < anchors.length-1) go(anchors[i+1]);
+  });
+  select.addEventListener('change', function(){
+    if (select.value !== '') go(parseInt(select.value, 10));
+  });
+  window.addEventListener('scroll', function(){ show(currentVerse()); }, {passive:true});
+  if (anchors.length) show(anchors[0]);
+})();
+</script>
+
 </body>
 </html>

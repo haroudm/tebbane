@@ -40,6 +40,13 @@
       .tnav a { color:#1a0dab; text-decoration:none; }
       .tnav a:hover { text-decoration:underline; }
       .tnav .spacer { flex:1; }
+    
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; position:sticky; top:0; z-index:10; }
+      .vnav select { font-family:inherit; font-size:1rem; padding:.3rem .5rem; border:1px solid #d8d2c4; border-radius:8px; background:#fff; max-width:10rem; }
+      .vnav button { font-family:inherit; font-size:1rem; padding:.3rem .9rem; cursor:pointer; background:#1e6b52; color:#fff; border:none; border-radius:8px; }
+      .vnav button:hover { background:#15533f; }
+      .vnav .vnum { font-weight:700; min-width:3.4rem; text-align:center; }
+
     </style>
 </head>
 <body>
@@ -48,6 +55,19 @@
 
   <h1>سورة البينة</h1>
   <p class="sub">Al-Bayyinah — 8 آيات</p>
+<div class="vnav">
+  <button type="button" id="prevVerse">← السابقة</button>
+  <span class="vnum" id="vnum">آية —</span>
+  <button type="button" id="nextVerse">التالية →</button>
+  <select id="verseSelect" aria-label="الانتقال إلى آية">
+    <option value="">الانتقال إلى آية…</option>
+<option value="3">٣</option>
+<option value="4">٤</option>
+<option value="6">٦</option>
+<option value="8">٨</option>
+  </select>
+</div>
+
   <section class="verses">
 <p class="verse"><span class="num">1.</span> لَمۡ يَكُنِ ٱلَّذِينَ كَفَرُواْ مِنۡ أَهۡلِ ٱلۡكِتَٰبِ وَٱلۡمُشۡرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأۡتِيَهُمُ ٱلۡبَيِّنَةُ</p>
 <p class="verse"><span class="num">2.</span> رَسُولٞ مِّنَ ٱللَّهِ يَتۡلُواْ صُحُفٗا مُّطَهَّرَةٗ</p>
@@ -59,12 +79,53 @@
 <p class="verse"><span class="num">8.</span> جَزَآؤُهُمۡ عِندَ رَبِّهِمۡ جَنَّـٰتُ عَدۡنٖ تَجۡرِي مِن تَحۡتِهَا ٱلۡأَنۡهَٰرُ خَٰلِدِينَ فِيهَآ أَبَدٗاۖ رَّضِيَ ٱللَّهُ عَنۡهُمۡ وَرَضُواْ عَنۡهُۚ ذَٰلِكَ لِمَنۡ خَشِيَ رَبَّهُۥ</p>
   </section>
   <section class="tafseer">
-<p class="t">3-1- لَمْ يَكُنِ الَّذِينَ كَفَرُوا بمحمد ﷺ مِنْ أَهْلِ الْكِتَابِ اليهود والنصارى وَالْمُشْرِكِينَ عَبَدَةِ الأصنام مُنفَكِينَ مُنفصلين عن الكفر حَتَّى تَأْتِيَهُمُ الْبَيِّنَةُ الحُجةُ الواضحة، والمراد محمد ﷺ، أي : لم يكونوا منتهين عن كفرهم ، أي : لا يُطمع في إيمانهم بدون رسول يأتيهم] فلما بُعث أَسلَمَ بعضُ وثبت على الكفر بعضُ، رَسُولٌ مِّنَ اللَّهِ أي : محمد عليه الصلاة والسلام، وهو بدل من البينة يتلوا يقرأ عليهم صُحفا قراطيس <span class="note">(قراطيس : جمع قرطاس، وهو الكتاب والصحيفة.)</span> ، [ أي : ما تَضَمَّنَتْهُ الصحف من المكتوب فيها، وهو القرءان، وقد كان يتلو عليهم القرءان عن ظهر قلب، لا من كتاب] مُطَهَّرَةً من الباطل فِيهَا في الصحف كُتب مكتوبات قَيِّمَةٌ مستقيمة ناطقة بالحق والعدل.</p>
-<p class="t">4-5 - وَمَا تَفَرَّقَ الَّذِينَ أُوتُوا الْكِتَابَ إِلَّا مِنْ بَعْدِ مَا جَاءَتْهُمُ الْبَيِّنَةُ )</p>
+<p class="t" id="v-3">3-1- لَمْ يَكُنِ الَّذِينَ كَفَرُوا بمحمد ﷺ مِنْ أَهْلِ الْكِتَابِ اليهود والنصارى وَالْمُشْرِكِينَ عَبَدَةِ الأصنام مُنفَكِينَ مُنفصلين عن الكفر حَتَّى تَأْتِيَهُمُ الْبَيِّنَةُ الحُجةُ الواضحة، والمراد محمد ﷺ، أي : لم يكونوا منتهين عن كفرهم ، أي : لا يُطمع في إيمانهم بدون رسول يأتيهم] فلما بُعث أَسلَمَ بعضُ وثبت على الكفر بعضُ، رَسُولٌ مِّنَ اللَّهِ أي : محمد عليه الصلاة والسلام، وهو بدل من البينة يتلوا يقرأ عليهم صُحفا قراطيس <span class="note">(قراطيس : جمع قرطاس، وهو الكتاب والصحيفة.)</span> ، [ أي : ما تَضَمَّنَتْهُ الصحف من المكتوب فيها، وهو القرءان، وقد كان يتلو عليهم القرءان عن ظهر قلب، لا من كتاب] مُطَهَّرَةً من الباطل فِيهَا في الصحف كُتب مكتوبات قَيِّمَةٌ مستقيمة ناطقة بالحق والعدل.</p>
+<p class="t" id="v-4">4-5 - وَمَا تَفَرَّقَ الَّذِينَ أُوتُوا الْكِتَابَ إِلَّا مِنْ بَعْدِ مَا جَاءَتْهُمُ الْبَيِّنَةُ )</p>
 <p class="t">فَمِنهم مَن أنكر نبوته بَغِيًا <span class="note">(تعديًا واستطالة في الباطل مع معرفتهم الحق.)</span> وحَسَدًا ، ومنهم مَن ءامَنَ، وإنما أفردَ أَهلَ الكتاب بعد ما جَمَعَ أولًا بينهم وبين المشركين لأنهم كانوا على علم به لوجوده في كتبهم، فإذا وصفوا بالتَّفرق عنه كان من لا كتاب له أَدْخَلَ في هذا الوصف وَمَا أُمِرُوا في التوراة والإنجيل إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ مِنْ غَير شِرك ونفاق حُنَفَاءَ مؤمنين بجميع الرسل مائِلِينَ عن الأديان الباطلة وَيُقِيمُوا الصَّلَوٰةَ وَيُؤْتُوا الزَّكَاةَ وَذَلِكَ دِينُ الْقَيِّمَةِ دينُ المِلةِ القيمة [القائمة بالحق المستقيمة عليه].</p>
-<p class="t">6-7- إِنَّ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَالْمُشْرِكِينَ فِي نَارِ جَهَنَّمَ خَالِدِينَ فِيهَا أُوْلَئِكَ هُمْ شَرُّ الْبَرِيَّةِ شَرُّ الخليقة، أو هُمْ شَرُّ البرية الذين كانوا في عصر النبي [ (إِنَّ الَّذِينَ ءَامَنُوا وَعَمِلُوا الصَّالِحَاتِ أُولَئِكَ هُمْ خَيْرُ الْبَرِيَّةِ [إما على التعميم، أو خَيْرُ بَرِيَّةِ عَصْرِهم].</p>
-<p class="t">8- جَزَاؤُهُمْ عِندَ رَبِّهِمْ جَنَّاتُ عَدْنٍ إِقَامَةٍ <span class="note">(أي : جناتُ إقامَةٍ للخُلْدِ ، يقال : عَدَنَ فلان بالمكان يَعْدِن أقام.)</span> تَجْرِي مِن تَحْتِهَا الْأَنْهَرُ من تحت أشجارها وقصورها ] خَالِدِينَ فِيهَا أَبَدًا رَضِيَ اللَّهُ عَنْهُمْ بِقَبولِ أعمالهم وَرَضُوا عَنْهُ بثوابها ذَلِكَ الرضا لِمَنْ خَشِيَ رَبَّهُ خافَ رَبّه فتناهى عن المعاصي].</p>
+<p class="t" id="v-6">6-7- إِنَّ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَالْمُشْرِكِينَ فِي نَارِ جَهَنَّمَ خَالِدِينَ فِيهَا أُوْلَئِكَ هُمْ شَرُّ الْبَرِيَّةِ شَرُّ الخليقة، أو هُمْ شَرُّ البرية الذين كانوا في عصر النبي [ (إِنَّ الَّذِينَ ءَامَنُوا وَعَمِلُوا الصَّالِحَاتِ أُولَئِكَ هُمْ خَيْرُ الْبَرِيَّةِ [إما على التعميم، أو خَيْرُ بَرِيَّةِ عَصْرِهم].</p>
+<p class="t" id="v-8">8- جَزَاؤُهُمْ عِندَ رَبِّهِمْ جَنَّاتُ عَدْنٍ إِقَامَةٍ <span class="note">(أي : جناتُ إقامَةٍ للخُلْدِ ، يقال : عَدَنَ فلان بالمكان يَعْدِن أقام.)</span> تَجْرِي مِن تَحْتِهَا الْأَنْهَرُ من تحت أشجارها وقصورها ] خَالِدِينَ فِيهَا أَبَدًا رَضِيَ اللَّهُ عَنْهُمْ بِقَبولِ أعمالهم وَرَضُوا عَنْهُ بثوابها ذَلِكَ الرضا لِمَنْ خَشِيَ رَبَّهُ خافَ رَبّه فتناهى عن المعاصي].</p>
   </section>
 </main>
+
+<script>
+(function(){
+  var anchors = Array.prototype.slice.call(document.querySelectorAll('.tafseer [id^="v-"]'))
+    .map(function(el){ return parseInt(el.id.slice(2), 10); })
+    .filter(function(n){ return !isNaN(n); });
+  var select = document.getElementById('verseSelect');
+  var vnum = document.getElementById('vnum');
+  function el(n){ return document.getElementById('v-' + n); }
+  function currentVerse(){
+    var cur = anchors[0];
+    for (var i = 0; i < anchors.length; i++){
+      var e = el(anchors[i]);
+      if (e && e.getBoundingClientRect().top <= 140) cur = anchors[i];
+    }
+    return cur;
+  }
+  function show(n){
+    vnum.textContent = 'آية ' + String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+    if (select) select.value = String(n);
+  }
+  function go(n){
+    var e = el(n);
+    if (e){ e.scrollIntoView({block:'start', behavior:'smooth'}); show(n); }
+  }
+  document.getElementById('prevVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i > 0) go(anchors[i-1]);
+  });
+  document.getElementById('nextVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i >= 0 && i < anchors.length-1) go(anchors[i+1]);
+  });
+  select.addEventListener('change', function(){
+    if (select.value !== '') go(parseInt(select.value, 10));
+  });
+  window.addEventListener('scroll', function(){ show(currentVerse()); }, {passive:true});
+  if (anchors.length) show(anchors[0]);
+})();
+</script>
+
 </body>
 </html>

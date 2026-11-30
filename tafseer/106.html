@@ -40,6 +40,13 @@
       .tnav a { color:#1a0dab; text-decoration:none; }
       .tnav a:hover { text-decoration:underline; }
       .tnav .spacer { flex:1; }
+    
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; position:sticky; top:0; z-index:10; }
+      .vnav select { font-family:inherit; font-size:1rem; padding:.3rem .5rem; border:1px solid #d8d2c4; border-radius:8px; background:#fff; max-width:10rem; }
+      .vnav button { font-family:inherit; font-size:1rem; padding:.3rem .9rem; cursor:pointer; background:#1e6b52; color:#fff; border:none; border-radius:8px; }
+      .vnav button:hover { background:#15533f; }
+      .vnav .vnum { font-weight:700; min-width:3.4rem; text-align:center; }
+
     </style>
 </head>
 <body>
@@ -48,6 +55,17 @@
 
   <h1>سورة قريش</h1>
   <p class="sub">Quraysh — 4 آيات</p>
+<div class="vnav">
+  <button type="button" id="prevVerse">← السابقة</button>
+  <span class="vnum" id="vnum">آية —</span>
+  <button type="button" id="nextVerse">التالية →</button>
+  <select id="verseSelect" aria-label="الانتقال إلى آية">
+    <option value="">الانتقال إلى آية…</option>
+<option value="1">١</option>
+<option value="3">٣</option>
+  </select>
+</div>
+
   <section class="verses">
 <p class="verse"><span class="num">1.</span> لِإِيلَٰفِ قُرَيۡشٍ</p>
 <p class="verse"><span class="num">2.</span> إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ</p>
@@ -55,10 +73,51 @@
 <p class="verse"><span class="num">4.</span> ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعٖ وَءَامَنَهُم مِّنۡ خَوۡفِۭ</p>
   </section>
   <section class="tafseer">
-<p class="t">1 - 2- لإيلافِ قُرَيْشٍ أَمَرَهُم أَن يَعبدوه لأجل إيلافـهـم الرّحلتين <span class="note">(أي: الجمع بين الرحلتين، إذا فرغوا من هذه أخذوا في هذه، والأُلْفَة : أن يستأنس الشخص بالشيء فيلزمه، ومنه المؤلَّفة قلوبهم ، فامتن عليهم بهاتين الرحلتين حتى يطمئنوا في بلدهم.)</span> أي : إِنَّ نِعَمَ اللهِ عليهم لا تُحصى، فإن لم يعبدوه لسائر نِعَمِه فليعبدوه لهذه الواحدةِ التي هي نِعمةٌ ظاهرة، أو المعنى أنه أهَلكَ الحبشة الذين قَصَدُوهم ليتسامَعَ الناسُ بذلك فيحترموهم فَضْلَ احترام حتى ينتظم لهم الأمن في رحلتيهم فلا يجترئ أحدٌ عليهم إِلَفِهِمْ رِحْلَةَ الشَّتَاءِ وَالصَّيْفِ أراد رحلتي الشتاء والصيف، وكانت لقريش رحلتان، يرحلون في الشتاءِ إِلى اليَمَنِ، وفي الصيف إلى الشام، فَيَمْتارُونَ <span class="note">(أي: يشترون المِيرَةَ، أي: الطعام. الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنْ خَوْفِ ﴿﴾)</span> ويتجرون، وكانوا في رحلتيهم امنين، لأنهم أَهلُ حَرَمِ الله، فلا يُتعرَّضُ لهم، وغيرهم يُغار عليهم .</p>
-<p class="t">3-4- فَلْيَعْبُدُوا رَبَّ هَذَا الْبَيْتِ ﴾ [الذي نالوا به ما نالوا من</p>
+<p class="t" id="v-1">1 - 2- لإيلافِ قُرَيْشٍ أَمَرَهُم أَن يَعبدوه لأجل إيلافـهـم الرّحلتين <span class="note">(أي: الجمع بين الرحلتين، إذا فرغوا من هذه أخذوا في هذه، والأُلْفَة : أن يستأنس الشخص بالشيء فيلزمه، ومنه المؤلَّفة قلوبهم ، فامتن عليهم بهاتين الرحلتين حتى يطمئنوا في بلدهم.)</span> أي : إِنَّ نِعَمَ اللهِ عليهم لا تُحصى، فإن لم يعبدوه لسائر نِعَمِه فليعبدوه لهذه الواحدةِ التي هي نِعمةٌ ظاهرة، أو المعنى أنه أهَلكَ الحبشة الذين قَصَدُوهم ليتسامَعَ الناسُ بذلك فيحترموهم فَضْلَ احترام حتى ينتظم لهم الأمن في رحلتيهم فلا يجترئ أحدٌ عليهم إِلَفِهِمْ رِحْلَةَ الشَّتَاءِ وَالصَّيْفِ أراد رحلتي الشتاء والصيف، وكانت لقريش رحلتان، يرحلون في الشتاءِ إِلى اليَمَنِ، وفي الصيف إلى الشام، فَيَمْتارُونَ <span class="note">(أي: يشترون المِيرَةَ، أي: الطعام. الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنْ خَوْفِ ﴿﴾)</span> ويتجرون، وكانوا في رحلتيهم امنين، لأنهم أَهلُ حَرَمِ الله، فلا يُتعرَّضُ لهم، وغيرهم يُغار عليهم .</p>
+<p class="t" id="v-3">3-4- فَلْيَعْبُدُوا رَبَّ هَذَا الْبَيْتِ ﴾ [الذي نالوا به ما نالوا من</p>
 <p class="t">الحرمة والمنعة، شكرًا له على ابتداء هذه النعمة ] الَّذِي أَطْعَمَهُم مِّن جُوعِ وَءَامَنَهُم مِّنْ خَوْفِ ﴿﴾ أطعمهم بالرحلتين من جوع شديد كانوا فيه قبلهما، وآمنهم من خوفٍ عظيم وهو خوفٌ أصحاب الفيل، أو خوف التخطف في بلدهم ومسايرهم .</p>
   </section>
 </main>
+
+<script>
+(function(){
+  var anchors = Array.prototype.slice.call(document.querySelectorAll('.tafseer [id^="v-"]'))
+    .map(function(el){ return parseInt(el.id.slice(2), 10); })
+    .filter(function(n){ return !isNaN(n); });
+  var select = document.getElementById('verseSelect');
+  var vnum = document.getElementById('vnum');
+  function el(n){ return document.getElementById('v-' + n); }
+  function currentVerse(){
+    var cur = anchors[0];
+    for (var i = 0; i < anchors.length; i++){
+      var e = el(anchors[i]);
+      if (e && e.getBoundingClientRect().top <= 140) cur = anchors[i];
+    }
+    return cur;
+  }
+  function show(n){
+    vnum.textContent = 'آية ' + String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+    if (select) select.value = String(n);
+  }
+  function go(n){
+    var e = el(n);
+    if (e){ e.scrollIntoView({block:'start', behavior:'smooth'}); show(n); }
+  }
+  document.getElementById('prevVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i > 0) go(anchors[i-1]);
+  });
+  document.getElementById('nextVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i >= 0 && i < anchors.length-1) go(anchors[i+1]);
+  });
+  select.addEventListener('change', function(){
+    if (select.value !== '') go(parseInt(select.value, 10));
+  });
+  window.addEventListener('scroll', function(){ show(currentVerse()); }, {passive:true});
+  if (anchors.length) show(anchors[0]);
+})();
+</script>
+
 </body>
 </html>

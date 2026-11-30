@@ -40,6 +40,13 @@
       .tnav a { color:#1a0dab; text-decoration:none; }
       .tnav a:hover { text-decoration:underline; }
       .tnav .spacer { flex:1; }
+    
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; position:sticky; top:0; z-index:10; }
+      .vnav select { font-family:inherit; font-size:1rem; padding:.3rem .5rem; border:1px solid #d8d2c4; border-radius:8px; background:#fff; max-width:10rem; }
+      .vnav button { font-family:inherit; font-size:1rem; padding:.3rem .9rem; cursor:pointer; background:#1e6b52; color:#fff; border:none; border-radius:8px; }
+      .vnav button:hover { background:#15533f; }
+      .vnav .vnum { font-weight:700; min-width:3.4rem; text-align:center; }
+
     </style>
 </head>
 <body>
@@ -48,6 +55,17 @@
 
   <h1>سورة الزلزلة</h1>
   <p class="sub">Az-Zalzalah — 8 آيات</p>
+<div class="vnav">
+  <button type="button" id="prevVerse">← السابقة</button>
+  <span class="vnum" id="vnum">آية —</span>
+  <button type="button" id="nextVerse">التالية →</button>
+  <select id="verseSelect" aria-label="الانتقال إلى آية">
+    <option value="">الانتقال إلى آية…</option>
+<option value="1">١</option>
+<option value="6">٦</option>
+  </select>
+</div>
+
   <section class="verses">
 <p class="verse"><span class="num">1.</span> إِذَا زُلۡزِلَتِ ٱلۡأَرۡضُ زِلۡزَالَهَا</p>
 <p class="verse"><span class="num">2.</span> وَأَخۡرَجَتِ ٱلۡأَرۡضُ أَثۡقَالَهَا</p>
@@ -59,9 +77,50 @@
 <p class="verse"><span class="num">8.</span> وَمَن يَعۡمَلۡ مِثۡقَالَ ذَرَّةٖ شَرّٗا يَرَهُۥ</p>
   </section>
   <section class="tafseer">
-<p class="t">1- 5 - إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا إذا حُرّكت حركتها الشديدة وَرُجَت رَجَا ] وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا كنوزها وموتاها، جُعل ما في جوفها من الدفائن أثقالا لها <span class="note">(كما يقال لما هو على ظهر الأرض ثَقَل عليها.)</span> ﴿وَقَالَ الْإِنسَانُ مَا لَهَا زُلْزِلَت هذه الزلزلة الشديدة، ولَفَظَت ما في بطنها ، وذلك عند النفحة الثانية حين تُزَلْزَلُ وتلفظ موتاها أحياءً ، لِمَا يَبهرُهم من الأمر الفظيع، كما يقول الكافر ]: مَنْ بَعَثَنَا مِن مَّرْقَدِنَا [سورة يس] لأنه كان لا يؤمن بالبعث، فأما المؤمن فيقول : هَذَا مَا وَعَدَ الرَّحْمَنُ وَصَدَقَ الْمُرْسَلُونَ [سورة يس] فيقولون ذلك يَوْمَئِذٍ تُحَدِّثُ أي : تُحَدِّثُ الخَلقَ أَخْبَارَهَا يُنْطِقُها اللهُ وتُخبرُ بما عُمِلَ عليها من خير وشر، وفي الحديث : تشهد على كل واحد بما عمل على ظهرها» بِأَنَّ رَبَّكَ أَوْحَى لَهَا تُحَدِّث أخبارها بسبب إيحاء ربك لها، وأَمْرِهِ إياها بالتحديث <span class="note">(الله يخلق فيها الإدراك، والإيحاء: يأتي بمعنى الأمر، ويأتي بمعنى الإلهام.)</span> .</p>
-<p class="t">6 - 8- ﴿يَوْمَئِذٍ يَصْدُرُ النَّاسُ يَصدُرُونَ <span class="note">(ينصرفون عن أماكن خروجهم من قبورهم إلى الموقف.)</span> عن مَخَارِجـهـم مـن القبور إلى الموقف أَشْنَانَا [متفرقين] بيض الوجوه ءامنين، وسُودَ الوجوهِ فَزِعين، أو يصدرونَ عن الموقف أشتاتًا يتفرق بهم طريقا الجنة والنار ﴿لَيْرَوْا أَعْمَلَهُمْ ) أي : جزاء أعمالهم فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ نَمْلَةٍ صغيرة خَيْرًا يَرَهُ ﴾ [ير ذلك مكتوبًا في كتابه محصى عليه، وقيل : ] يَرَ جزاءه <span class="note">(أي: من يعمل ذلك من السعداء، وإلا فالكافر لا يرى خيرًا في الآخرة ألبتة، بل يُطعم بحسناته في الدنيا حتى إذا أفضى إلى الآخرة لم يكن له منها نصيب، أي أن المؤمن حتى هذا القدر القليل من الخير إن عمله في الدنيا يرى جزاءه في الآخرة، ومفهوم الخطاب : وما كان أكبر من ذلك، فبالأولى يُذكَرُ في منطوق الخطاب القليل ليستدل عليه وعلى الكثير بالأولى.)</span> ﴿وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ ير جزاءه]، قيل : هذا في الكفار، والأول في المؤمنين</p>
+<p class="t" id="v-1">1- 5 - إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا إذا حُرّكت حركتها الشديدة وَرُجَت رَجَا ] وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا كنوزها وموتاها، جُعل ما في جوفها من الدفائن أثقالا لها <span class="note">(كما يقال لما هو على ظهر الأرض ثَقَل عليها.)</span> ﴿وَقَالَ الْإِنسَانُ مَا لَهَا زُلْزِلَت هذه الزلزلة الشديدة، ولَفَظَت ما في بطنها ، وذلك عند النفحة الثانية حين تُزَلْزَلُ وتلفظ موتاها أحياءً ، لِمَا يَبهرُهم من الأمر الفظيع، كما يقول الكافر ]: مَنْ بَعَثَنَا مِن مَّرْقَدِنَا [سورة يس] لأنه كان لا يؤمن بالبعث، فأما المؤمن فيقول : هَذَا مَا وَعَدَ الرَّحْمَنُ وَصَدَقَ الْمُرْسَلُونَ [سورة يس] فيقولون ذلك يَوْمَئِذٍ تُحَدِّثُ أي : تُحَدِّثُ الخَلقَ أَخْبَارَهَا يُنْطِقُها اللهُ وتُخبرُ بما عُمِلَ عليها من خير وشر، وفي الحديث : تشهد على كل واحد بما عمل على ظهرها» بِأَنَّ رَبَّكَ أَوْحَى لَهَا تُحَدِّث أخبارها بسبب إيحاء ربك لها، وأَمْرِهِ إياها بالتحديث <span class="note">(الله يخلق فيها الإدراك، والإيحاء: يأتي بمعنى الأمر، ويأتي بمعنى الإلهام.)</span> .</p>
+<p class="t" id="v-6">6 - 8- ﴿يَوْمَئِذٍ يَصْدُرُ النَّاسُ يَصدُرُونَ <span class="note">(ينصرفون عن أماكن خروجهم من قبورهم إلى الموقف.)</span> عن مَخَارِجـهـم مـن القبور إلى الموقف أَشْنَانَا [متفرقين] بيض الوجوه ءامنين، وسُودَ الوجوهِ فَزِعين، أو يصدرونَ عن الموقف أشتاتًا يتفرق بهم طريقا الجنة والنار ﴿لَيْرَوْا أَعْمَلَهُمْ ) أي : جزاء أعمالهم فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ نَمْلَةٍ صغيرة خَيْرًا يَرَهُ ﴾ [ير ذلك مكتوبًا في كتابه محصى عليه، وقيل : ] يَرَ جزاءه <span class="note">(أي: من يعمل ذلك من السعداء، وإلا فالكافر لا يرى خيرًا في الآخرة ألبتة، بل يُطعم بحسناته في الدنيا حتى إذا أفضى إلى الآخرة لم يكن له منها نصيب، أي أن المؤمن حتى هذا القدر القليل من الخير إن عمله في الدنيا يرى جزاءه في الآخرة، ومفهوم الخطاب : وما كان أكبر من ذلك، فبالأولى يُذكَرُ في منطوق الخطاب القليل ليستدل عليه وعلى الكثير بالأولى.)</span> ﴿وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ ير جزاءه]، قيل : هذا في الكفار، والأول في المؤمنين</p>
   </section>
 </main>
+
+<script>
+(function(){
+  var anchors = Array.prototype.slice.call(document.querySelectorAll('.tafseer [id^="v-"]'))
+    .map(function(el){ return parseInt(el.id.slice(2), 10); })
+    .filter(function(n){ return !isNaN(n); });
+  var select = document.getElementById('verseSelect');
+  var vnum = document.getElementById('vnum');
+  function el(n){ return document.getElementById('v-' + n); }
+  function currentVerse(){
+    var cur = anchors[0];
+    for (var i = 0; i < anchors.length; i++){
+      var e = el(anchors[i]);
+      if (e && e.getBoundingClientRect().top <= 140) cur = anchors[i];
+    }
+    return cur;
+  }
+  function show(n){
+    vnum.textContent = 'آية ' + String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+    if (select) select.value = String(n);
+  }
+  function go(n){
+    var e = el(n);
+    if (e){ e.scrollIntoView({block:'start', behavior:'smooth'}); show(n); }
+  }
+  document.getElementById('prevVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i > 0) go(anchors[i-1]);
+  });
+  document.getElementById('nextVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i >= 0 && i < anchors.length-1) go(anchors[i+1]);
+  });
+  select.addEventListener('change', function(){
+    if (select.value !== '') go(parseInt(select.value, 10));
+  });
+  window.addEventListener('scroll', function(){ show(currentVerse()); }, {passive:true});
+  if (anchors.length) show(anchors[0]);
+})();
+</script>
+
 </body>
 </html>

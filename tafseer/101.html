@@ -40,6 +40,13 @@
       .tnav a { color:#1a0dab; text-decoration:none; }
       .tnav a:hover { text-decoration:underline; }
       .tnav .spacer { flex:1; }
+    
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; position:sticky; top:0; z-index:10; }
+      .vnav select { font-family:inherit; font-size:1rem; padding:.3rem .5rem; border:1px solid #d8d2c4; border-radius:8px; background:#fff; max-width:10rem; }
+      .vnav button { font-family:inherit; font-size:1rem; padding:.3rem .9rem; cursor:pointer; background:#1e6b52; color:#fff; border:none; border-radius:8px; }
+      .vnav button:hover { background:#15533f; }
+      .vnav .vnum { font-weight:700; min-width:3.4rem; text-align:center; }
+
     </style>
 </head>
 <body>
@@ -48,6 +55,17 @@
 
   <h1>سورة القارعة</h1>
   <p class="sub">Al-Qari'ah — 11 آيات</p>
+<div class="vnav">
+  <button type="button" id="prevVerse">← السابقة</button>
+  <span class="vnum" id="vnum">آية —</span>
+  <button type="button" id="nextVerse">التالية →</button>
+  <select id="verseSelect" aria-label="الانتقال إلى آية">
+    <option value="">الانتقال إلى آية…</option>
+<option value="1">١</option>
+<option value="6">٦</option>
+  </select>
+</div>
+
   <section class="verses">
 <p class="verse"><span class="num">1.</span> ٱلۡقَارِعَةُ</p>
 <p class="verse"><span class="num">2.</span> مَا ٱلۡقَارِعَةُ</p>
@@ -62,10 +80,51 @@
 <p class="verse"><span class="num">11.</span> نَارٌ حَامِيَةُۢ</p>
   </section>
   <section class="tafseer">
-<p class="t">1 - 5- الْقَارِعَةُ [التي تقرع القلوب لشدة هولها وهي يوم القيامة، وأصل القرع : الضرب، ومنه قرع الباب] مَا الْقَارِعَةُ كُرّر تفخيما لشأنها وَمَا أَدْرَكَ مَا الْقَارِعَةُ أي شيء أَعلَمَك ما هي وما مقدار أهوالها؟ ويذكر هذا للتعجيب والتفخيم ] يَوْمَ أي : تَقرَعُ يومَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ شَبَّهَهم بالفراش في الكثرة والانتشار والضَّعْفِ والذلة والتطاير إلى الداعي من كل جانب كما يتطايرُ الفَراسُ إلى النار <span class="note">(أي : عندما يُدعون إلى المحشر يذهبون إليه من كل جهة كما يتطاير الفراش إلى النار.)</span> ﴿وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنفُوشِ [أي كالصُّوف المَنْدُوف <span class="note">(المندوفُ : المطروق بالمندَف، وهو عودٌ أو قضيب يُضرب به الصوف حتى ينتفش ويذهب تَلَيُّدُه.)</span>] شَبَّهَ الجِبالَ بالعِهْنِ وهو الصُّوفُ المُصَبَّعُ ألوانًا لأنها ألوان، وَمِنَ الْجِبَالِ جُدَدُ <span class="note">(جُدَدٌ : أَي طُرُقٌ ، واحدتها جُدَّةٌ ، مِثلُ مُدَّةٍ ومُدَد، وأما جَمعُ جَدِيدٍ فَجُدُدٌ، مثل سرير وسرر)</span> بِيضُ وَحُمْرُ تُخْتَلِفُ أَلْوَانُهَا</p>
+<p class="t" id="v-1">1 - 5- الْقَارِعَةُ [التي تقرع القلوب لشدة هولها وهي يوم القيامة، وأصل القرع : الضرب، ومنه قرع الباب] مَا الْقَارِعَةُ كُرّر تفخيما لشأنها وَمَا أَدْرَكَ مَا الْقَارِعَةُ أي شيء أَعلَمَك ما هي وما مقدار أهوالها؟ ويذكر هذا للتعجيب والتفخيم ] يَوْمَ أي : تَقرَعُ يومَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ شَبَّهَهم بالفراش في الكثرة والانتشار والضَّعْفِ والذلة والتطاير إلى الداعي من كل جانب كما يتطايرُ الفَراسُ إلى النار <span class="note">(أي : عندما يُدعون إلى المحشر يذهبون إليه من كل جهة كما يتطاير الفراش إلى النار.)</span> ﴿وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنفُوشِ [أي كالصُّوف المَنْدُوف <span class="note">(المندوفُ : المطروق بالمندَف، وهو عودٌ أو قضيب يُضرب به الصوف حتى ينتفش ويذهب تَلَيُّدُه.)</span>] شَبَّهَ الجِبالَ بالعِهْنِ وهو الصُّوفُ المُصَبَّعُ ألوانًا لأنها ألوان، وَمِنَ الْجِبَالِ جُدَدُ <span class="note">(جُدَدٌ : أَي طُرُقٌ ، واحدتها جُدَّةٌ ، مِثلُ مُدَّةٍ ومُدَد، وأما جَمعُ جَدِيدٍ فَجُدُدٌ، مثل سرير وسرر)</span> بِيضُ وَحُمْرُ تُخْتَلِفُ أَلْوَانُهَا</p>
 <p class="t">[سورة فاطر ] وبالمنفوش مِنْهُ لتَفَرُّقِ أَجزائها .</p>
-<p class="t">6 - 11- فَأَمَّا مَن ثَقُلَتْ مَوَازِينُهُ ) [أي : رَجَحَت بالحسنات] باتِّباعِهِمُ الحَقَّ، وهي جمع موزون وهو العمل الذي له وَزْنٌ وخَطَر <span class="note">(الخَطَرُ : القَدْرُ والمَنْزِلَة والشَّرَف.)</span> عند الله فَهُوَ فِي عِيشَةٍ رَاضِيَةِ ذاتِ رِضًا ، أو مَرْضِيةٍ ﴿وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ [ورجحت بالسيئات] باتباعهم الباطِلَ فَأُمُّهُ هَاوِيَةٌ فَمَسْكَنُه ومَأواهُ النارُ ، وقيل للمَأْوَى : أم على التشبيه، لأن الأمَّ مَأوى الوَلدِ ومَفْزَعُه <span class="note">(المَفْزَع : الملجأ والمُستغاث ، أي : يأوي الولد إليها ويلتجأ ويستغيث بها.)</span>، [أي : فمصيره جهنم، فهي التي تَضُمُّه ] ﴿وَمَا أَدْرَاكَ مَا هِيَه ثم فَسَّرَها فقال : نَارُ حَامِيَةٌ ) بَلَغَتِ النهاية في الحرارة ووصف النار بالهاوية لهوي أهل النار - أي سقوطهم - فيها ] .</p>
+<p class="t" id="v-6">6 - 11- فَأَمَّا مَن ثَقُلَتْ مَوَازِينُهُ ) [أي : رَجَحَت بالحسنات] باتِّباعِهِمُ الحَقَّ، وهي جمع موزون وهو العمل الذي له وَزْنٌ وخَطَر <span class="note">(الخَطَرُ : القَدْرُ والمَنْزِلَة والشَّرَف.)</span> عند الله فَهُوَ فِي عِيشَةٍ رَاضِيَةِ ذاتِ رِضًا ، أو مَرْضِيةٍ ﴿وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ [ورجحت بالسيئات] باتباعهم الباطِلَ فَأُمُّهُ هَاوِيَةٌ فَمَسْكَنُه ومَأواهُ النارُ ، وقيل للمَأْوَى : أم على التشبيه، لأن الأمَّ مَأوى الوَلدِ ومَفْزَعُه <span class="note">(المَفْزَع : الملجأ والمُستغاث ، أي : يأوي الولد إليها ويلتجأ ويستغيث بها.)</span>، [أي : فمصيره جهنم، فهي التي تَضُمُّه ] ﴿وَمَا أَدْرَاكَ مَا هِيَه ثم فَسَّرَها فقال : نَارُ حَامِيَةٌ ) بَلَغَتِ النهاية في الحرارة ووصف النار بالهاوية لهوي أهل النار - أي سقوطهم - فيها ] .</p>
   </section>
 </main>
+
+<script>
+(function(){
+  var anchors = Array.prototype.slice.call(document.querySelectorAll('.tafseer [id^="v-"]'))
+    .map(function(el){ return parseInt(el.id.slice(2), 10); })
+    .filter(function(n){ return !isNaN(n); });
+  var select = document.getElementById('verseSelect');
+  var vnum = document.getElementById('vnum');
+  function el(n){ return document.getElementById('v-' + n); }
+  function currentVerse(){
+    var cur = anchors[0];
+    for (var i = 0; i < anchors.length; i++){
+      var e = el(anchors[i]);
+      if (e && e.getBoundingClientRect().top <= 140) cur = anchors[i];
+    }
+    return cur;
+  }
+  function show(n){
+    vnum.textContent = 'آية ' + String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+    if (select) select.value = String(n);
+  }
+  function go(n){
+    var e = el(n);
+    if (e){ e.scrollIntoView({block:'start', behavior:'smooth'}); show(n); }
+  }
+  document.getElementById('prevVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i > 0) go(anchors[i-1]);
+  });
+  document.getElementById('nextVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i >= 0 && i < anchors.length-1) go(anchors[i+1]);
+  });
+  select.addEventListener('change', function(){
+    if (select.value !== '') go(parseInt(select.value, 10));
+  });
+  window.addEventListener('scroll', function(){ show(currentVerse()); }, {passive:true});
+  if (anchors.length) show(anchors[0]);
+})();
+</script>
+
 </body>
 </html>

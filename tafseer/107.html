@@ -40,6 +40,13 @@
       .tnav a { color:#1a0dab; text-decoration:none; }
       .tnav a:hover { text-decoration:underline; }
       .tnav .spacer { flex:1; }
+    
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; position:sticky; top:0; z-index:10; }
+      .vnav select { font-family:inherit; font-size:1rem; padding:.3rem .5rem; border:1px solid #d8d2c4; border-radius:8px; background:#fff; max-width:10rem; }
+      .vnav button { font-family:inherit; font-size:1rem; padding:.3rem .9rem; cursor:pointer; background:#1e6b52; color:#fff; border:none; border-radius:8px; }
+      .vnav button:hover { background:#15533f; }
+      .vnav .vnum { font-weight:700; min-width:3.4rem; text-align:center; }
+
     </style>
 </head>
 <body>
@@ -48,6 +55,17 @@
 
   <h1>سورة الماعون</h1>
   <p class="sub">Al-Ma'un — 7 آيات</p>
+<div class="vnav">
+  <button type="button" id="prevVerse">← السابقة</button>
+  <span class="vnum" id="vnum">آية —</span>
+  <button type="button" id="nextVerse">التالية →</button>
+  <select id="verseSelect" aria-label="الانتقال إلى آية">
+    <option value="">الانتقال إلى آية…</option>
+<option value="1">١</option>
+<option value="4">٤</option>
+  </select>
+</div>
+
   <section class="verses">
 <p class="verse"><span class="num">1.</span> أَرَءَيۡتَ ٱلَّذِي يُكَذِّبُ بِٱلدِّينِ</p>
 <p class="verse"><span class="num">2.</span> فَذَٰلِكَ ٱلَّذِي يَدُعُّ ٱلۡيَتِيمَ</p>
@@ -58,10 +76,51 @@
 <p class="verse"><span class="num">7.</span> وَيَمۡنَعُونَ ٱلۡمَاعُونَ</p>
   </section>
   <section class="tafseer">
-<p class="t">1 - 3- أَرَعَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ ﴾ هل عَرَفْتَ الذِي يُكَذِّبُ بالجزاء من هو ؟ ولفظ أَرَعَيْتَ استفهام، والمراد به المبالغة في التعجيب من حال هذا المكذّب بالدين، وهو خطاب للنبي ، وقيل : هو خطاب لكل أحد] فَذَلِكَ الَّذِي يُكَذِّبُ بالجَزاء هو الذي يَدُعُ الْيَتِيمَ يَدْفَعُه دَفعًا عنيفًا بِجَفْوَةٍ وأَذى، وَيَرُدُّهُ رَدًّا قبيحًا بزَجْرٍ وخُشونَة وَلَا يَحُضُّ عَلَى طَعَامِ الْمِسْكِينِ ولا يَبْعَثُ أهله على بذل طعام المسكين ، أي : لَوْ ءامَنَ بالجَزاء وأيقن بالوعيد لخَشِيَ الله وعقابه ولم يُقدِم على ذلك، فحينَ أَقدَمَ عليه دَلَّ أنه مُكذِّبٌ بالجزاء . ثم وصل به قوله :</p>
-<p class="t">4 - 7- فَوَيْلٌ لِلْمُصَلِّينَ الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ الَّذِينَ هُمْ يعني بهذا المنافقينَ لا يُصَلُّونَها سِرًّا لأنهم لا يعتقدونَ يُرَاءُونَ وجوبها ، ويُصَلُّونَها عَلانية رياءً ، وقيل : فويل للمنافقين الذين يدخلون أنفسهم في جملة المصلين صورةً وهم غافلون عن صلاتهم، وأنهم وَيَمْنَعُونَ الْمَاعُونَ</p>
+<p class="t" id="v-1">1 - 3- أَرَعَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ ﴾ هل عَرَفْتَ الذِي يُكَذِّبُ بالجزاء من هو ؟ ولفظ أَرَعَيْتَ استفهام، والمراد به المبالغة في التعجيب من حال هذا المكذّب بالدين، وهو خطاب للنبي ، وقيل : هو خطاب لكل أحد] فَذَلِكَ الَّذِي يُكَذِّبُ بالجَزاء هو الذي يَدُعُ الْيَتِيمَ يَدْفَعُه دَفعًا عنيفًا بِجَفْوَةٍ وأَذى، وَيَرُدُّهُ رَدًّا قبيحًا بزَجْرٍ وخُشونَة وَلَا يَحُضُّ عَلَى طَعَامِ الْمِسْكِينِ ولا يَبْعَثُ أهله على بذل طعام المسكين ، أي : لَوْ ءامَنَ بالجَزاء وأيقن بالوعيد لخَشِيَ الله وعقابه ولم يُقدِم على ذلك، فحينَ أَقدَمَ عليه دَلَّ أنه مُكذِّبٌ بالجزاء . ثم وصل به قوله :</p>
+<p class="t" id="v-4">4 - 7- فَوَيْلٌ لِلْمُصَلِّينَ الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ الَّذِينَ هُمْ يعني بهذا المنافقينَ لا يُصَلُّونَها سِرًّا لأنهم لا يعتقدونَ يُرَاءُونَ وجوبها ، ويُصَلُّونَها عَلانية رياءً ، وقيل : فويل للمنافقين الذين يدخلون أنفسهم في جملة المصلين صورةً وهم غافلون عن صلاتهم، وأنهم وَيَمْنَعُونَ الْمَاعُونَ</p>
 <p class="t">لا يريدون بها قُربةً إلى ربهم ولا تأدية للفرض، فهم ينخفضون ويرتفعون، ولا يدرون ماذا يفعلون، ويُظهرون للناس أنهم يؤدون الفرائض ، وقيل : هم الذين يؤخرون الصلاة عن وقتها - أي بلا عذر حتى يأتي وقت الصلاة الأخرى ، وقيل : يؤخرونها تهاونا بها، وقيل: يؤخرونها عن وقتها تأخير ترك وإهمال ، وقيل : هم الغافلون الذين لا يُبالي أحدهم أصلَّى أم لم يُصَلِّ ، ويُرَاءُونَ في الصلاة وغيرها، أي : يُرون الناس أعمالهم ليروهم الثناء عليهم وَيَمْنَعُونَ الْمَاعُونَ ) ويمنعون الزكاة وما فيه منفعة، وعن أنس والحسن قالا : الحمد لله الذي قال عَن صَلَاتِهِمْ ولم يقل : في صلاتهم، لأن معنى <span class="note">(عن)</span>: أنهم ساهون عنها سهو ترك لها وقلة التفات إليها؛ وذلك فعل المنافقين، ومعنى <span class="note">(في)</span>: أن السهو يعتريهم فيها بوسوسة شيطان أو حديث نفس، وذلك لا يخلو عنه مسلم، وقد حصل مع رسول الله السهو في صلاته فضلًا عن غيره. والمراءاة : من الإراءة، لأن المرائي يُرائي الناس عمله وهم يُرُونَهُ الثناء عليه والإعجاب به. ولا يكون الرجل مرائيًا بإظهار الفرائض <span class="note">(أي: لا يكون مُرائيًا بمجرد إظهارها ، وهو كذلك في النوافل.)</span> ؛ فمِن حَقّها الإعلان بها لقوله : «لا غُمَّةَ <span class="note">(أي : لا تُستر ولا تُخفَى فرائضُه، وإنما تُظهرُ وتُعلَنُ ويُجهر بها.)</span> في فرائض الله، والإخفاء في التطوع أولى، فإن أظهرها قاصدًا للاقتداء به كان جميلا . والماعون: الزكاة، وعن ابن مسعود رضي الله عنه : ما يُتَعاوَرُ <span class="note">(يُتَعاوَرُ : أي : يُتداول بين الناس : أي : ينتقل من شخص لآخر على سبيل العارية.)</span> في العادة من الفأس والقِدْرِ والدلو والمقدحة ونحوها، وعن عائشة رضي الله عنها : الماء والنار والملح. الله</p>
   </section>
 </main>
+
+<script>
+(function(){
+  var anchors = Array.prototype.slice.call(document.querySelectorAll('.tafseer [id^="v-"]'))
+    .map(function(el){ return parseInt(el.id.slice(2), 10); })
+    .filter(function(n){ return !isNaN(n); });
+  var select = document.getElementById('verseSelect');
+  var vnum = document.getElementById('vnum');
+  function el(n){ return document.getElementById('v-' + n); }
+  function currentVerse(){
+    var cur = anchors[0];
+    for (var i = 0; i < anchors.length; i++){
+      var e = el(anchors[i]);
+      if (e && e.getBoundingClientRect().top <= 140) cur = anchors[i];
+    }
+    return cur;
+  }
+  function show(n){
+    vnum.textContent = 'آية ' + String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
+    if (select) select.value = String(n);
+  }
+  function go(n){
+    var e = el(n);
+    if (e){ e.scrollIntoView({block:'start', behavior:'smooth'}); show(n); }
+  }
+  document.getElementById('prevVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i > 0) go(anchors[i-1]);
+  });
+  document.getElementById('nextVerse').addEventListener('click', function(){
+    var i = anchors.indexOf(currentVerse());
+    if (i >= 0 && i < anchors.length-1) go(anchors[i+1]);
+  });
+  select.addEventListener('change', function(){
+    if (select.value !== '') go(parseInt(select.value, 10));
+  });
+  window.addEventListener('scroll', function(){ show(currentVerse()); }, {passive:true});
+  if (anchors.length) show(anchors[0]);
+})();
+</script>
+
 </body>
 </html>

@@ -85,17 +85,31 @@ def diacritic_ratio(s):
 
 
 def is_verse_line(s):
-    """Vrai si la ligne est un vers (بيت) : deux hémistiches séparés."""
+    """Vrai si la ligne est un vers (بيت) : deux hémistiches séparés, avec de
+    l'arabe de part et d'autre du séparateur."""
     raw = s.strip()
-    if '&nbsp;' in raw or '<br' in raw.lower():
+    if re.match(r'^\([0-9]+\)', raw):  # note de bas de page
+        return False
+    stripped = raw.strip('|').strip()
+    if not stripped or stripped in ('---', ':---', '---:', ':---:'):
+        return False
+    # &nbsp; entre deux hémistiches arabes
+    if re.search(r'[\u0621-\u064a].*?&nbsp;.*?[\u0621-\u064a]', raw):
         return True
-    if re.search(r'\s{3,}', raw):
+    # <br> entre deux hémistiches arabes (sur la même ligne)
+    if re.search(r'[\u0621-\u064a]\s*<br\s*/?>\s*[\u0621-\u064a]', raw, re.I):
         return True
-    if raw.startswith('|') and raw.count('|') >= 2:
+    # espaces multiples entre deux hémistiches arabes
+    if re.search(r'[\u0621-\u064a].*?\s{3,}.*?[\u0621-\u064a]', raw):
         return True
-    cleaned = re.sub(r'<[^>]+>', ' ', raw).replace('&nbsp;', ' ').strip()
-    if len(cleaned) < 80 and diacritic_ratio(raw) > 0.28:
+    # « ... » (ellipse) entre deux hémistiches arabes (OCR des espaces)
+    if re.search(r'[\u0621-\u064a]\s*\.\.\.+\s*[\u0621-\u064a]', raw):
         return True
+    # tableau markdown : | hémistiche 1 | hémistiche 2 |
+    if raw.startswith('|') and raw.count('|') >= 3:
+        cells = [c.strip() for c in raw.split('|')]
+        if any(re.search(r'[\u0621-\u064a]', c) for c in cells):
+            return True
     return False
 
 
@@ -334,7 +348,7 @@ def lesson_page(d, prev, nxt, all_lessons):
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{H.escape(d["title"])} — {SHEIKH} — موقع الشيخ العربي التبّان</title>
+    <title>{H.escape(verse_clean[:60])} — {SHEIKH} — موقع الشيخ العربي التبّان</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -349,15 +363,14 @@ def lesson_page(d, prev, nxt, all_lessons):
       </nav>
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
-        <h1>{H.escape(d["title"])}</h1>
-        <p class="sub">شرح {SHEIKH} — متن ابن عاشر</p>
+        <h1>{H.escape(verse_clean)}</h1>
+        <p class="sub">{H.escape(d["title"])} — شرح {SHEIKH} — متن ابن عاشر</p>
       </header>
       <div class="vnav">
         {prev_html}
         <a href="/fiqh-maliki/">↑ الفقه المالكي</a>
         {next_html}
       </div>
-      <div class="matn">{H.escape(verse_clean)}</div>
       <article>
 {paragraphs(d["sharh"])}
       </article>
@@ -385,7 +398,7 @@ def category_page(all_lessons):
     for title, lst in groups:
         cards = '\n'.join(
             f'<a class="card" href="{x["num"]}.html"><span class="dot">{ar(x["num"])}</span>'
-            f'<span class="label">{H.escape(x["verse"][:60].replace("&nbsp;"," "))}</span></a>'
+            f'<span class="label">{H.escape(x["verse"].replace("&nbsp;"," "))}</span></a>'
             for x in lst)
         html_parts.append(f'<div class="section-title">{H.escape(title)} ({len(lst)})</div>\n<div class="topics">\n{cards}\n</div>')
     body = '\n'.join(html_parts)

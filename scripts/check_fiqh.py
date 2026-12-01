@@ -59,8 +59,8 @@ src_counter = Counter(words(src_text))
 out_parts = []
 for f in sorted(glob.glob(str(OUT_DIR / '[0-9]*.html')), key=lambda x: int(re.sub(r'\D', '', x))):
     html = open(f, encoding='utf-8').read()
-    # extraire matn + article
-    m = re.search(r'<div class="matn">(.*?)</div>\s*<article>(.*?)</article>', html, re.S)
+    # extraire le vers (h1) + le شرح (article)
+    m = re.search(r'<h1>(.*?)</h1>.*?<article>(.*?)</article>', html, re.S)
     if m:
         out_parts.append(m.group(1))
         out_parts.append(m.group(2))

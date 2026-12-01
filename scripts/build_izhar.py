@@ -137,33 +137,46 @@ matan = parse_matan(matan_lines)
 taliq = parse_taliq(taliq_lines)
 
 # ─── découper « معنى لا إله إلا الله » / « معنى محمد رسول الله » ─────────
+MATN_SPLITS = ['ومعنى محمد', 'وأعظم الذنوب']
+TALIQ_SPLITS = ['(ومعنى محمد', '(وأعظم']
+
 def _split_matan(matan):
     out = []
     for bab, blk in matan:
-        hit = next((i for i, ln in enumerate(blk) if 'ومعنى محمد' in ln), None)
-        if hit is None:
+        split_done = False
+        for marker in MATN_SPLITS:
+            hit = next((i for i, ln in enumerate(blk) if marker in ln), None)
+            if hit is None:
+                continue
+            ln = blk[hit]
+            idx = ln.index(marker)
+            before = blk[:hit] + ([ln[:idx].rstrip()] if idx > 0 else [])
+            after = [ln[idx:].lstrip()] + blk[hit + 1:]
+            if before:
+                out.append((bab, before))
+            out.append((bab, after))
+            split_done = True
+            break
+        if not split_done:
             out.append((bab, blk))
-            continue
-        ln = blk[hit]
-        idx = ln.index('ومعنى محمد')
-        before = blk[:hit] + ([ln[:idx].rstrip()] if idx > 0 else [])
-        after = [ln[idx:].lstrip()] + blk[hit + 1:]
-        if before:
-            out.append((bab, before))
-        out.append((bab, after))
     return out
 
 def _split_taliq(taliq):
     out = []
     for bab, blk in taliq:
-        hit = next((i for i, ln in enumerate(blk) if ln.lstrip().startswith('(ومعنى محمد')), None)
-        if hit is None:
+        split_done = False
+        for marker in TALIQ_SPLITS:
+            hit = next((i for i, ln in enumerate(blk) if ln.lstrip().startswith(marker)), None)
+            if hit is None:
+                continue
+            before, after = blk[:hit], blk[hit:]
+            if before:
+                out.append((bab, before))
+            out.append((bab, after))
+            split_done = True
+            break
+        if not split_done:
             out.append((bab, blk))
-            continue
-        before, after = blk[:hit], blk[hit:]
-        if before:
-            out.append((bab, before))
-        out.append((bab, after))
     return out
 
 matan = _split_matan(matan)
@@ -199,6 +212,7 @@ taliq = _insert_missing_taliq(taliq)
 # ─── titres ───────────────────────────────────────────────────────────────
 TITLE_OVERRIDES = [
     ('فصّل ومعنى لا إله', 'فصّل ومعنى لا إلهَ إلّا اللهُ أنْ أحدًا لا يقدرُ على الخلقِ إلّا اللهُ'),
+    ('وأعظم الذنوب', 'وأعظم الذنوب الكفر بأنواعه وأشده التعطيل وأبشعه الردة'),
     ('تُسَنُّ زِيَارَةُ قَبْر', 'زيارة قبر الرسول ﷺ'),
 ]
 

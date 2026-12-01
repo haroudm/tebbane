@@ -222,6 +222,11 @@ def classify(s):
     return (None, s)
 
 
+def norm_ord(w):
+    """Normalise l'ordinal : « شرح الحديث العشرين » (génitif) → « العشرون »."""
+    return re.sub(r'ين$', 'ون', w.strip())
+
+
 sections = []
 for src in SOURCES:
     lines = src.read_text(encoding='utf-8').splitlines()
@@ -255,11 +260,11 @@ for sec in sections:
     elif t == 'intro':
         intro = sec['body']
     elif t == 'hadith':
-        num = ORD.get(sec['payload'])
+        num = ORD.get(norm_ord(sec['payload']))
         if num:
             hadiths[num] = sec['body']
     elif t == 'sharh':
-        num = ORD.get(sec['payload'])
+        num = ORD.get(norm_ord(sec['payload']))
         if num:
             shuruh[num] = sec['body']
 

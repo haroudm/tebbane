@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+"""Extrait les محاضرات de « نفائس المحاضرات » (sauf المحاضرة الخمسون)
+et génère les pages HTML des leçons + la page catégorie « دروس ». """
+import re
+import html as H
+from pathlib import Path
+
+SRC = Path('/media/malek/DONNEES/pydev/ocr/data_out/نفائس المحاضرات_ocr_deepseek.md')
+OUT = Path('/media/malek/DONNEES/pydev/tebbane/dourous')
+OUT.mkdir(parents=True, exist_ok=True)
+
+ORDINALS = {
+    'الأولى': 1, 'الثانية': 2, 'الثالثة': 3, 'الرابعة': 4, 'الخامسة': 5,
+    'السادسة': 6, 'السابعة': 7, 'الثامنة': 8, 'التاسعة': 9, 'العاشرة': 10,
+    'الحادية عشرة': 11, 'الثانية عشرة': 12, 'الثالثة عشرة': 13, 'الرابعة عشرة': 14,
+    'الخامسة عشرة': 15, 'السادسة عشرة': 16, 'السابعة عشرة': 17, 'الثامنة عشرة': 18,
+    'التاسعة عشرة': 19, 'العشرون': 20, 'الحادية والعشرون': 21, 'الثانية والعشرون': 22,
+    'الثالثة والعشرون': 23, 'الرابعة والعشرون': 24, 'الخامسة والعشرون': 25,
+    'السادسة والعشرون': 26, 'السابعة والعشرون': 27, 'الثامنة والعشرون': 28,
+    'التاسعة والعشرون': 29, 'الثلاثون': 30, 'الحادية والثلاثون': 31,
+    'الثانية والثلاثون': 32, 'الثالثة والثلاثون': 33, 'الرابعة والثلاثون': 34,
+    'الخامسة والثلاثون': 35, 'السادسة والثلاثون': 36, 'السابعة والثلاثون': 37,
+    'الثامنة والثلاثون': 38, 'التاسعة والثلاثون': 39, 'الأربعون': 40,
+    'الحادية والأربعون': 41, 'الثانية والأربعون': 42, 'الثالثة والأربعون': 43,
+    'الرابعة والأربعون': 44, 'الخامسة والأربعون': 45, 'السادسة والأربعون': 46,
+    'السابعة والأربعون': 47, 'الثامنة والأربعون': 48, 'التاسعة والأربعون': 49,
+    'الخمسون': 50,
+}
+
+DIAC = str.maketrans({c: None for c in 'ًٌٍَُِّْٰ'})
+
+def normalize(s: str) -> str:
+    return s.translate(DIAC).replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا')
+
+def ordinal_to_int(ordinal: str):
+    key = normalize(ordinal).strip()
+    for k, v in ORDINALS.items():
+        if normalize(k) == key:
+            return v
+    return None
+
+def ar(n: int) -> str:
+    return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+
+# ─── Lecture et découpe ────────────────────────────────────────────────────
+lines = SRC.read_text(encoding='utf-8').splitlines()
+
+# positions des en-têtes de محاضرة
+lecture_starts = []
+for i, ln in enumerate(lines):
+    m = re.match(r'^#+\s*المحاضرة\s+(.+)$', ln.strip())
+    if m:
+        lecture_starts.append((i, m.group(1).strip()))
+
+# fin du fichier utile : la leçon 50 (سيرة الهرري) est exclue
+lectures = []
+for idx, (start, ordinal) in enumerate(lecture_starts):
+    num = ordinal_to_int(ordinal)
+    if num is None or num == 50:
+        continue
+    end = lecture_starts[idx + 1][0] if idx + 1 < len(lecture_starts) else len(lines)
+    lectures.append({'num': num, 'ordinal': ordinal, 'start': start, 'end': end, 'lines': lines[start:end]})
+
+# ─── Nettoyage et extraction titre/corps ───────────────────────────────────
+RUNNING = re.compile(r'^#*\s*(?:نفائس|نقائص|نقاش|تناقض)\s*المحاضرات\s*$')
+PAGE = re.compile(r'^\s*[٠-٩0-9]{1,3}\s*$')
+SEP = re.compile(r'^\s*-{3,}\s*$')
+FOOT = re.compile(r'^\s*\([٠-٩0-9]+\)\s*')
+
+def clean_and_split(body_lines):
+    """Retourne (title_lines, body_clean)."""
+    # titre = lignes entre le titre de la محاضرة et « بسم الله »
+    title = []
+    bism = None
+    for i, ln in enumerate(body_lines[1:], start=1):  # sauter l'en-tête محاضرة
+        n = normalize(ln.strip())
+        if n.startswith('بسم') or n.startswith('باسم'):
+            bism = i
+            break
+        title.append(ln)
+    if bism is None:
+        bism = 1
+    body = body_lines[bism:]
+    # nettoyage du corps
+    out = []
+    for ln in body:
+        if RUNNING.match(ln.strip()):
+            continue
+        if PAGE.match(ln.strip()):
+            continue
+        if SEP.match(ln.strip()):
+            continue
+        if FOOT.match(ln.strip()):
+            continue
+        out.append(ln)
+    return title, out
+
+# ─── Conversion markdown → HTML (corps) ────────────────────────────────────
+def inline(s: str) -> str:
+    s = H.escape(s)
+    s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
+    s = re.sub(r'\((١|٢|٣|٤|٥|٦|٧|٨|٩|٠)\)', '', s)
+    s = re.sub(r'\(\s*[٠-٩0-9]+\s*\)', '', s)
+    return s
+
+def body_to_html(clean_lines):
+    blocks = []
+    buf = []
+    def flush():
+        if buf:
+            blocks.append('<p>' + ' '.join(buf) + '</p>')
+            buf.clear()
+    bullets = []
+    def flush_bullets():
+        if bullets:
+            blocks.append('<ul>' + ''.join(f'<li>{x}</li>' for x in bullets) + '</ul>')
+            bullets.clear()
+    for ln in clean_lines:
+        s = ln.strip()
+        if not s:
+            flush_bullets(); flush()
+            continue
+        if s.startswith('- '):
+            flush()
+            bullets.append(inline(s[2:]))
+        elif s.startswith('#'):
+            flush_bullets(); flush()
+            level = len(s) - len(s.lstrip('#'))
+            txt = inline(s.lstrip('#').strip())
+            tag = 'h3' if level >= 3 else 'h2'
+            blocks.append(f'<{tag}>{txt}</{tag}>')
+        else:
+            flush_bullets()
+            buf.append(inline(s))
+    flush_bullets(); flush()
+    return '\n'.join(blocks)
+
+# ─── Préparation des données ───────────────────────────────────────────────
+data = []
+for L in lectures:
+    title_raw, body_clean = clean_and_split(L['lines'])
+    # titre : nettoyer les marqueurs ## et **
+    title_txt = []
+    for t in title_raw:
+        t = t.strip()
+        t = re.sub(r'^#+\s*', '', t)
+        t = re.sub(r'\*\*', '', t)
+        t = t.strip()
+        if t and not RUNNING.match(t) and not PAGE.match(t):
+            title_txt.append(t)
+    title = ' '.join(title_txt).strip()
+    # troncature au basmala / hamd s'ils ont débordé dans le titre
+    title = re.split(r'بسم الله|بِسْمِ الله|بِسْمِ اللَّه|الحمدُ لله|الحمد لله|الرَّحْمَنِ الرَّحِيم|الرَّحْمٰنِ الرَّحِيم', title)[0].strip()
+    title = re.sub(r'<[^>]+>', '', title).strip()
+    title = re.sub(r'\s+', ' ', title).strip()
+    data.append({
+        'num': L['num'],
+        'ordinal': L['ordinal'],
+        'title': title or 'محاضرة',
+        'body_html': body_to_html(body_clean),
+    })
+    print(f'{L["num"]:3d} | {L["ordinal"]} | {title[:60]}')
+
+# tri par numéro
+data.sort(key=lambda d: d['num'])
+print(f'\nTotal leçons : {len(data)}')
+
+# ─── Génération HTML ─────────────────────────────────────────────────────
+CSS = """
+      :root { --cream: #faf6ee; --card: #fff; --ink: #3a3528; --green: #1e6b52;
+        --green-dark: #15533f; --gold: #b48a3f; --border: #e7dcc3; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 0%, #f3ead5 0%, var(--cream) 46%);
+        color: var(--ink); font-family: 'Noto Naskh Arabic','Amiri',serif; line-height: 2; }
+      .frame { max-width: 780px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      nav.top { display:flex; justify-content:space-between; gap:.75rem; padding-bottom:.8rem;
+        border-bottom:1px solid var(--border); margin-bottom:1.4rem; }
+      nav.top a { color: var(--green-dark); text-decoration:none; font-weight:600; }
+      nav.top a:hover { color: var(--gold); }
+      header { text-align:center; margin-bottom:1.4rem; }
+      .basmala { font-size:1.25rem; font-weight:600; color: var(--green); }
+      h1 { margin:.6rem 0 0; font-size:clamp(1.5rem,4vw,2rem); font-weight:700; color:var(--green-dark); line-height:1.5; }
+      .sub { margin-top:.4rem; color:#7a6f58; font-size:1rem; }
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap;
+        padding:.6rem .8rem; margin-bottom:1.2rem; border:1px solid var(--border); border-radius:10px;
+        background:var(--card); position:sticky; top:0; z-index:10; }
+      .vnav a, .vnav button { font-family:inherit; font-size:1rem; padding:.3rem .9rem; text-decoration:none;
+        background:var(--green); color:#fff; border:none; border-radius:8px; cursor:pointer; }
+      .vnav a:hover, .vnav button:hover { background:var(--green-dark); }
+      .vnav a.disabled { background:#c9c0a8; pointer-events:none; }
+      .vnav select { font-family:inherit; font-size:1rem; padding:.3rem .5rem; border:1px solid #d8d2c4;
+        border-radius:8px; background:#fff; max-width:11rem; }
+      article { font-size:1.08rem; text-align:justify; }
+      article h2 { color:var(--green-dark); font-size:1.3rem; margin:1.4rem 0 .5rem; }
+      article h3 { color:var(--green-dark); font-size:1.15rem; margin:1.2rem 0 .4rem; }
+      article p { margin:.5rem 0; }
+      article ul { margin:.5rem 0; padding-inline-start:1.4rem; }
+      article li { margin:.3rem 0; }
+      footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
+      .topics { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:.7rem; }
+      .card { display:flex; align-items:center; gap:.8rem; padding:.8rem 1rem; background:var(--card);
+        border:1px solid var(--border); border-radius:12px; text-decoration:none; color:var(--ink); }
+      .card:hover { transform:translateY(-2px); border-color:var(--gold); }
+      .card .dot { flex:0 0 auto; width:2rem; height:2rem; display:grid; place-items:center;
+        border-radius:50%; background:var(--green); color:#fff; font-size:.8rem; }
+      .card .label { font-size:1rem; font-weight:600; }
+      .card .sub { display:block; font-size:.8rem; font-weight:400; color:#7a6f58; }
+"""
+
+def lesson_page(d, prev, nxt, all_lessons):
+    num, ordinal, title = d['num'], d['ordinal'], d['title']
+    opts = '\n'.join(
+        f'<option value="{x["num"]}">المحاضرة {x["ordinal"]}</option>' for x in all_lessons)
+    prev_html = (f'<a href="{prev["num"]}.html">← السابقة</a>' if prev else '<a class="disabled">← السابقة</a>')
+    next_html = (f'<a href="{nxt["num"]}.html">التالية →</a>' if nxt else '<a class="disabled">التالية →</a>')
+    return f'''<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>المحاضرة {ordinal} — {title} — موقع الشيخ العربي التبّان</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>{CSS}
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <nav class="top">
+        <a href="../">→ الرئيسية</a>
+        <a href="./">↑ دروس</a>
+      </nav>
+      <header>
+        <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <h1>المحاضرة {ordinal}</h1>
+        <p class="sub">{H.escape(title)}</p>
+      </header>
+      <div class="vnav">
+        {prev_html}
+        <select id="lessonSelect" onchange="if(this.value)location.href=this.value+'.html';">
+          <option value="{num}" selected>المحاضرة {ordinal}</option>
+{opts}
+        </select>
+        {next_html}
+      </div>
+      <article>
+{d['body_html']}
+      </article>
+      <div class="vnav" style="position:static;">
+        {prev_html}
+        <a href="./">↑ دروس</a>
+        {next_html}
+      </div>
+      <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
+    </div>
+  </body>
+</html>
+'''
+
+def category_page(all_lessons):
+    cards = '\n'.join(
+        f'<a class="card" href="{x["num"]}.html"><span class="dot">{ar(x["num"])}</span>'
+        f'<span class="label">المحاضرة {x["ordinal"]}<span class="sub">{H.escape(x["title"])}</span></span></a>'
+        for x in all_lessons)
+    return f'''<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>دروس — موقع الشيخ العربي التبّان رحمه الله</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>{CSS}
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <nav class="top">
+        <a href="../">→ الرئيسية</a>
+        <a href="../mushaf">مصحف ورش ←</a>
+      </nav>
+      <header>
+        <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <h1>دروس</h1>
+        <p class="sub">نفائس المحاضرات — {len(all_lessons)} محاضرة</p>
+      </header>
+      <div class="section-title">المحاضرات</div>
+      <div class="topics">
+{cards}
+      </div>
+      <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
+    </div>
+  </body>
+</html>
+'''
+
+# ─── Écriture des fichiers ───────────────────────────────────────────────
+for i, d in enumerate(data):
+    prev = data[i - 1] if i > 0 else None
+    nxt = data[i + 1] if i < len(data) - 1 else None
+    (OUT / f"{d['num']}.html").write_text(lesson_page(d, prev, nxt, data), encoding='utf-8')
+
+(OUT / 'index.html').write_text(category_page(data), encoding='utf-8')
+print('Fichiers écrits dans', OUT)

@@ -36,8 +36,8 @@ def clean_heading(s):
     s = s.strip()
     s = re.sub(r'^#{1,4}\s*', '', s)
     s = s.strip('*').strip()
-    s = re.sub(r'^\(?', '', s)
-    s = re.sub(r'\)?$', '', s)
+    s = s.strip('()').strip()
+    s = re.sub(r'[\s)\d]+$', '', s)
     return s.strip()
 
 
@@ -55,6 +55,7 @@ def is_bab(s):
     if re.match(r'^#{1,4}\s*', s):
         s = re.sub(r'^#{1,4}\s*', '', s)
     s = s.lstrip('*').strip()
+    s = s.strip('()').strip()
     n = _norm(s)
     return n.startswith('باب') and len(n) > 3
 

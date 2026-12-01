@@ -1,0 +1,412 @@
+#!/usr/bin/env python3
+"""Génère la catégorie « الفقه المالكي » à partir du شرح متن ابن عاشر
+(المسك العاطري — الجزء الثاني : الطهارة والصلاة).
+
+Découpage : un vers (بيت) à la fois, comme la tahawiyya. Chaque leçon = le vers
+du متن (en gras) + la portion du شرح qui l'explique.
+
+Auteur : الشيخ طاهر."""
+import re
+import html as H
+from pathlib import Path
+
+SRC = Path('/media/malek/DONNEES/pydev/ocr/data_out/المسك العاطر في شرح متن ابن عاشر - الطهارة والصلاة_ocr_deepseek.md')
+ROOT = Path('/media/malek/DONNEES/pydev/tebbane')
+OUT = ROOT / 'fiqh-maliki'
+OUT.mkdir(parents=True, exist_ok=True)
+
+SHEIKH = 'الشيخ طاهر'
+
+lines = SRC.read_text(encoding='utf-8').splitlines()
+if lines and lines[0].startswith('\ufeff'):
+    lines[0] = lines[0][1:]
+
+# ─── nettoyage ─────────────────────────────────────────────────────────────
+def is_noise(s):
+    s = s.strip()
+    if not s:
+        return True
+    if re.match(r'^[0-9]+$', s):
+        return True
+    if 'المسك العاطري' in s or 'الطبعة الأولى' in s:
+        return True
+    if s.startswith('---'):
+        return True
+    if s == 'برهان' or s == 'الواضح':
+        return True
+    # tags HTML OCR
+    if re.match(r'^<(/?(p|h[1-6]|div|br)[^>]*|/?p|/?h[1-6])', s):
+        return True
+    if s in ('1', '2', '3'):
+        return True
+    return False
+
+
+def is_heading(s):
+    s = s.strip()
+    return bool(re.match(r'^#{1,4} ', s)) or bool(re.match(r'^<h[1-4][^>]*>', s))
+
+
+def clean_heading(s):
+    s = s.strip()
+    s = re.sub(r'^#{1,4}\s*', '', s)
+    s = re.sub(r'^<h[1-4][^>]*>\s*', '', s)
+    s = re.sub(r'</?h[1-4][^>]*>\s*$', '', s)
+    return s.strip()
+
+
+def is_sharh_marker(s):
+    s = s.strip()
+    return s.startswith('**الشرح') or s.startswith('**الشَّرْح') or s.startswith('الشرح:') or s.startswith('الشَّرْحُ:')
+
+
+def _strip(s):
+    return ''.join(c for c in s if not (
+        '\u064b' <= c <= '\u0652' or '\u0653' <= c <= '\u065f'
+        or c == '\u0670' or '\u06d6' <= c <= '\u06ed' or c == '\u0640'))
+
+
+def _norm(s):
+    s = _strip(s)
+    for a, b in [('ٱ', 'ا'), ('أ', 'ا'), ('إ', 'ا'), ('آ', 'ا'), ('ء', 'ا'),
+                 ('ؤ', 'و'), ('ئ', 'ي'), ('ى', 'ي'), ('ة', 'ه')]:
+        s = s.replace(a, b)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def diacritic_ratio(s):
+    s = s.strip().lstrip('>').strip().replace('&nbsp;', ' ')
+    if not s:
+        return 0
+    dia = sum(1 for c in s if 0x064B <= ord(c) <= 0x0652 or ord(c) == 0x0670)
+    return dia / len(s)
+
+
+def clean_verse(s):
+    s = s.strip()
+    s = s.lstrip('>').strip()
+    s = s.lstrip('|').strip()
+    s = s.replace('&nbsp;', ' ')
+    s = re.sub(r'\s+', ' ', s)
+    return s.strip()
+
+
+# ─── découpage en sections (titre → bloc) ─────────────────────────────────
+# On repère les titres (headings) et les marqueurs شرح ; les vers d'une section
+# sont les lignes « fortement vocalisées » entre son titre et son شرح.
+sections = []   # {'title':..., 'verses':[...], 'sharh':[...]}
+cur = None
+mode = None  # 'verses' ou 'sharh'
+
+for ln in lines:
+    s = ln.strip()
+    if is_noise(s):
+        continue
+    if is_heading(s):
+        title = clean_heading(s)
+        if title in ('البرهان الواضح', 'في شرح متن ابن عاشر', 'البرهان الواضح في شرح متن ابن عاشر'):
+            continue
+        cur = {'title': title, 'verses': [], 'sharh': []}
+        sections.append(cur)
+        mode = 'verses'
+        continue
+    if cur is None:
+        continue
+    if is_sharh_marker(s):
+        mode = 'sharh'
+        continue
+    if mode == 'verses':
+        if diacritic_ratio(s) > 0.22 and len(s) < 130 and not s.startswith('('):
+            cur['verses'].append(clean_verse(s))
+        else:
+            cur['sharh'].append(s)
+    else:
+        cur['sharh'].append(s)
+
+def _slice_raw(raw_lines, norm_full, start, end):
+    """Coupe raw_lines (liste de lignes) selon les indices du texte normalisé."""
+    if start >= end:
+        return []
+    out = []
+    pos = 0
+    for ln in raw_lines:
+        s = ln.strip()
+        if not s:
+            continue
+        n = _norm(s)
+        if not n:
+            continue
+        ln_start = pos
+        ln_end = pos + len(n)
+        if ln_end <= start:
+            pos = ln_end + 1
+            continue
+        if ln_start >= end:
+            break
+        out.append(s)
+        pos = ln_end + 1
+    return out
+
+
+# ─── associer le شرح à chaque vers (heuristique de phrases) ────────────────
+lessons = []
+
+for sec in sections:
+    verses = sec['verses']
+    sharh = sec['sharh']
+    if not verses:
+        continue
+    # ancres = premier mot normalisé de chaque vers
+    anchors = []
+    for v in verses:
+        vn = _norm(v)
+        first_word = vn.split(' ')[0] if vn else ''
+        anchors.append(first_word)
+    # position de chaque ancre dans le شرح normalisé
+    sharh_norm = _norm('\n'.join(sharh))
+    # découper le شرح en segments par vers
+    # on cherche, pour chaque vers, la position de son ancre
+    bounds = []
+    for a in anchors:
+        p = sharh_norm.find(a) if a else -1
+        bounds.append(p)
+    # segments : vers i → sharh de bounds[i] à bounds[i+1] (ou fin)
+    n = len(verses)
+    for i, v in enumerate(verses):
+        start = bounds[i] if bounds[i] >= 0 else 0
+        end = bounds[i + 1] if i + 1 < n and bounds[i + 1] > start else len(sharh_norm)
+        # reconstitution brute : on coupe le texte du شرح sur les caractères
+        seg = _slice_raw(sharh, sharh_norm, start, end)
+        lessons.append({
+            'title': sec['title'],
+            'verse': v,
+            'sharh': seg,
+        })
+
+
+def _slice_raw(raw_lines, norm_full, start, end):
+    """Coupe raw_lines (liste de lignes) selon les indices du texte normalisé."""
+    if start >= end:
+        return []
+    # reconstruire les lignes brutes avec leurs indices normalisés
+    out = []
+    pos = 0
+    for ln in raw_lines:
+        s = ln.strip()
+        if not s:
+            continue
+        # inclure la partie de cette ligne dans [start, end)
+        n = _norm(s)
+        if not n:
+            continue
+        ln_start = pos
+        ln_end = pos + len(n)
+        # approximation : on prend la ligne si elle chevauche la plage
+        if ln_end <= start:
+            pos = ln_end + 1  # +1 pour le saut de ligne
+            continue
+        if ln_start >= end:
+            break
+        # découpe grossière : inclure la ligne entière (ou une portion)
+        out.append(s)
+        pos = ln_end + 1
+    return out
+
+
+def _slice_raw(raw_lines, norm_full, start, end):
+    """Coupe raw_lines (liste de lignes) selon les indices du texte normalisé."""
+    if start >= end:
+        return []
+    out = []
+    pos = 0
+    for ln in raw_lines:
+        s = ln.strip()
+        if not s:
+            continue
+        n = _norm(s)
+        if not n:
+            continue
+        ln_start = pos
+        ln_end = pos + len(n)
+        if ln_end <= start:
+            pos = ln_end + 1
+            continue
+        if ln_start >= end:
+            break
+        out.append(s)
+        pos = ln_end + 1
+    return out
+
+
+# ─── HTML ──────────────────────────────────────────────────────────────────
+def ar(n):
+    return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+
+
+CSS = """
+      :root { --cream:#faf6ee; --card:#fff; --ink:#3a3528; --green:#1e6b52;
+        --green-dark:#15533f; --gold:#b48a3f; --border:#e7dcc3; }
+      * { box-sizing:border-box; }
+      body { margin:0; min-height:100vh; background:radial-gradient(circle at 50% 0%,#f3ead5 0%,var(--cream) 46%);
+        color:var(--ink); font-family:'Noto Naskh Arabic','Amiri',serif; line-height:2; }
+      .frame { max-width:820px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+      nav.top { display:flex; justify-content:space-between; gap:.75rem; padding-bottom:.8rem;
+        border-bottom:1px solid var(--border); margin-bottom:1.4rem; }
+      nav.top a { color:var(--green-dark); text-decoration:none; font-weight:600; }
+      nav.top a:hover { color:var(--gold); }
+      header { text-align:center; margin-bottom:1.4rem; }
+      .basmala { font-size:1.25rem; font-weight:600; color:var(--green); }
+      h1 { margin:.6rem 0 0; font-size:clamp(1.4rem,4vw,1.9rem); font-weight:700; color:var(--green-dark); line-height:1.7; }
+      .sub { margin-top:.4rem; color:#7a6f58; font-size:1rem; }
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap;
+        padding:.6rem .8rem; margin-bottom:1.2rem; border:1px solid var(--border); border-radius:10px;
+        background:var(--card); position:sticky; top:0; z-index:10; }
+      .vnav a { font-family:inherit; font-size:1rem; padding:.3rem .9rem; text-decoration:none;
+        background:var(--green); color:#fff; border-radius:8px; }
+      .vnav a:hover { background:var(--green-dark); }
+      .vnav a.disabled { background:#c9c0a8; pointer-events:none; }
+      article { font-size:1.08rem; text-align:justify; }
+      article p { margin:.5rem 0; }
+      .matn { margin:1rem 0; padding:1rem 1.2rem; background:#f4eedd; border:1px solid var(--border);
+        border-radius:10px; font-weight:700; color:var(--green-dark); text-align:center; font-size:1.1rem; }
+      footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
+      .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold);
+        display:flex; align-items:center; gap:.6rem; }
+      .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+      .topics { display:grid; gap:.8rem; }
+      .card { display:flex; align-items:center; gap:.8rem; padding:.9rem 1rem; background:var(--card);
+        border:1px solid var(--border); border-radius:12px; text-decoration:none; color:var(--ink); }
+      .card:hover { transform:translateY(-2px); border-color:var(--gold); }
+      .card .dot { flex:0 0 auto; min-width:2.3rem; height:2rem; display:grid; place-items:center;
+        border-radius:50%; background:var(--green); color:#fff; font-size:.75rem; padding:0 .4rem; }
+      .card .label { font-size:1rem; font-weight:600; }
+      .card .sub { display:block; font-size:.8rem; font-weight:400; color:#7a6f58; }
+"""
+
+
+def paragraphs(block):
+    out = []
+    for raw in block:
+        s = raw.strip()
+        if not s:
+            continue
+        s = s.replace('&nbsp;', ' ')
+        s = H.escape(s)
+        # notes de bas de page : les rendre plus petites/grises
+        if re.match(r'^\([0-9]+\)', s):
+            out.append(f'<p class="foot">{s}</p>')
+        else:
+            out.append(f'<p>{s}</p>')
+    return '\n'.join(out)
+
+
+def lesson_page(d, prev, nxt, all_lessons):
+    prev_html = f'<a href="{prev["num"]}.html">← السابق</a>' if prev else '<a class="disabled">← السابق</a>'
+    next_html = f'<a href="{nxt["num"]}.html">التالي →</a>' if nxt else '<a class="disabled">التالي →</a>'
+    verse_clean = clean_verse(d['verse'])
+    return f'''<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{H.escape(d["title"])} — {SHEIKH} — موقع الشيخ العربي التبّان</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>{CSS}
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <nav class="top">
+        <a href="/">→ الرئيسية</a>
+        <a href="/fiqh-maliki/">↑ الفقه المالكي</a>
+      </nav>
+      <header>
+        <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <h1>{H.escape(d["title"])}</h1>
+        <p class="sub">شرح {SHEIKH} — متن ابن عاشر</p>
+      </header>
+      <div class="vnav">
+        {prev_html}
+        <a href="/fiqh-maliki/">↑ الفقه المالكي</a>
+        {next_html}
+      </div>
+      <div class="matn">{H.escape(verse_clean)}</div>
+      <article>
+{paragraphs(d["sharh"])}
+      </article>
+      <div class="vnav" style="position:static;">
+        {prev_html}
+        <a href="/fiqh-maliki/">↑ الفقه المالكي</a>
+        {next_html}
+      </div>
+      <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
+    </div>
+  </body>
+</html>
+'''
+
+
+def category_page(all_lessons):
+    # regrouper par section (titre)
+    groups = []
+    for d in all_lessons:
+        if not groups or groups[-1][0] != d['title']:
+            groups.append([d['title'], [d]])
+        else:
+            groups[-1][1].append(d)
+    html_parts = []
+    for title, lst in groups:
+        cards = '\n'.join(
+            f'<a class="card" href="{x["num"]}.html"><span class="dot">{ar(x["num"])}</span>'
+            f'<span class="label">{H.escape(x["verse"][:60].replace("&nbsp;"," "))}</span></a>'
+            for x in lst)
+        html_parts.append(f'<div class="section-title">{H.escape(title)} ({len(lst)})</div>\n<div class="topics">\n{cards}\n</div>')
+    body = '\n'.join(html_parts)
+    return f'''<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>الفقه المالكي — شرح متن ابن عاشر — موقع الشيخ العربي التبّان</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>{CSS}
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <nav class="top">
+        <a href="/">→ الرئيسية</a>
+        <a href="/tahawiyya/">العقيدة الطحاوية ←</a>
+      </nav>
+      <header>
+        <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <h1>الفقه المالكي</h1>
+        <p class="sub">المسك العاطري في شرح متن ابن عاشر — {SHEIKH} — الطهارة والصلاة</p>
+      </header>
+      {body}
+      <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
+    </div>
+  </body>
+</html>
+'''
+
+
+# ─── écriture ──────────────────────────────────────────────────────────────
+for i, d in enumerate(lessons):
+    d['num'] = i + 1
+
+for i, d in enumerate(lessons):
+    prev = lessons[i - 1] if i > 0 else None
+    nxt = lessons[i + 1] if i < len(lessons) - 1 else None
+    (OUT / f'{d["num"]}.html').write_text(lesson_page(d, prev, nxt, lessons), encoding='utf-8')
+
+(OUT / 'index.html').write_text(category_page(lessons), encoding='utf-8')
+
+print(f'{len(lessons)} leçons écrites dans {OUT}')
+print(f'{len(sections)} sections détectées')
+for s in sections:
+    print(f"  - {s['title']}: {len(s['verses'])} vers, {len(s['sharh'])} lignes de شرح")

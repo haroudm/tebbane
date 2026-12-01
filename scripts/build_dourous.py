@@ -45,18 +45,21 @@ def ar(n: int) -> str:
 # ─── Lecture et découpe ────────────────────────────────────────────────────
 lines = SRC.read_text(encoding='utf-8').splitlines()
 
-# positions des en-têtes de محاضرة
+# positions des en-têtes de محاضرة (heading #, gras **, ou texte simple)
 lecture_starts = []
 for i, ln in enumerate(lines):
-    m = re.match(r'^#+\s*المحاضرة\s+(.+)$', ln.strip())
-    if m:
-        lecture_starts.append((i, m.group(1).strip()))
+    s = ln.strip()
+    s2 = s.lstrip('#*').strip().rstrip('*').strip()
+    if len(s2) < 60:
+        m = re.match(r'^المحاضرة\s+(.+)$', s2)
+        if m:
+            lecture_starts.append((i, m.group(1).strip()))
 
-# fin du fichier utile : la leçon 50 (سيرة الهرري) est exclue
+# la leçon 50 (سيرة الهرري) et la 51 (موافقة الهرري) sont exclues
 lectures = []
 for idx, (start, ordinal) in enumerate(lecture_starts):
     num = ordinal_to_int(ordinal)
-    if num is None or num == 50:
+    if num is None or num >= 50:
         continue
     end = lecture_starts[idx + 1][0] if idx + 1 < len(lecture_starts) else len(lines)
     lectures.append({'num': num, 'ordinal': ordinal, 'start': start, 'end': end, 'lines': lines[start:end]})

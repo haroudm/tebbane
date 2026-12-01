@@ -62,7 +62,8 @@ for idx, (start, ordinal) in enumerate(lecture_starts):
     lectures.append({'num': num, 'ordinal': ordinal, 'start': start, 'end': end, 'lines': lines[start:end]})
 
 # ─── Nettoyage et extraction titre/corps ───────────────────────────────────
-RUNNING = re.compile(r'^#*\s*(?:نفائس|نقائص|نقاش|تناقض)\s*المحاضرات\s*$')
+RUNNING = re.compile(r'^[*#]*\s*(?:نفائس|نقائص|نقاش|تناقض)\s*المحاضرات\s*[*#]*$')
+RUNNING_TEXT = re.compile(r'(?:نفائس|نقائص|نقاش|تناقض)\s*المحاضرات')
 PAGE = re.compile(r'^\s*[٠-٩0-9]{1,3}\s*$')
 SEP = re.compile(r'^\s*-{3,}\s*$')
 FOOT = re.compile(r'^\s*\([٠-٩0-9]+\)\s*')
@@ -84,15 +85,19 @@ def clean_and_split(body_lines):
     # nettoyage du corps
     out = []
     for ln in body:
-        if RUNNING.match(ln.strip()):
+        ln2 = RUNNING_TEXT.sub('', ln)  # retirer le running header où qu'il soit
+        plain = re.sub(r'<[^>]+>', '', ln2).strip()
+        if not plain:
             continue
-        if PAGE.match(ln.strip()):
+        if RUNNING.match(plain):
             continue
-        if SEP.match(ln.strip()):
+        if PAGE.match(plain):
             continue
-        if FOOT.match(ln.strip()):
+        if SEP.match(plain):
             continue
-        out.append(ln)
+        if FOOT.match(plain):
+            continue
+        out.append(ln2)
     return title, out
 
 # ─── Conversion markdown → HTML (corps) ────────────────────────────────────
@@ -284,7 +289,7 @@ def category_page(all_lessons):
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>دروس</h1>
-        <p class="sub">نفائس المحاضرات — {len(all_lessons)} محاضرة</p>
+        <p class="sub">{len(all_lessons)} محاضرة</p>
       </header>
       <div class="section-title">المحاضرات</div>
       <div class="topics">

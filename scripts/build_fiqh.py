@@ -103,7 +103,7 @@ def is_verse_line(s):
     if re.search(r'[\u0621-\u064a].*?\s{3,}.*?[\u0621-\u064a]', raw):
         return True
     # « ... » (ellipse) entre deux hémistiches arabes (OCR des espaces)
-    if re.search(r'[\u0621-\u064a]\s*\.\.\.+\s*[\u0621-\u064a]', raw):
+    if re.search(r'[\u0621-\u064a]\s+\.\.\.+\s+[\u0621-\u064a]', raw):
         return True
     # tableau markdown : | hémistiche 1 | hémistiche 2 |
     if raw.startswith('|') and raw.count('|') >= 3:

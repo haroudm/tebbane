@@ -116,8 +116,9 @@ def is_verse_line(s):
 def clean_verse(s):
     s = re.sub(r'<[^>]+>', ' ', s)   # retirer les balises HTML résiduelles
     s = s.replace('&nbsp;', ' ')
+    s = s.replace('|', ' ')           # séparateur de tableau → espace
     s = re.sub(r'\s+', ' ', s).strip()
-    s = s.lstrip('>').lstrip('|').strip()
+    s = s.lstrip('>').strip()
     return s
 
 

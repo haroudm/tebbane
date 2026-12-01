@@ -30,10 +30,10 @@
       .vnav a:hover { background:var(--green-dark); }
       .vnav a.disabled { background:#c9c0a8; pointer-events:none; }
       .vnav select { font-family:inherit; font-size:1rem; padding:.3rem .5rem; border:1px solid #d8d2c4;
-        border-radius:8px; background:#fff; max-width:11rem; }
+        border-radius:8px; background:#fff; max-width:14rem; }
       article { font-size:1.08rem; text-align:justify; }
       article p { margin:.5rem 0; }
-      article b { color:var(--green-dark); }
+      article p.verse { font-weight:700; color:var(--green-dark); font-size:1.12rem; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
       .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold);
         display:flex; align-items:center; gap:.6rem; }
@@ -42,8 +42,8 @@
       .card { display:flex; align-items:center; gap:.8rem; padding:.9rem 1rem; background:var(--card);
         border:1px solid var(--border); border-radius:12px; text-decoration:none; color:var(--ink); }
       .card:hover { transform:translateY(-2px); border-color:var(--gold); }
-      .card .dot { flex:0 0 auto; width:2rem; height:2rem; display:grid; place-items:center;
-        border-radius:50%; background:var(--green); color:#fff; font-size:.8rem; }
+      .card .dot { flex:0 0 auto; min-width:2.3rem; height:2rem; display:grid; place-items:center;
+        border-radius:50%; background:var(--green); color:#fff; font-size:.75rem; padding:0 .4rem; }
       .card .label { font-size:1rem; font-weight:600; }
       .card .sub { display:block; font-size:.8rem; font-weight:400; color:#7a6f58; }
 
@@ -60,40 +60,174 @@
         <h1>دروس العقيدة الطحاوية</h1>
         <p class="sub">شرح الشيخ بن يوسف — الدروس: الشيخ غانم</p>
       </header>
-      <div class="section-title">الدروس (32)</div>
+      <div class="section-title">الدروس (166)</div>
       <div class="topics">
-<a class="card" href="1.html"><span class="dot">١</span><span class="label">مقدمة — أهمية العقيدة وشمولها<span class="sub">الدرس الأول</span></span></a>
-<a class="card" href="2.html"><span class="dot">٢</span><span class="label">﴿ولا شيء مثله﴾ — التوحيد والتنزيه<span class="sub">الدرس الثاني</span></span></a>
-<a class="card" href="3.html"><span class="dot">٣</span><span class="label">علم الكلام عند أهل الحق<span class="sub">الدرس الثالث</span></span></a>
-<a class="card" href="4.html"><span class="dot">٤</span><span class="label">﴿ولا يكون إلا ما يريد﴾ — المشيئة<span class="sub">الدرس الرابع</span></span></a>
-<a class="card" href="5.html"><span class="dot">٥</span><span class="label">﴿ما زال بصفاته قديمًا قبل خلقه﴾<span class="sub">الدرس الخامس</span></span></a>
-<a class="card" href="6.html"><span class="dot">٦</span><span class="label">﴿ليس بعد خلق الخلق استفاد اسم الخالق﴾<span class="sub">الدرس السادس</span></span></a>
-<a class="card" href="7.html"><span class="dot">٧</span><span class="label">﴿وأمرهم بطاعته ونهاهم عن معصيته﴾<span class="sub">الدرس السابع</span></span></a>
-<a class="card" href="8.html"><span class="dot">٨</span><span class="label">﴿لا رادّ لقضائه﴾ — القضاء والقدر<span class="sub">الدرس الثامن</span></span></a>
-<a class="card" href="9.html"><span class="dot">٩</span><span class="label">﴿القرآن كلام الله منه بدا بلا كيفية﴾<span class="sub">الدرس التاسع</span></span></a>
-<a class="card" href="10.html"><span class="dot">١٠</span><span class="label">﴿الرؤية حق لأهل الجنة بغير إحاطة﴾<span class="sub">الدرس العاشر</span></span></a>
-<a class="card" href="11.html"><span class="dot">١١</span><span class="label">تأويل أهل السنة لآيات الصفات<span class="sub">الدرس الحادي عشر</span></span></a>
-<a class="card" href="12.html"><span class="dot">١٢</span><span class="label">الإيمان بالرؤية<span class="sub">الدرس الثاني عشر</span></span></a>
-<a class="card" href="13.html"><span class="dot">١٣</span><span class="label">﴿المعراج حق﴾<span class="sub">الدرس الثالث عشر</span></span></a>
-<a class="card" href="14.html"><span class="dot">١٤</span><span class="label">﴿وقد علم الله فيما لم يزل عدد من يدخل الجنة﴾<span class="sub">الدرس الرابع عشر</span></span></a>
-<a class="card" href="15.html"><span class="dot">١٥</span><span class="label">﴿العلم علمان﴾ — علم الله الأزلي<span class="sub">الدرس الخامس عشر</span></span></a>
-<a class="card" href="16.html"><span class="dot">١٦</span><span class="label">﴿فلو اجتمع الخلق كلهم﴾ — الكتابة في اللوح<span class="sub">الدرس السادس عشر</span></span></a>
-<a class="card" href="17.html"><span class="dot">١٧</span><span class="label">﴿العرش والكرسي حق﴾<span class="sub">الدرس السابع عشر</span></span></a>
-<a class="card" href="18.html"><span class="dot">١٨</span><span class="label">﴿محيط بكل شيء﴾ — إحاطة العلم<span class="sub">الدرس الثامن عشر</span></span></a>
-<a class="card" href="19.html"><span class="dot">١٩</span><span class="label">﴿نؤمن بالملائكة والنبيين والكتب﴾<span class="sub">الدرس التاسع عشر</span></span></a>
-<a class="card" href="20.html"><span class="dot">٢٠</span><span class="label">﴿نسمّي أهل قبلتنا مؤمنين مسلمين﴾<span class="sub">الدرس العشرون</span></span></a>
-<a class="card" href="21.html"><span class="dot">٢١</span><span class="label">﴿ولا نجادل في القرآن﴾<span class="sub">الدرس الحادي والعشرون</span></span></a>
-<a class="card" href="22.html"><span class="dot">٢٢</span><span class="label">﴿ونستغفر لمسيئهم ونخاف عليهم﴾<span class="sub">الدرس الثاني والعشرون</span></span></a>
-<a class="card" href="23.html"><span class="dot">٢٣</span><span class="label">﴿والمؤمنون كلهم أولياء الرحمن﴾<span class="sub">الدرس الثالث والعشرون</span></span></a>
-<a class="card" href="24.html"><span class="dot">٢٤</span><span class="label">﴿ونرى الصلاة خلف كل برّ وفاجر﴾<span class="sub">الدرس الرابع والعشرون</span></span></a>
-<a class="card" href="25.html"><span class="dot">٢٥</span><span class="label">﴿ونتبع السنة والجماعة﴾<span class="sub">الدرس الخامس والعشرون</span></span></a>
-<a class="card" href="26.html"><span class="dot">٢٦</span><span class="label">﴿ونؤمن بالكرام الكاتبين﴾<span class="sub">الدرس السادس والعشرون</span></span></a>
-<a class="card" href="27.html"><span class="dot">٢٧</span><span class="label">﴿ونؤمن بالبعث وجزاء الأعمال﴾<span class="sub">الدرس السابع والعشرون</span></span></a>
-<a class="card" href="28.html"><span class="dot">٢٨</span><span class="label">﴿والجنة والنار مخلوقتان لا تفنيان﴾<span class="sub">الدرس الثامن والعشرون</span></span></a>
-<a class="card" href="29.html"><span class="dot">٢٩</span><span class="label">﴿والخير والشر مقدّران﴾<span class="sub">الدرس التاسع والعشرون</span></span></a>
-<a class="card" href="30.html"><span class="dot">٣٠</span><span class="label">﴿وفي دعاء الأحياء وصدقاتهم منفعة للأموات﴾<span class="sub">الدرس الثلاثون</span></span></a>
-<a class="card" href="31.html"><span class="dot">٣١</span><span class="label">﴿وبغضهم كفر ونفاق وطغيان﴾ — حب الصحابة<span class="sub">الدرس الحادي والثلاثون</span></span></a>
-<a class="card" href="32.html"><span class="dot">٣٢</span><span class="label">﴿ومن أحسن القول في أصحاب رسول الله﴾<span class="sub">الدرس الثاني والثلاثون</span></span></a>
+<a class="card" href="1.html"><span class="dot">١</span><span class="label">مقدمة — هذا ذِكْرُ بيانِ عقيدةِ أهلِ السنةِ والجماعةِ على مذهب فقهاء الملةِ أبى حنيفةَ النعمانِ…<span class="sub">الدرس ١</span></span></a>
+<a class="card" href="2.html"><span class="dot">٢</span><span class="label">نَقُولُ فِي تَوْحِيدِ اللَّهِ مُعْتَقِدِينَ بِتَوْفِيقِ اللَّهِ إن الله واحد لا شريك له<span class="sub">الدرس ٢</span></span></a>
+<a class="card" href="3.html"><span class="dot">٣</span><span class="label">وَلاَ شَيْءَ مِثْلُهُ<span class="sub">الدرس ٣</span></span></a>
+<a class="card" href="4.html"><span class="dot">٤</span><span class="label">ثُم علمُ الكلامِ علمٌ يُقَرِّرُهُ أهلُ الحقّ<span class="sub">الدرس ٤</span></span></a>
+<a class="card" href="5.html"><span class="dot">٥</span><span class="label">ولا شيء يعجزه<span class="sub">الدرس ٥</span></span></a>
+<a class="card" href="6.html"><span class="dot">٦</span><span class="label">ولا إله غيرُهُ<span class="sub">الدرس ٦</span></span></a>
+<a class="card" href="7.html"><span class="dot">٧</span><span class="label">قديمٌ بلا ابتداءٍ<span class="sub">الدرس ٧</span></span></a>
+<a class="card" href="8.html"><span class="dot">٨</span><span class="label">دائمٌ بلا انتهاءٍ<span class="sub">الدرس ٨</span></span></a>
+<a class="card" href="9.html"><span class="dot">٩</span><span class="label">لا يفنى ولا يَبِيدُ<span class="sub">الدرس ٩</span></span></a>
+<a class="card" href="10.html"><span class="dot">١٠</span><span class="label">ولا يكون إلا ما يريد<span class="sub">الدرس ١٠</span></span></a>
+<a class="card" href="11.html"><span class="dot">١١</span><span class="label">لا تَبْلُغُهُ الأوهامُ<span class="sub">الدرس ١١</span></span></a>
+<a class="card" href="12.html"><span class="dot">١٢</span><span class="label">ولا تدركه الأفهام<span class="sub">الدرس ١٢</span></span></a>
+<a class="card" href="13.html"><span class="dot">١٣</span><span class="label">ولا يشبه الأنام<span class="sub">الدرس ١٣</span></span></a>
+<a class="card" href="14.html"><span class="dot">١٤</span><span class="label">حىٌّ لا يموت قيومٌ لا ينام<span class="sub">الدرس ١٤</span></span></a>
+<a class="card" href="15.html"><span class="dot">١٥</span><span class="label">خالقٌ بلا حاجةٍ<span class="sub">الدرس ١٥</span></span></a>
+<a class="card" href="16.html"><span class="dot">١٦</span><span class="label">رازقٌ بلا مُؤْنة<span class="sub">الدرس ١٦</span></span></a>
+<a class="card" href="17.html"><span class="dot">١٧</span><span class="label">مُمِيتٌ بلا مَخَافةٍ<span class="sub">الدرس ١٧</span></span></a>
+<a class="card" href="18.html"><span class="dot">١٨</span><span class="label">باعثٌ بلا مشقة<span class="sub">الدرس ١٨</span></span></a>
+<a class="card" href="19.html"><span class="dot">١٩</span><span class="label">مَا زَالَ بِصِفَاتِهِ قَدِيمًا قَبْلَ خَلِقِهِ، لَمْ يَزْدَدْ بِكَوْنِهِمْ شَيْئًا لَمْ…<span class="sub">الدرس ١٩</span></span></a>
+<a class="card" href="20.html"><span class="dot">٢٠</span><span class="label">ليسَ بعدَ خلق الخلق استفاد اسم الخالق ولا بإحداثِهِ البريةَ استفاد اسمَ البارئ<span class="sub">الدرس ٢٠</span></span></a>
+<a class="card" href="21.html"><span class="dot">٢١</span><span class="label">له معنى الربوبية ولا مربوب ومعنى الخالق ولا مخلوق<span class="sub">الدرس ٢١</span></span></a>
+<a class="card" href="22.html"><span class="dot">٢٢</span><span class="label">وكما أنه مُحْيي الْموتَى بعدَمَا أحيا استحق هذا الاسم قبل إحيائهم<span class="sub">الدرس ٢٢</span></span></a>
+<a class="card" href="23.html"><span class="dot">٢٣</span><span class="label">كذلك استحق اسم الخالق قبل إنشائهم<span class="sub">الدرس ٢٣</span></span></a>
+<a class="card" href="24.html"><span class="dot">٢٤</span><span class="label">ذلك بأنه على كل شىءٍ قديرٌ وكلُّ شىءٍ إليه فقيرٌ وكلُّ أمرٍ عليه يسيرٌ لا يحتاج إلى شىء…<span class="sub">الدرس ٢٤</span></span></a>
+<a class="card" href="25.html"><span class="dot">٢٥</span><span class="label">خلق الخلق بعلمِه وقدر لَهم أقدارًا وضرب لهم آجَالاً ولم يَخْفَ عليه شىءٌ قبل أن يَخلُقَ…<span class="sub">الدرس ٢٥</span></span></a>
+<a class="card" href="26.html"><span class="dot">٢٦</span><span class="label">وأمرهم بطاعتِه ونَهَاهم عن معصيته<span class="sub">الدرس ٢٦</span></span></a>
+<a class="card" href="27.html"><span class="dot">٢٧</span><span class="label">وكلُّ شَيْءٍ يَجْرِي بتقديره ومشيئته<span class="sub">الدرس ٢٧</span></span></a>
+<a class="card" href="28.html"><span class="dot">٢٨</span><span class="label">ومشيئته تنفذ لا مشيئة للعبادِ إلا ما شاء لَهم فَمَا شاء لهم كان وما لَم يشأ لَم يكن<span class="sub">الدرس ٢٨</span></span></a>
+<a class="card" href="29.html"><span class="dot">٢٩</span><span class="label">يهدِى من يشاء ويعصِمُ ويُعافِى فضلاً، ويُضِلُّ من يشاءُ ويَخذُلُ ويبتلِى عدلاً<span class="sub">الدرس ٢٩</span></span></a>
+<a class="card" href="30.html"><span class="dot">٣٠</span><span class="label">وكلُّهم يتقلَّبون في مشيئتِهِ بين فضلِه وعدله<span class="sub">الدرس ٣٠</span></span></a>
+<a class="card" href="31.html"><span class="dot">٣١</span><span class="label">وهو متعالٍ عن الأضدادِ والأنْدَادِ<span class="sub">الدرس ٣١</span></span></a>
+<a class="card" href="32.html"><span class="dot">٣٢</span><span class="label">لا رادَّ لقضائِه<span class="sub">الدرس ٣٢</span></span></a>
+<a class="card" href="33.html"><span class="dot">٣٣</span><span class="label">ولا معقِّبَ لِحُكْمِهِ ولا غالبَ لأمرِهِ<span class="sub">الدرس ٣٣</span></span></a>
+<a class="card" href="34.html"><span class="dot">٣٤</span><span class="label">ءامَنَّا بذلك كلِّهِ وأيْقَنَّا أنَّ كلاًّ من عندِهِ<span class="sub">الدرس ٣٤</span></span></a>
+<a class="card" href="35.html"><span class="dot">٣٥</span><span class="label">وإن مُحَمَّدًا صلى الله عليه وسلم عبدُهُ الْمُصْطَفَى ونبيه الْمُجْتَبَى ورسوله الْمُرْ…<span class="sub">الدرس ٣٥</span></span></a>
+<a class="card" href="36.html"><span class="dot">٣٦</span><span class="label">وكلُّ دعوَى نبوةٍ بعدَ نبوتِهِ فَغَيٌّ وهَوَى<span class="sub">الدرس ٣٦</span></span></a>
+<a class="card" href="37.html"><span class="dot">٣٧</span><span class="label">وهو المبعوثُ إلى عامَّةِ الجِنّ وكافَّةِ الوَرَى بالحقّ والْهُدَى وبالنُّورِ والضّياءِ<span class="sub">الدرس ٣٧</span></span></a>
+<a class="card" href="38.html"><span class="dot">٣٨</span><span class="label">وإنَّ القرءان كلامُ اللهِ منه بدَا بلا كيفية قولاً<span class="sub">الدرس ٣٨</span></span></a>
+<a class="card" href="39.html"><span class="dot">٣٩</span><span class="label">وأنزلَهُ على رسولِهِ وحيًا، وصَدَّقَهُ المؤمنون على ذلك حقًا، وأيقَنُوا أنه كلام الله ب…<span class="sub">الدرس ٣٩</span></span></a>
+<a class="card" href="40.html"><span class="dot">٤٠</span><span class="label">فلما أوعدَ اللهُ بسقر لِمن قال ﴿إن هَذَا إلاَ قولُ البَشَر﴾ علمنا وأيْقَنَّا أنه قولُ خ…<span class="sub">الدرس ٤٠</span></span></a>
+<a class="card" href="41.html"><span class="dot">٤١</span><span class="label">ومن وصف الله بِمعنًى من معانِي البشر فقد كفر، فمن أبصر هذا اعتبر وعن مثل قول الكفار انز…<span class="sub">الدرس ٤١</span></span></a>
+<a class="card" href="42.html"><span class="dot">٤٢</span><span class="label">والرؤية حقٌّ لأهلِ الجنةِ بغيرِ إحاطةٍ ولا كيفيةٍ<span class="sub">الدرس ٤٢</span></span></a>
+<a class="card" href="43.html"><span class="dot">٤٣</span><span class="label">كما نطق به كتاب ربنا ﴿وجوهٌ يومئذٍ ناضرةٌ إلى رَبّها ناظرةٌ﴾<span class="sub">الدرس ٤٣</span></span></a>
+<a class="card" href="44.html"><span class="dot">٤٤</span><span class="label">وتفسيرُهُ على ما أراده الله تعالى وعَلِمَهُ<span class="sub">الدرس ٤٤</span></span></a>
+<a class="card" href="45.html"><span class="dot">٤٥</span><span class="label">وكلُّ ما جاء في ذلك من الحديث الصحيح عن الرسول صلى الله عليه وسلم فهو كَمَا قَال ومعناه…<span class="sub">الدرس ٤٥</span></span></a>
+<a class="card" href="46.html"><span class="dot">٤٦</span><span class="label">فإنَّه ما سلم في دينه إلا من سَلَّمَ لله عزَّ وجلَّ ولِرسولِه صلَّى الله عليه وسلم وردّ…<span class="sub">الدرس ٤٦</span></span></a>
+<a class="card" href="47.html"><span class="dot">٤٧</span><span class="label">ولا تثبت قدمٌ في الإسلام إلا على ظَهرِ التَّسلِيم والاستسلام<span class="sub">الدرس ٤٧</span></span></a>
+<a class="card" href="48.html"><span class="dot">٤٨</span><span class="label">فمن رامَ عِلْمَ ما حُظِرَ عنه عِلمُهُ ولِم يقنعْ بالتسليم فهمُهُ حَجَبَه مَرامُهُ عن خا…<span class="sub">الدرس ٤٨</span></span></a>
+<a class="card" href="49.html"><span class="dot">٤٩</span><span class="label">ولا يصِحُّ الإيمانُ بالرؤيةِ لأهلِ دارِ السلامِ لِمَن اعتبرها منهم بوهمٍ أو تَأَوَّلَها…<span class="sub">الدرس ٤٩</span></span></a>
+<a class="card" href="50.html"><span class="dot">٥٠</span><span class="label">إذ كان تأويلُ الرؤيةِ وتأويلُ كلّ معنًى يُضاف إلى الربوبية بترك التأويل ولزوم التسليم و…<span class="sub">الدرس ٥٠</span></span></a>
+<a class="card" href="51.html"><span class="dot">٥١</span><span class="label">ومَنْ لَمْ يَتَوَقَّ النَّفْىَ والتشبيهَ زَلَّ ولَمْ يُصِبِ التنزيهَ<span class="sub">الدرس ٥١</span></span></a>
+<a class="card" href="52.html"><span class="dot">٥٢</span><span class="label">فإنَّ ربنا جَلَّ وعَلاَ موصوفٌ بصفاتِ الوحدانية<span class="sub">الدرس ٥٢</span></span></a>
+<a class="card" href="53.html"><span class="dot">٥٣</span><span class="label">منعوتٌ بنعوتِ الفردانيةِ<span class="sub">الدرس ٥٣</span></span></a>
+<a class="card" href="54.html"><span class="dot">٥٤</span><span class="label">ليس في معناه أحدٌ من البَرِيَّةِ<span class="sub">الدرس ٥٤</span></span></a>
+<a class="card" href="55.html"><span class="dot">٥٥</span><span class="label">وتعالى عن الحدود والغايات والأركان والأعضاء والأدوات، لا تحويه الجهات الست كسائر المبتدعات<span class="sub">الدرس ٥٥</span></span></a>
+<a class="card" href="56.html"><span class="dot">٥٦</span><span class="label">والمعراجُ حَقٌّ<span class="sub">الدرس ٥٦</span></span></a>
+<a class="card" href="57.html"><span class="dot">٥٧</span><span class="label">وقد أُسْرِىَ بالنبِىّ صلى الله عليه وسلم<span class="sub">الدرس ٥٧</span></span></a>
+<a class="card" href="58.html"><span class="dot">٥٨</span><span class="label">وعُرِجَ بِشَخْصِهِ في اليقظةِ إلى السماءِ ثُمَّ إلى حيثُ شاءَ اللهُ مِنَ العُلا<span class="sub">الدرس ٥٨</span></span></a>
+<a class="card" href="59.html"><span class="dot">٥٩</span><span class="label">وأكرمه الله بِمَا شاء وأوحى إليه ما أوحى ﴿مَا كَذَبَ الفُؤَادَ مَا رَأَى﴾ فصلى الله علي…<span class="sub">الدرس ٥٩</span></span></a>
+<a class="card" href="60.html"><span class="dot">٦٠</span><span class="label">والحوضُ الذى أكرمه الله تعالى به غِيَاثًا لأمَّتِهِ حقٌّ<span class="sub">الدرس ٦٠</span></span></a>
+<a class="card" href="61.html"><span class="dot">٦١</span><span class="label">والشفاعةُ التى ادَّخَرَهَا لَهم حقٌّ كَمَا رُوِىَ في الأخبار<span class="sub">الدرس ٦١</span></span></a>
+<a class="card" href="62.html"><span class="dot">٦٢</span><span class="label">والْميثاق الذى أخذه الله تعالى من ءادمَ وذريتِهِ حقٌّ<span class="sub">الدرس ٦٢</span></span></a>
+<a class="card" href="63.html"><span class="dot">٦٣</span><span class="label">وقد علمَ الله تعالى فيما لَم يزل عدد من يدخل الجنة وعدد من يدخل النار جملةً واحدة، فلا…<span class="sub">الدرس ٦٣</span></span></a>
+<a class="card" href="64.html"><span class="dot">٦٤</span><span class="label">والأعمالُ بالخواتيمِ<span class="sub">الدرس ٦٤</span></span></a>
+<a class="card" href="65.html"><span class="dot">٦٥</span><span class="label">والسعيدُ مَنْ سَعِدَ بقضاء الله تعالى والشَّقِىُّ مَنْ شَقِىَ بقضاء الله تعالى<span class="sub">الدرس ٦٥</span></span></a>
+<a class="card" href="66.html"><span class="dot">٦٦</span><span class="label">وأصلُ القَدَرِ سِرُّ الله تعالى في خَلْقِهِ لَم يَطَّلِعْ على ذلك مَلَكٌ مُقَرَّبٌ ولا…<span class="sub">الدرس ٦٦</span></span></a>
+<a class="card" href="67.html"><span class="dot">٦٧</span><span class="label">والتعمُّقُ والنظرُ في ذلك ذريعةُ الخِذلانِ وسُلَّمُ الحِرمانِ ودَرَجَةُ الطغيانِ فالحذر…<span class="sub">الدرس ٦٧</span></span></a>
+<a class="card" href="68.html"><span class="dot">٦٨</span><span class="label">فإن الله تعالى طوى علمَ القدرِ عن أنَامِه ونَهَاهم عن مَرامِهِ<span class="sub">الدرس ٦٨</span></span></a>
+<a class="card" href="69.html"><span class="dot">٦٩</span><span class="label">كما قال تعالى في كتابِهِ ﴿لاَ يُسْأَلُ عَمَّا يَفعَلُ وَهُمْ يُسْأَلُون﴾ فمَن سأل لِمَ…<span class="sub">الدرس ٦٩</span></span></a>
+<a class="card" href="70.html"><span class="dot">٧٠</span><span class="label">فهذه جملةُ ما يَحتَاج إليه من هو منورٌ قلبُه من أولياءِ الله تعالى<span class="sub">الدرس ٧٠</span></span></a>
+<a class="card" href="71.html"><span class="dot">٧١</span><span class="label">وهيَ درجة الراسخين في العلم<span class="sub">الدرس ٧١</span></span></a>
+<a class="card" href="72.html"><span class="dot">٧٢</span><span class="label">لأن العلم علمان علم في الخلق موجود وعلم في الخلق مفقود<span class="sub">الدرس ٧٢</span></span></a>
+<a class="card" href="73.html"><span class="dot">٧٣</span><span class="label">فإنكار العلم الموجود كفر وادعاء العلم المفقود كفر ولا يثبت الإيمان إلا بقبول العلم المو…<span class="sub">الدرس ٧٣</span></span></a>
+<a class="card" href="74.html"><span class="dot">٧٤</span><span class="label">ونؤمنُ باللوحِ والقلمِ وَبِجَميعِ مَا فِيه قد رُقِمَ<span class="sub">الدرس ٧٤</span></span></a>
+<a class="card" href="75.html"><span class="dot">٧٥</span><span class="label">فلو اجتمعَ الْخلقُ كلُّهم علَى شىءٍ كتبه الله تعالى فيه أنه كائن ليجعلوه غيرَ كائن لَم…<span class="sub">الدرس ٧٥</span></span></a>
+<a class="card" href="76.html"><span class="dot">٧٦</span><span class="label">جف القلم بِمَا هو كائن إلى يوم القيامة<span class="sub">الدرس ٧٦</span></span></a>
+<a class="card" href="77.html"><span class="dot">٧٧</span><span class="label">وما أخطأَ العبدَ لَم يكن ليصيبه وما أصابه لَم يكن ليخطئه<span class="sub">الدرس ٧٧</span></span></a>
+<a class="card" href="78.html"><span class="dot">٧٨</span><span class="label">وعلى العبد أن يعلم أن الله قد سبق علمه في كل كائن من خلقه فقدَّرَ ذلك تقديرًا محكمًا مب…<span class="sub">الدرس ٧٨</span></span></a>
+<a class="card" href="79.html"><span class="dot">٧٩</span><span class="label">وذلك من عقد الإيمان وأصول المعرفة والاعتراف بتوحيد الله تعالى وربوبيته كما قال تعالى في…<span class="sub">الدرس ٧٩</span></span></a>
+<a class="card" href="80.html"><span class="dot">٨٠</span><span class="label">فويلٌ لِمَنْ صار لله تعالى في القدر خَصِيمًا وأحضَرَ للنظرِ فِيهِ قلبًا سَقِيمًا لقد ال…<span class="sub">الدرس ٨٠</span></span></a>
+<a class="card" href="81.html"><span class="dot">٨١</span><span class="label">والعرشُ والكرسىُّ حقٌّ<span class="sub">الدرس ٨١</span></span></a>
+<a class="card" href="82.html"><span class="dot">٨٢</span><span class="label">وهو مُسْتَغْنٍ عن العرشِ وما دونَهُ<span class="sub">الدرس ٨٢</span></span></a>
+<a class="card" href="83.html"><span class="dot">٨٣</span><span class="label">محيط بكل شىء<span class="sub">الدرس ٨٣</span></span></a>
+<a class="card" href="84.html"><span class="dot">٨٤</span><span class="label">وفوقه<span class="sub">الدرس ٨٤</span></span></a>
+<a class="card" href="85.html"><span class="dot">٨٥</span><span class="label">وقد أعجز عن الإحاطةِ خَلْقَه<span class="sub">الدرس ٨٥</span></span></a>
+<a class="card" href="86.html"><span class="dot">٨٦</span><span class="label">ونقول إن الله اتخذ إبراهيم خليلاً وكلم الله موسى تكليمًا إيْمانًا وتصديقًا وتسليمًا<span class="sub">الدرس ٨٦</span></span></a>
+<a class="card" href="87.html"><span class="dot">٨٧</span><span class="label">ونؤمن بالملائكة والنبيين والكتب الْمُنَزلة على المرسلين ونشهد أنَّهم كانوا على الحق الْ…<span class="sub">الدرس ٨٧</span></span></a>
+<a class="card" href="88.html"><span class="dot">٨٨</span><span class="label">ونُسَمّي أهلَ قِبلتنا مؤمنين مسلمين ما داموا بِمَا جاء به النبيُّ صلى الله عليه وسلم مع…<span class="sub">الدرس ٨٨</span></span></a>
+<a class="card" href="89.html"><span class="dot">٨٩</span><span class="label">ولا نَخُوض في الله<span class="sub">الدرس ٨٩</span></span></a>
+<a class="card" href="90.html"><span class="dot">٩٠</span><span class="label">ولا نُمَارِي في دين الله<span class="sub">الدرس ٩٠</span></span></a>
+<a class="card" href="91.html"><span class="dot">٩١</span><span class="label">وَلا نُجَادِلُ في القرءانِ<span class="sub">الدرس ٩١</span></span></a>
+<a class="card" href="92.html"><span class="dot">٩٢</span><span class="label">ونشهدُ أنه كلامُ ربّ العالَمِينَ نزلَ به الروحُ الأمينُ فَعَلَّمَهُ سيدَ المرسلينَ محمد…<span class="sub">الدرس ٩٢</span></span></a>
+<a class="card" href="93.html"><span class="dot">٩٣</span><span class="label">ولا نُخَالف جَمَاعةَ الْمسلمين<span class="sub">الدرس ٩٣</span></span></a>
+<a class="card" href="94.html"><span class="dot">٩٤</span><span class="label">ولا نقول لا يضر مع الإيْمان ذنب لِمَن عمله<span class="sub">الدرس ٩٤</span></span></a>
+<a class="card" href="95.html"><span class="dot">٩٥</span><span class="label">نرجو للمحسنين من المؤمنين أن يعفو عنهم ويدخلهم الجنة برحمته ولا نأمن عليهم<span class="sub">الدرس ٩٥</span></span></a>
+<a class="card" href="96.html"><span class="dot">٩٦</span><span class="label">ولا نشهد لَهم بالجنة<span class="sub">الدرس ٩٦</span></span></a>
+<a class="card" href="97.html"><span class="dot">٩٧</span><span class="label">ونستغفر لِمسيئهم ونَخَاف عليهم ولا نقنِّطهم<span class="sub">الدرس ٩٧</span></span></a>
+<a class="card" href="98.html"><span class="dot">٩٨</span><span class="label">والأمن والإياس ينقلان عن ملة الإسلام وسبيلُ الحقّ بينهما لأهل القبلة<span class="sub">الدرس ٩٨</span></span></a>
+<a class="card" href="99.html"><span class="dot">٩٩</span><span class="label">ولا يخرج العبد من الإيمان إلا بجحود ما أدخله فيه<span class="sub">الدرس ٩٩</span></span></a>
+<a class="card" href="100.html"><span class="dot">١٠٠</span><span class="label">والإيمان هو الإقرار باللسان والتصديق بالجنان<span class="sub">الدرس ١٠٠</span></span></a>
+<a class="card" href="101.html"><span class="dot">١٠١</span><span class="label">وجميع ما صح عن رسول الله صلى الله عليه وسلم من الشرع والبيان كله حق<span class="sub">الدرس ١٠١</span></span></a>
+<a class="card" href="102.html"><span class="dot">١٠٢</span><span class="label">والإيمانُ واحدٌ وأهلُهُ في أصلِهِ سواءٌ والتفاضلُ بينهم بالخشيةِ والتُّقَى ومخالفةِ الْ…<span class="sub">الدرس ١٠٢</span></span></a>
+<a class="card" href="103.html"><span class="dot">١٠٣</span><span class="label">والمؤمنون كلهم أولياء الرحمن<span class="sub">الدرس ١٠٣</span></span></a>
+<a class="card" href="104.html"><span class="dot">١٠٤</span><span class="label">وأكرمهم عند الله أطوعهم وأتبعهم للقرءان<span class="sub">الدرس ١٠٤</span></span></a>
+<a class="card" href="105.html"><span class="dot">١٠٥</span><span class="label">والإيمان هو الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر خيره وشره وحلوه ومره…<span class="sub">الدرس ١٠٥</span></span></a>
+<a class="card" href="106.html"><span class="dot">١٠٦</span><span class="label">ونَحن مؤمنون بذلك كله لا نفرق بين أحد من رسله ونصدِّقُهم كلَّهم عَلَى مَا جَاءوا بِهِ<span class="sub">الدرس ١٠٦</span></span></a>
+<a class="card" href="107.html"><span class="dot">١٠٧</span><span class="label">وأهل الكبائر من أمة محمد صلى الله عليه في النار لا يخلدون إذا ماتوا وهم موحدون وإن لَم…<span class="sub">الدرس ١٠٧</span></span></a>
+<a class="card" href="108.html"><span class="dot">١٠٨</span><span class="label">بعد أن لَقُوا الله عارفين مؤمنين<span class="sub">الدرس ١٠٨</span></span></a>
+<a class="card" href="109.html"><span class="dot">١٠٩</span><span class="label">وهم في مشيئته وحكمه إن شاء غفر لَهم وعَفَا عنهم بفضله كما ذكر عز وجل في كتابه ﴿وَيَغْفِ…<span class="sub">الدرس ١٠٩</span></span></a>
+<a class="card" href="110.html"><span class="dot">١١٠</span><span class="label">ونرى الصلاةَ خلفَ كلّ بَرّ وفاجرٍ من أهلِ القِبلةِ<span class="sub">الدرس ١١٠</span></span></a>
+<a class="card" href="111.html"><span class="dot">١١١</span><span class="label">وعلى من مات منهم<span class="sub">الدرس ١١١</span></span></a>
+<a class="card" href="112.html"><span class="dot">١١٢</span><span class="label">ولا نُنْزِلُ أحدًا منهم جنةً ولا نارًا<span class="sub">الدرس ١١٢</span></span></a>
+<a class="card" href="113.html"><span class="dot">١١٣</span><span class="label">ولا نشهد عليهم بكفر ولا بشرك ولا بنفاقٍ ما لم يظهر منهم شىءٌ من ذلك<span class="sub">الدرس ١١٣</span></span></a>
+<a class="card" href="114.html"><span class="dot">١١٤</span><span class="label">وَنَذَرُ سرائرهم إلى الله تعالى<span class="sub">الدرس ١١٤</span></span></a>
+<a class="card" href="115.html"><span class="dot">١١٥</span><span class="label">ولا نرى السّيف على أحد من أمّة محمّد صلى الله عليه وسلم إلا من وجَبَ عليه السيفُ<span class="sub">الدرس ١١٥</span></span></a>
+<a class="card" href="116.html"><span class="dot">١١٦</span><span class="label">ولا نرى الخروجَ على أئمَّتِنا وَوُلاةِ أُمورِنا وإن جاروا<span class="sub">الدرس ١١٦</span></span></a>
+<a class="card" href="117.html"><span class="dot">١١٧</span><span class="label">ولا ندعو عليهم ولا ننزع يدًا من طاعتهم<span class="sub">الدرس ١١٧</span></span></a>
+<a class="card" href="118.html"><span class="dot">١١٨</span><span class="label">ونرى طاعتهم من طاعة الله عزّ وجلّ فريضةً ما لم يأمروا بمعصية<span class="sub">الدرس ١١٨</span></span></a>
+<a class="card" href="119.html"><span class="dot">١١٩</span><span class="label">وندعو لهم بالصّلاح والْمُعافاة<span class="sub">الدرس ١١٩</span></span></a>
+<a class="card" href="120.html"><span class="dot">١٢٠</span><span class="label">ونتبع السّنة والجماعة ونَجتَنِبُ الشُّذوذ والخلاف والفُرقة<span class="sub">الدرس ١٢٠</span></span></a>
+<a class="card" href="121.html"><span class="dot">١٢١</span><span class="label">ونُحِبُّ أهلَ العدلِ والأمانةِ ونُبْغِضُ أهلَ الْجَوْرِ والخيانةِ<span class="sub">الدرس ١٢١</span></span></a>
+<a class="card" href="122.html"><span class="dot">١٢٢</span><span class="label">ونقول الله أعلم فيما اشتبه علينا علمه<span class="sub">الدرس ١٢٢</span></span></a>
+<a class="card" href="123.html"><span class="dot">١٢٣</span><span class="label">ونرى المسحَ على الخفين في السَّفَرِ والْحَضَرِ كما جاء في الأثرِ<span class="sub">الدرس ١٢٣</span></span></a>
+<a class="card" href="124.html"><span class="dot">١٢٤</span><span class="label">والحجُّ والجهادُ ماضيان مع أُولِى الأمرِ من المسلمين بَرّهِمْ وفاجرِهِمْ إلى قيام السّا…<span class="sub">الدرس ١٢٤</span></span></a>
+<a class="card" href="125.html"><span class="dot">١٢٥</span><span class="label">ونؤمن بالكرام الكاتبين فإنَّ الله قد جعلهم علينا حافظين<span class="sub">الدرس ١٢٥</span></span></a>
+<a class="card" href="126.html"><span class="dot">١٢٦</span><span class="label">ونؤمن بملك الموتِ المُوكّل بقبض أرواح العالمين<span class="sub">الدرس ١٢٦</span></span></a>
+<a class="card" href="127.html"><span class="dot">١٢٧</span><span class="label">وبعذاب القبر لِمن كان له أهلاً<span class="sub">الدرس ١٢٧</span></span></a>
+<a class="card" href="128.html"><span class="dot">١٢٨</span><span class="label">وسؤالِ منكر ونكير في قبره عن ربّهِ ودِينِهِ ونَبِيّهِ على ما جاءت به الأخبارُ عن رسول ا…<span class="sub">الدرس ١٢٨</span></span></a>
+<a class="card" href="129.html"><span class="dot">١٢٩</span><span class="label">ونُؤمن بالبعث وجزاء الأعمال يوم القيامة والعرض والحساب وقراءة الكتاب والثواب والعقاب وا…<span class="sub">الدرس ١٢٩</span></span></a>
+<a class="card" href="130.html"><span class="dot">١٣٠</span><span class="label">والجنَّةُ والنَّارُ مخلوقتانِ لا تفنيانِ أبدًا ولا تَبِيدانِ<span class="sub">الدرس ١٣٠</span></span></a>
+<a class="card" href="131.html"><span class="dot">١٣١</span><span class="label">وإنَّ الله تعالى خلقَ الجنّة والنَّار قبل الخلق<span class="sub">الدرس ١٣١</span></span></a>
+<a class="card" href="132.html"><span class="dot">١٣٢</span><span class="label">وخلق لهما أهلاً فمن شاءَ منهُم إلى الجنة فضلاً منه ومن شاءَ منهم إلى النَّار عدلاً منه…<span class="sub">الدرس ١٣٢</span></span></a>
+<a class="card" href="133.html"><span class="dot">١٣٣</span><span class="label">والخيرُ والشرُّ مقدَّرانِ على العبادِ<span class="sub">الدرس ١٣٣</span></span></a>
+<a class="card" href="134.html"><span class="dot">١٣٤</span><span class="label">والاستطاعةُ التى يجبُ بها الفعلُ من نحوِ التوفيقِ الذى لا يجوز أن يُوصَفَ المخلوقُ به ف…<span class="sub">الدرس ١٣٤</span></span></a>
+<a class="card" href="135.html"><span class="dot">١٣٥</span><span class="label">وأفعالُ العبادِ خَلْقُ اللهِ وكسبٌ من العبادِ<span class="sub">الدرس ١٣٥</span></span></a>
+<a class="card" href="136.html"><span class="dot">١٣٦</span><span class="label">ولم يُكلّفْهُمُ اللهُ تعالى إلا ما يُطِيقون ولا يُطَيَّقُونَ إلا ما كلَّفَهُمْ<span class="sub">الدرس ١٣٦</span></span></a>
+<a class="card" href="137.html"><span class="dot">١٣٧</span><span class="label">وهو تفسيرُ لا حول ولا قوة إلا بالله نقول لا حيلة لأحدٍ ولا حركةَ لأحدٍ عن معصيةِ الله إ…<span class="sub">الدرس ١٣٧</span></span></a>
+<a class="card" href="138.html"><span class="dot">١٣٨</span><span class="label">ولا قوّة لأحدٍ على إقامة طاعة الله والثبات عليها إلا بتوفيق الله<span class="sub">الدرس ١٣٨</span></span></a>
+<a class="card" href="139.html"><span class="dot">١٣٩</span><span class="label">وكلُّ شىءٍ يجرى بمشيئة الله تعالى وعلمه وقضائِهِ وقدرِهِ<span class="sub">الدرس ١٣٩</span></span></a>
+<a class="card" href="140.html"><span class="dot">١٤٠</span><span class="label">غلبت مشيئته المشيئًات كُلَّها، وغلب قضاؤُهُ الحِيلَ كُلَّها<span class="sub">الدرس ١٤٠</span></span></a>
+<a class="card" href="141.html"><span class="dot">١٤١</span><span class="label">يفعلُ ما يشاءُ وهو غيرُ ظالمٍ أبدًا تقدَّسَ عن كُلّ سوءٍ وحَيْنٍ<span class="sub">الدرس ١٤١</span></span></a>
+<a class="card" href="142.html"><span class="dot">١٤٢</span><span class="label">وتَنَزَّهَ عن كل عَيْبٍ وشَيْنٍ<span class="sub">الدرس ١٤٢</span></span></a>
+<a class="card" href="143.html"><span class="dot">١٤٣</span><span class="label">﴿لا يُسأل عمّا يفعلُ وهم يُشىءلون﴾<span class="sub">الدرس ١٤٣</span></span></a>
+<a class="card" href="144.html"><span class="dot">١٤٤</span><span class="label">وفى دعاء الأحياء وصدقاتهم منفعةٌ للأموات<span class="sub">الدرس ١٤٤</span></span></a>
+<a class="card" href="145.html"><span class="dot">١٤٥</span><span class="label">والله تعالى يستجيب الدَّعوات ويقضِى الحاجات<span class="sub">الدرس ١٤٥</span></span></a>
+<a class="card" href="146.html"><span class="dot">١٤٦</span><span class="label">ويملكُ كلَّ شىءٍ ولا يملكُهُ شىءٌ ولا غِنَى عن الله تعالى طرفةَ عينٍ ومن ]زعم أنه] استغ…<span class="sub">الدرس ١٤٦</span></span></a>
+<a class="card" href="147.html"><span class="dot">١٤٧</span><span class="label">والله يغضب ويرضى لا كأحد من الورى<span class="sub">الدرس ١٤٧</span></span></a>
+<a class="card" href="148.html"><span class="dot">١٤٨</span><span class="label">ونُحبُّ أصحاب رسول الله صلى الله عليه وسلم ولا نُفْرِطُ في حُبّ أحدٍ منهم ولا نتبرأُ من…<span class="sub">الدرس ١٤٨</span></span></a>
+<a class="card" href="149.html"><span class="dot">١٤٩</span><span class="label">وبُغْضُهُم كفرٌ ونفاقٌ وطُغيانٌ<span class="sub">الدرس ١٤٩</span></span></a>
+<a class="card" href="150.html"><span class="dot">١٥٠</span><span class="label">ونثبت الخلافَةَ بعد رسول الله صلى الله عليه وسلم أولًا لأبى بكر الصديقِ رَضِىَ الله عنه…<span class="sub">الدرس ١٥٠</span></span></a>
+<a class="card" href="151.html"><span class="dot">١٥١</span><span class="label">وإنَّ العشرة الذين سَمَّاهم رسول الله صلى الله عيه وسلم وبشَّرهم بالجنّة نشهد لهم بالجن…<span class="sub">الدرس ١٥١</span></span></a>
+<a class="card" href="152.html"><span class="dot">١٥٢</span><span class="label">ومَنْ أحسنَ القولَ في أصحاب رسول الله صلى الله عليه وسلم وأزواجه الطَّاهرات من كل دَنَس…<span class="sub">الدرس ١٥٢</span></span></a>
+<a class="card" href="153.html"><span class="dot">١٥٣</span><span class="label">وعلماءُ السّلف من السَّابقين ومَنْ بعدهم من التَّابعين أهلُ الخيرِ والأثرِ وأهلُ الفقهِ…<span class="sub">الدرس ١٥٣</span></span></a>
+<a class="card" href="154.html"><span class="dot">١٥٤</span><span class="label">ولا نُفَضّلُ أحدًا من الأولياءِ على أحدٍ من الأنبياءِ عليهم السلامُ ونقولُ نبىٌّ واحدٌ…<span class="sub">الدرس ١٥٤</span></span></a>
+<a class="card" href="155.html"><span class="dot">١٥٥</span><span class="label">ونؤمن بما جاء من كراماتهم وصحَّ عن الثقات من رواياتهم<span class="sub">الدرس ١٥٥</span></span></a>
+<a class="card" href="156.html"><span class="dot">١٥٦</span><span class="label">ونؤمن بأشراط السّاعة من خُروج الدَّجّال ونزول عيسى ابن مريم عليه السَّلام من السماء<span class="sub">الدرس ١٥٦</span></span></a>
+<a class="card" href="157.html"><span class="dot">١٥٧</span><span class="label">ونؤمن بطلوع الشمس من مغربِهَا وخروج دابة الأرض من موضعها<span class="sub">الدرس ١٥٧</span></span></a>
+<a class="card" href="158.html"><span class="dot">١٥٨</span><span class="label">ولا نُصدّقُ كاهنًا ولا عرّافًا ولا مَنْ يَدَّعِى شيئًا يخالف الكتاب والسنّة وإجماع الأمة<span class="sub">الدرس ١٥٨</span></span></a>
+<a class="card" href="159.html"><span class="dot">١٥٩</span><span class="label">ونرى الجماعةَ حقًّا وصوابًا والفُرقةَ زيغًا وعذابًا<span class="sub">الدرس ١٥٩</span></span></a>
+<a class="card" href="160.html"><span class="dot">١٦٠</span><span class="label">ودين الله في الأرض والسماء واحد وهو دين الإسلام قال الله تعالى ﴿إِنَّ الْدِينَ عِنْدَ ا…<span class="sub">الدرس ١٦٠</span></span></a>
+<a class="card" href="161.html"><span class="dot">١٦١</span><span class="label">وبين الْجَبْرِ والقدَر<span class="sub">الدرس ١٦١</span></span></a>
+<a class="card" href="162.html"><span class="dot">١٦٢</span><span class="label">وبين الأمن والإياس<span class="sub">الدرس ١٦٢</span></span></a>
+<a class="card" href="163.html"><span class="dot">١٦٣</span><span class="label">فهذا ديننا واعتقادنا ظاهرًا وباطنًا<span class="sub">الدرس ١٦٣</span></span></a>
+<a class="card" href="164.html"><span class="dot">١٦٤</span><span class="label">ونحن برءاء إلى الله من كل من خالف الذى ذكرناه وبَيَّنَّاهُ<span class="sub">الدرس ١٦٤</span></span></a>
+<a class="card" href="165.html"><span class="dot">١٦٥</span><span class="label">ونسأل الله تعالى أن يثبتنا على الإيمان ويَختِمَ لنَا به ويعصِمَنَا من الأهواء الْمُختَل…<span class="sub">الدرس ١٦٥</span></span></a>
+<a class="card" href="166.html"><span class="dot">١٦٦</span><span class="label">ونحن منهم بُراء وهم عندنا ضلال وأردياء<span class="sub">الدرس ١٦٦</span></span></a>
       </div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
     </div>

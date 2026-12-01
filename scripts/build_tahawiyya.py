@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Génère la catégorie « دروس العقيدة الطحاوية » (32 leçons) à partir du texte
-de « الدرة البهية في حل ألفاظ العقيدة الطحاوية » (شرح الشيخ بن يوسف — الدروس الشيخ غانم)."""
+"""Génère la catégorie « دروس العقيدة الطحاوية » (une leçon par آية/بيت من متن
+« الدرة البهية في حل ألفاظ العقيدة الطحاوية ») — découpage fin : chaque occurrence
+de « قال المؤلف رحمه الله » (ou variante) donne une leçon séparée, même courte.
+
+Attribution : شرح الشيخ بن يوسف — الدروس الشيخ غانم."""
 import re
 import html as H
 from pathlib import Path
@@ -9,83 +12,114 @@ SRC = Path('/media/malek/DONNEES/pydev/ocr/data_out/الدرة البهية-text
 OUT = Path('/media/malek/DONNEES/pydev/tebbane/tahawiyya')
 OUT.mkdir(parents=True, exist_ok=True)
 
-TITLES = {
-    1: 'مقدمة — أهمية العقيدة وشمولها',
-    2: '﴿ولا شيء مثله﴾ — التوحيد والتنزيه',
-    3: 'علم الكلام عند أهل الحق',
-    4: '﴿ولا يكون إلا ما يريد﴾ — المشيئة',
-    5: '﴿ما زال بصفاته قديمًا قبل خلقه﴾',
-    6: '﴿ليس بعد خلق الخلق استفاد اسم الخالق﴾',
-    7: '﴿وأمرهم بطاعته ونهاهم عن معصيته﴾',
-    8: '﴿لا رادّ لقضائه﴾ — القضاء والقدر',
-    9: '﴿القرآن كلام الله منه بدا بلا كيفية﴾',
-    10: '﴿الرؤية حق لأهل الجنة بغير إحاطة﴾',
-    11: 'تأويل أهل السنة لآيات الصفات',
-    12: 'الإيمان بالرؤية',
-    13: '﴿المعراج حق﴾',
-    14: '﴿وقد علم الله فيما لم يزل عدد من يدخل الجنة﴾',
-    15: '﴿العلم علمان﴾ — علم الله الأزلي',
-    16: '﴿فلو اجتمع الخلق كلهم﴾ — الكتابة في اللوح',
-    17: '﴿العرش والكرسي حق﴾',
-    18: '﴿محيط بكل شيء﴾ — إحاطة العلم',
-    19: '﴿نؤمن بالملائكة والنبيين والكتب﴾',
-    20: '﴿نسمّي أهل قبلتنا مؤمنين مسلمين﴾',
-    21: '﴿ولا نجادل في القرآن﴾',
-    22: '﴿ونستغفر لمسيئهم ونخاف عليهم﴾',
-    23: '﴿والمؤمنون كلهم أولياء الرحمن﴾',
-    24: '﴿ونرى الصلاة خلف كل برّ وفاجر﴾',
-    25: '﴿ونتبع السنة والجماعة﴾',
-    26: '﴿ونؤمن بالكرام الكاتبين﴾',
-    27: '﴿ونؤمن بالبعث وجزاء الأعمال﴾',
-    28: '﴿والجنة والنار مخلوقتان لا تفنيان﴾',
-    29: '﴿والخير والشر مقدّران﴾',
-    30: '﴿وفي دعاء الأحياء وصدقاتهم منفعة للأموات﴾',
-    31: '﴿وبغضهم كفر ونفاق وطغيان﴾ — حب الصحابة',
-    32: '﴿ومن أحسن القول في أصحاب رسول الله﴾',
-}
-
-ORDINALS = {
-    1: 'الأول', 2: 'الثاني', 3: 'الثالث', 4: 'الرابع', 5: 'الخامس', 6: 'السادس',
-    7: 'السابع', 8: 'الثامن', 9: 'التاسع', 10: 'العاشر', 11: 'الحادي عشر',
-    12: 'الثاني عشر', 13: 'الثالث عشر', 14: 'الرابع عشر', 15: 'الخامس عشر',
-    16: 'السادس عشر', 17: 'السابع عشر', 18: 'الثامن عشر', 19: 'التاسع عشر',
-    20: 'العشرون', 21: 'الحادي والعشرون', 22: 'الثاني والعشرون', 23: 'الثالث والعشرون',
-    24: 'الرابع والعشرون', 25: 'الخامس والعشرون', 26: 'السادس والعشرون',
-    27: 'السابع والعشرون', 28: 'الثامن والعشرون', 29: 'التاسع والعشرون',
-    30: 'الثلاثون', 31: 'الحادي والثلاثون', 32: 'الثاني والثلاثون',
-}
-
-# ─── Lecture et découpe ────────────────────────────────────────────────────
+# ─── Lecture ───────────────────────────────────────────────────────────────
 lines = SRC.read_text(encoding='utf-8').splitlines()
+if lines and lines[0].startswith('\ufeff'):
+    lines[0] = lines[0][1:]
 
-starts = []
+# ─── Points de découpe ─────────────────────────────────────────────────────
+# 1) chaque « قال المؤلف … » (le texte du متن) est une leçon
+splits = [i for i, ln in enumerate(lines) if re.match(r'^قال المؤلف', ln.strip())]
+
+# 2) vers de متن dont le marqueur « قال المؤلف » a été perdu par l'OCR :
+#    un en-tête « الدرس … » suivi d'un vers (pas « قال المؤلف ») lui-même suivi
+#    d'un signal de شرح (الشرح / معناهُ / أي / قوله / هذا).
 for i, ln in enumerate(lines):
-    m = re.match(r'^الدرس (.+)$', ln.strip())
+    if not re.match(r'^الدرس ', ln.strip()):
+        continue
+    j = i + 1
+    while j < len(lines) and not lines[j].strip():
+        j += 1
+    if j >= len(lines):
+        continue
+    nxt = lines[j].strip()
+    if nxt.startswith('قال المؤلف'):
+        continue
+    k = j + 1
+    while k < len(lines) and not lines[k].strip():
+        k += 1
+    if k < len(lines) and re.match(r'^(الشرح|معناهُ?|أي |قوله |هذا )', lines[k].strip()):
+        splits.append(j)
+
+splits = sorted(set(splits))
+
+# ─── Préambule (titre + auteur + discours d'ouverture) ────────────────────
+preamble = lines[:splits[0]]
+intro = []
+seen_lesson = False
+for ln in preamble:
+    s = ln.strip()
+    if not s:
+        continue
+    if re.match(r'^الدرس ', s):
+        seen_lesson = True
+        continue
+    if not seen_lesson:
+        continue  # page de titre / auteur
+    intro.append(s)
+
+# ─── Segments (une leçon chacun) ───────────────────────────────────────────
+segments = []
+for idx, pos in enumerate(splits):
+    end = splits[idx + 1] if idx + 1 < len(splits) else len(lines)
+    segments.append(lines[pos:end])
+
+
+def _clip(t):
+    t = t.strip()
+    if len(t) > 90:
+        t = t[:87].rstrip() + '…'
+    return t or '…'
+
+
+def verse_title(seg):
+    """Titre de la leçon : le texte du متن (entre parenthèses) — uniquement sur la
+    première ligne (le vers y est toujours), sinon la ligne parenthétique qui suit
+    (cas du début « قال المؤلف أبو جعفر »), sinon la première ligne elle-même."""
+    first = seg[0].strip()
+    m = re.search(r'\((.*?)\)', first)
     if m:
-        name = m.group(1).strip().rstrip('0123456789* ')
-        starts.append((i, name))
+        t = m.group(1).strip()
+        if t and t != 'بسم الله الرحمن الرحيم':
+            return _clip(t)
+    for ln in seg[1:4]:
+        s = ln.strip()
+        if s.startswith('(') and s.endswith(')'):
+            t = s[1:-1].strip()
+            if t and t != 'بسم الله الرحمن الرحيم':
+                return _clip(t)
+    t = re.sub(r'^قال المؤلف.*?[:：]?\s*', '', first)
+    return _clip(t)
+
 
 lessons = []
-for idx, (pos, name) in enumerate(starts):
-    end = starts[idx + 1][0] if idx + 1 < len(starts) else len(lines)
-    num = idx + 1
-    # contenu : lignes après l'en-tête de leçon
+for n, seg in enumerate(segments, start=1):
     body = []
-    for ln in lines[pos + 1:end]:
-        s = ln.strip()
-        if s:
-            body.append(s)
-    lessons.append({'num': num, 'title': TITLES.get(num, name), 'body': body})
+    if n == 1:
+        body.extend(intro)  # discours d'ouverture du الشيخ غانم en tête de la 1re leçon
+    body.extend(seg)
+    title = verse_title(seg)
+    if n == 1:
+        title = 'مقدمة — ' + title
+    lessons.append({'num': n, 'title': title, 'body': body})
 
 # ─── Conversion en HTML ────────────────────────────────────────────────────
 def body_to_html(body):
-    paras = []
-    for p in body:
-        # mettre en gras la citation du متن (قال المؤلف ...)
-        p2 = H.escape(p)
-        p2 = re.sub(r'(قال المؤلف رحمه الله\s*\([^)]*\))', r'<b>\1</b>', p2)
-        paras.append(f'<p>{p2}</p>')
-    return '\n'.join(paras)
+    out = []
+    for idx, p in enumerate(body):
+        s = p.strip()
+        if not s:
+            continue
+        if re.match(r'^الدرس ', s):  # anciens repères de regroupement, plus pertinents
+            continue
+        esc = H.escape(s)
+        # le vers (première ligne + lignes parenthétiques qui suivent) en gras
+        if idx == 0 or s.startswith('('):
+            out.append(f'<p class="verse">{esc}</p>')
+        else:
+            out.append(f'<p>{esc}</p>')
+    return '\n'.join(out)
+
 
 CSS = """
       :root { --cream:#faf6ee; --card:#fff; --ink:#3a3528; --green:#1e6b52;
@@ -110,10 +144,10 @@ CSS = """
       .vnav a:hover { background:var(--green-dark); }
       .vnav a.disabled { background:#c9c0a8; pointer-events:none; }
       .vnav select { font-family:inherit; font-size:1rem; padding:.3rem .5rem; border:1px solid #d8d2c4;
-        border-radius:8px; background:#fff; max-width:11rem; }
+        border-radius:8px; background:#fff; max-width:14rem; }
       article { font-size:1.08rem; text-align:justify; }
       article p { margin:.5rem 0; }
-      article b { color:var(--green-dark); }
+      article p.verse { font-weight:700; color:var(--green-dark); font-size:1.12rem; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
       .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold);
         display:flex; align-items:center; gap:.6rem; }
@@ -122,17 +156,21 @@ CSS = """
       .card { display:flex; align-items:center; gap:.8rem; padding:.9rem 1rem; background:var(--card);
         border:1px solid var(--border); border-radius:12px; text-decoration:none; color:var(--ink); }
       .card:hover { transform:translateY(-2px); border-color:var(--gold); }
-      .card .dot { flex:0 0 auto; width:2rem; height:2rem; display:grid; place-items:center;
-        border-radius:50%; background:var(--green); color:#fff; font-size:.8rem; }
+      .card .dot { flex:0 0 auto; min-width:2.3rem; height:2rem; display:grid; place-items:center;
+        border-radius:50%; background:var(--green); color:#fff; font-size:.75rem; padding:0 .4rem; }
       .card .label { font-size:1rem; font-weight:600; }
       .card .sub { display:block; font-size:.8rem; font-weight:400; color:#7a6f58; }
 """
 
+
 def ar(n):
     return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 
+
 def lesson_page(d, prev, nxt, all_lessons):
-    opts = '\n'.join(f'<option value="{x["num"]}">الدرس {ORDINALS[x["num"]]}</option>' for x in all_lessons)
+    opts = '\n'.join(
+        f'<option value="{x["num"]}">الدرس {ar(x["num"])} — {H.escape(x["title"][:40])}</option>'
+        for x in all_lessons)
     prev_html = f'<a href="{prev["num"]}.html">← السابق</a>' if prev else '<a class="disabled">← السابق</a>'
     next_html = f'<a href="{nxt["num"]}.html">التالي →</a>' if nxt else '<a class="disabled">التالي →</a>'
     return f'''<!doctype html>
@@ -140,7 +178,7 @@ def lesson_page(d, prev, nxt, all_lessons):
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>الدرس {ORDINALS[d["num"]]} — {d["title"]} — موقع الشيخ العربي التبّان</title>
+    <title>الدرس {ar(d["num"])} — {H.escape(d["title"][:60])} — موقع الشيخ العربي التبّان</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -156,12 +194,12 @@ def lesson_page(d, prev, nxt, all_lessons):
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{H.escape(d["title"])}</h1>
-        <p class="sub">الدرس {ORDINALS[d["num"]]}</p>
+        <p class="sub">الدرس {ar(d["num"])} من {ar(len(all_lessons))}</p>
       </header>
       <div class="vnav">
         {prev_html}
         <select onchange="if(this.value)location.href=this.value+'.html';">
-          <option value="{d['num']}" selected>الدرس {ORDINALS[d['num']]}</option>
+          <option value="{d['num']}" selected>الدرس {ar(d['num'])}</option>
 {opts}
         </select>
         {next_html}
@@ -180,10 +218,11 @@ def lesson_page(d, prev, nxt, all_lessons):
 </html>
 '''
 
+
 def category_page(all_lessons):
     cards = '\n'.join(
         f'<a class="card" href="{x["num"]}.html"><span class="dot">{ar(x["num"])}</span>'
-        f'<span class="label">{H.escape(x["title"])}<span class="sub">الدرس {ORDINALS[x["num"]]}</span></span></a>'
+        f'<span class="label">{H.escape(x["title"])}<span class="sub">الدرس {ar(x["num"])}</span></span></a>'
         for x in all_lessons)
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
@@ -217,6 +256,7 @@ def category_page(all_lessons):
   </body>
 </html>
 '''
+
 
 # ─── Écriture ──────────────────────────────────────────────────────────────
 for i, d in enumerate(lessons):

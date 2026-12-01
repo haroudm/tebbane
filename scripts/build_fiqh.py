@@ -26,18 +26,16 @@ def is_noise(s):
     s = s.strip()
     if not s:
         return True
-    if re.match(r'^[0-9]+$', s):
+    stripped = re.sub(r'<[^>]+>', ' ', s).replace('&nbsp;', ' ').strip()
+    if not stripped:
+        return True
+    if re.match(r'^[0-9]+$', stripped):
         return True
     if 'المسك العاطري' in s or 'الطبعة الأولى' in s:
         return True
-    if s.startswith('---'):
+    if stripped == '---':
         return True
-    if s == 'برهان' or s == 'الواضح':
-        return True
-    # tags HTML OCR
-    if re.match(r'^<(/?(p|h[1-6]|div|br)[^>]*|/?p|/?h[1-6])', s):
-        return True
-    if s in ('1', '2', '3'):
+    if stripped in ('برهان', 'الواضح', 'برهان الواضح'):
         return True
     return False
 
@@ -74,12 +72,31 @@ def _norm(s):
     return re.sub(r'\s+', ' ', s).strip()
 
 
+def strip_html(s):
+    return re.sub(r'<[^>]+>', ' ', s)
+
+
 def diacritic_ratio(s):
-    s = s.strip().lstrip('>').strip().replace('&nbsp;', ' ')
+    s = strip_html(s).lstrip('>').lstrip('|').replace('&nbsp;', ' ').strip()
     if not s:
         return 0
     dia = sum(1 for c in s if 0x064B <= ord(c) <= 0x0652 or ord(c) == 0x0670)
     return dia / len(s)
+
+
+def is_verse_line(s):
+    """Vrai si la ligne est un vers (بيت) : deux hémistiches séparés."""
+    raw = s.strip()
+    if '&nbsp;' in raw or '<br' in raw.lower():
+        return True
+    if re.search(r'\s{3,}', raw):
+        return True
+    if raw.startswith('|') and raw.count('|') >= 2:
+        return True
+    cleaned = re.sub(r'<[^>]+>', ' ', raw).replace('&nbsp;', ' ').strip()
+    if len(cleaned) < 80 and diacritic_ratio(raw) > 0.28:
+        return True
+    return False
 
 
 def clean_verse(s):
@@ -103,8 +120,9 @@ def clean_text(s):
 # On repère les titres (headings) et les marqueurs شرح ; les vers d'une section
 # sont les lignes « fortement vocalisées » entre son titre et son شرح.
 sections = []   # {'title':..., 'verses':[...], 'sharh':[...]}
-cur = None
-mode = None  # 'verses' ou 'sharh'
+cur = {'title': 'المقدمة من الأصول', 'verses': [], 'sharh': []}
+sections.append(cur)
+started = False  # devient True au premier vers (المقدمة)
 
 for ln in lines:
     s = ln.strip()
@@ -116,18 +134,21 @@ for ln in lines:
             continue
         cur = {'title': title, 'verses': [], 'sharh': []}
         sections.append(cur)
-        mode = 'verses'
+        started = True
         continue
-    if cur is None:
-        continue
-    if is_sharh_marker(s):
-        mode = 'sharh'
-        continue
-    if mode == 'verses':
-        if diacritic_ratio(s) > 0.22 and len(s) < 130 and not s.startswith('('):
-            cur['verses'].append(clean_verse(s))
+    if not started:
+        if 'مُقَدِّمَةٌ مِنَ الْأُصُولِ' in s or 'مقدمة من الاصول' in _norm(s):
+            started = True
         else:
-            cur['sharh'].append(s)
+            continue  # page de titre / auteur / intro (hors contenu)
+    if is_sharh_marker(s):
+        # garder le texte après « الشرح : »
+        rest = re.sub(r'^\*{0,2}\s*(?:الشَّرْحُ|الشرح)\s*[:：]?\s*', '', s).strip()
+        if rest:
+            cur['sharh'].append(rest)
+        continue
+    if is_verse_line(s):
+        cur['verses'].append(clean_verse(s))
     else:
         cur['sharh'].append(s)
 
@@ -156,40 +177,37 @@ def _slice_raw(raw_lines, norm_full, start, end):
     return out
 
 
-# ─── associer le شرح à chaque vers (heuristique de phrases) ────────────────
+# ─── associer le شرح à chaque vers (ancres multiples) ────────────────────
 lessons = []
+
+
+def _find_anchor(verse_norm, sharh_norm):
+    """Position de l'ancre d'un vers dans le شرح normalisé, en essayant
+    plusieurs mots distinctifs du vers (en ignorant le « و » initial)."""
+    for w in verse_norm.split(' '):
+        if len(w) <= 3:
+            continue
+        for cand in (w, w.lstrip('و')):
+            if len(cand) > 3:
+                p = sharh_norm.find(cand)
+                if p >= 0:
+                    return p
+    return -1
+
 
 for sec in sections:
     verses = sec['verses']
     sharh = sec['sharh']
     if not verses:
         continue
-    # ancres = premier mot normalisé de chaque vers
-    anchors = []
-    for v in verses:
-        vn = _norm(v)
-        first_word = vn.split(' ')[0] if vn else ''
-        anchors.append(first_word)
-    # position de chaque ancre dans le شرح normalisé
     sharh_norm = _norm('\n'.join(sharh))
-    # découper le شرح en segments par vers
-    # on cherche, pour chaque vers, la position de son ancre
-    bounds = []
-    for a in anchors:
-        p = sharh_norm.find(a) if a else -1
-        bounds.append(p)
-    # segments : vers i → sharh de bounds[i] à bounds[i+1] (ou fin)
+    bounds = [_find_anchor(_norm(v), sharh_norm) for v in verses]
     n = len(verses)
     for i, v in enumerate(verses):
         start = bounds[i] if bounds[i] >= 0 else 0
         end = bounds[i + 1] if i + 1 < n and bounds[i + 1] > start else len(sharh_norm)
-        # reconstitution brute : on coupe le texte du شرح sur les caractères
         seg = _slice_raw(sharh, sharh_norm, start, end)
-        lessons.append({
-            'title': sec['title'],
-            'verse': v,
-            'sharh': seg,
-        })
+        lessons.append({'title': sec['title'], 'verse': v, 'sharh': seg})
 
 
 def _slice_raw(raw_lines, norm_full, start, end):

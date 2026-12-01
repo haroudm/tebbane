@@ -167,11 +167,10 @@ def ar(n):
     return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 
 # ─── Construction des données ──────────────────────────────────────────────
-SOURCE_NOTE = '<p><b>المصدر</b> أنس المتقين ولذة العابدين — للشيخ الشريف جميل محمد حليم الأشعري الشافعي</p>'
 data = []
 for idx, sec in enumerate(SECTIONS):
     start, end = section_range(idx)
-    body = clean_and_convert(lines[start:end]) + '\n' + SOURCE_NOTE
+    body = clean_and_convert(lines[start:end])
     data.append({'num': sec['num'], 'label': sec['label'], 'title': sec['title'], 'body': body})
     print(f"{sec['num']} | {sec['label']} | {sec['title']} | lignes {start+1}-{end}")
 

@@ -412,7 +412,7 @@ def category_page(all_lessons):
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>إظهار الإفادات</h1>
-        <p class="sub">أوجز المختصرات المالكية في علم الحال — {SHEIKH}</p>
+        <p class="sub">علم الحال على مذهب مالك رضي الله عنه — {SHEIKH}</p>
       </header>
       {body}
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>

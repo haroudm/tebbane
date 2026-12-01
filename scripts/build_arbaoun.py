@@ -23,6 +23,50 @@ SHURUH_DIR.mkdir(parents=True, exist_ok=True)
 # Auteur du شرح (d'autres chouyoukh pourront être ajoutés plus tard)
 SHEIKH = 'الشيخ طارق'
 
+# ─── تصويبات (corrections) — le texte corrigé est rendu en gras ──────────
+CORRECTIONS = [
+    ('جمع كتابه بإشارة من إسحاق بن راهويه', 'جمع البخاري صحيحه بإشارة من إسحاق بن راهويه'),
+    ('وقالوا ما هي إلا حياتنا الدنيا نموت ونحيا وما يهلكنا إلا الدهر',
+     'وَقَالُواْ مَا هِيَ إِلَّا حَيَاتُنَا ٱلدُّنۡيَا نَمُوتُ وَنَحۡيَا وَمَا يُهۡلِكُنَآ إِلَّا ٱلدَّهۡرُ'),
+    ('أَنَّ ٱللَّهَ مَعَ ٱلۡمُتَّقِينَ ١٩٤', 'وَٱعۡلَمُوٓاْ أَنَّ ٱللَّهَ مَعَ ٱلۡمُتَّقِينَ ١٩٤'),
+    ('الأشهر الحرم، وهي ذو القَعدة وذو الحجة والمحرم ورجب',
+     'الأشهر الحرم، وهي ذو القَعدة وذو الحجة والمحرم ورجب. أما أشهر الحج فهي: شوال، ذو القعدة، عشر ليال من ذي الحجة'),
+]
+
+
+def _strip(s):
+    return ''.join(c for c in s if not (
+        '\u064b' <= c <= '\u0652' or '\u0653' <= c <= '\u065f'
+        or c == '\u0670' or '\u06d6' <= c <= '\u06ed' or c == '\u0640'))
+
+
+def _norm(s):
+    s = _strip(s)
+    for a, b in [('ٱ', 'ا'), ('أ', 'ا'), ('إ', 'ا'), ('آ', 'ا'), ('ء', 'ا'),
+                 ('ؤ', 'و'), ('ئ', 'ي'), ('ى', 'ي'), ('ة', 'ه')]:
+        s = s.replace(a, b)
+    return s
+
+
+def apply_corrections(text):
+    """Applique les تصويبات ; matching insensible aux diacritiques (ordre des
+    harakat/shaddu) pour fiabiliser le remplacement dans le texte arabe."""
+    for old, new in CORRECTIONS:
+        if old in text:
+            text = text.replace(old, '\x01' + new + '\x02')
+            continue
+        n_text = _norm(text)
+        n_old = _norm(old)
+        idx = n_text.find(n_old)
+        if idx == -1:
+            continue
+        raw_positions = [i for i, ch in enumerate(text) if _norm(ch)]
+        start = raw_positions[idx]
+        end_idx = idx + len(n_old) - 1
+        end = raw_positions[end_idx] + 1 if end_idx < len(raw_positions) else len(text)
+        text = text[:start] + '\x01' + new + '\x02' + text[end:]
+    return text
+
 # ─── Ordinaux arabes 1 → 42 ────────────────────────────────────────────────
 ORD = {
     'الأول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5,
@@ -329,7 +373,9 @@ def paragraphs(block, cls=None):
         s = raw.strip()
         if not s:
             continue
+        s = apply_corrections(s)
         s = H.escape(s)
+        s = s.replace('\x01', '<b class="corr">').replace('\x02', '</b>')
         if s.startswith('•') or s.startswith('◦'):
             out.append(f'<p class="bullet">{s}</p>')
         elif cls:
@@ -364,6 +410,7 @@ CSS = """
       article { font-size:1.08rem; text-align:justify; }
       article p { margin:.5rem 0; }
       article p.bullet { margin-inline-start:1.4rem; }
+      article b.corr { color:#b3261e; background:#fff1cd; padding:0 .2em; border-radius:3px; }
       .matn { margin:1rem 0; padding:1rem 1.2rem; background:#f4eedd; border:1px solid var(--border);
         border-radius:10px; font-weight:600; color:var(--green-dark); }
       .matn p { margin:.3rem 0; }

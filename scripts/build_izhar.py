@@ -169,6 +169,33 @@ def _split_taliq(taliq):
 matan = _split_matan(matan)
 taliq = _split_taliq(taliq)
 
+def _split_faida(taliq):
+    out = []
+    for bab, blk in taliq:
+        idx = next((i for i, ln in enumerate(blk) if ln.lstrip().startswith('فائدة')), None)
+        if idx is None:
+            out.append((bab, blk))
+            continue
+        if idx > 0:
+            out.append((bab, blk[:idx]))
+        out.append((bab, blk[idx:]))
+    return out
+
+taliq = _split_faida(taliq)
+
+def _insert_missing_taliq(taliq):
+    out = []
+    inserted = False
+    for bab, blk in taliq:
+        head = _strip(blk[0]) if blk else ''
+        if not inserted and head.startswith('(فصل') and 'مبطلات الصلاة' in head:
+            out.append((bab, []))  # أركان الصلاة : تعليق manquant dans la source
+            inserted = True
+        out.append((bab, blk))
+    return out
+
+taliq = _insert_missing_taliq(taliq)
+
 # ─── titres ───────────────────────────────────────────────────────────────
 TITLE_OVERRIDES = [
     ('فصّل ومعنى لا إله', 'فصّل ومعنى لا إلهَ إلّا اللهُ أنْ أحدًا لا يقدرُ على الخلقِ إلّا اللهُ'),
@@ -185,6 +212,8 @@ def resolve_title(m, tq):
         head = m[0]
     elif tq:
         head = _clean_taliq_title(tq[0])
+        if head.startswith('فائدة'):
+            return 'فائدة'
     else:
         return ''
     for key, val in TITLE_OVERRIDES:
@@ -192,12 +221,17 @@ def resolve_title(m, tq):
             return val
     return head
 
+def _is_taliq_only(blk):
+    joined = _strip(' '.join(blk))
+    head = blk[0].lstrip() if blk else ''
+    return 'زيارة قبر' in joined or head.startswith('فائدة')
+
 # ─── appariement par ordre, en sautant les فصول extra du تعليق ───────────
 lessons = []
 ti = 0
 for b, m in matan:
-    # sauter les فصول تعليق « extra » (ex. زيارة قبر الرسول) sans متن
-    while ti < len(taliq) and 'زيارة قبر' in _norm(' '.join(taliq[ti][1])):
+    # sauter les فصول تعليق « extra » (زيارة قبر الرسول، فائدة…) sans متن
+    while ti < len(taliq) and _is_taliq_only(taliq[ti][1]):
         lessons.append({'bab': taliq[ti][0], 'title': resolve_title([], taliq[ti][1]), 'matn': [], 'taliq': taliq[ti][1]})
         ti += 1
     tq = taliq[ti][1] if ti < len(taliq) else []
@@ -258,13 +292,19 @@ CSS = """
 
 def paras(block, cls):
     out = []
+    buf = []
     for raw in block:
-        s = re.sub(r'<[^>]+>', '', raw).strip()  # retirer les balises HTML résiduelles
-        if not s:
+        s = re.sub(r'<[^>]+>', '', raw)
+        s = s.strip('`').strip()  # retirer les balises HTML résiduelles et les ```
+        if not s or s == '---':
             continue
-        s = H.escape(s)
-        out.append(f'<p>{s}</p>')
-    return '\n'.join(out)
+        buf.append(s)
+        if s.endswith(('.', '؟', '!')):
+            out.append(' '.join(buf))
+            buf = []
+    if buf:
+        out.append(' '.join(buf))
+    return '\n'.join(f'<p>{H.escape(p)}</p>' for p in out)
 
 
 def lesson_page(d, prev, nxt, all_lessons):

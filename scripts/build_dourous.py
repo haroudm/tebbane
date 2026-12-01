@@ -49,6 +49,7 @@ lines = SRC.read_text(encoding='utf-8').splitlines()
 lecture_starts = []
 for i, ln in enumerate(lines):
     s = ln.strip()
+    s = re.sub(r'<[^>]+>', '', s)  # retirer les balises HTML éventuelles
     s2 = s.lstrip('#*').strip().rstrip('*').strip()
     if len(s2) < 60:
         m = re.match(r'^المحاضرة\s+(.+)$', s2)
@@ -77,7 +78,7 @@ def clean_and_split(body_lines):
     title = []
     bism = None
     for i, ln in enumerate(body_lines[1:], start=1):  # sauter l'en-tête محاضرة
-        n = normalize(ln.strip())
+        n = normalize(re.sub(r'<[^>]+>', '', ln).strip())
         if n.startswith('بسم') or n.startswith('باسم'):
             bism = i
             break
@@ -89,7 +90,9 @@ def clean_and_split(body_lines):
     out = []
     for ln in body:
         ln2 = RUNNING_TEXT.sub('', ln)  # retirer le running header où qu'il soit
-        plain = re.sub(r'<[^>]+>', '', ln2).strip()
+        ln2 = re.sub(r'<br\s*/?>', ' ', ln2)  # <br> → espace
+        ln2 = re.sub(r'<[^>]+>', '', ln2)      # retirer les balises HTML résiduelles
+        plain = ln2.strip()
         if not plain:
             continue
         if RUNNING.match(plain):
@@ -123,25 +126,51 @@ def body_to_html(clean_lines):
         if bullets:
             blocks.append('<ul>' + ''.join(f'<li>{x}</li>' for x in bullets) + '</ul>')
             bullets.clear()
+    poem = []
+    def flush_poem():
+        if poem:
+            blocks.append('<div class="poem">' + ''.join(f'<p>{x}</p>' for x in poem) + '</div>')
+            poem.clear()
     for ln in clean_lines:
         s = ln.strip()
         if not s:
-            flush_bullets(); flush()
+            flush_bullets(); flush(); flush_poem()
+            continue
+        if s.startswith('|'):
+            # rangée de tableau (poème) : | a | b |
+            flush(); flush_bullets()
+            cells = [c.strip() for c in s.strip('|').split('|')]
+            cells = [inline(c) for c in cells if c and not re.fullmatch(r'-{3,}', c)]
+            if cells:
+                poem.append('  •  '.join(cells))
             continue
         if s.startswith('- '):
-            flush()
+            flush(); flush_poem()
             bullets.append(inline(s[2:]))
         elif s.startswith('#'):
-            flush_bullets(); flush()
+            flush_bullets(); flush(); flush_poem()
             level = len(s) - len(s.lstrip('#'))
             txt = inline(s.lstrip('#').strip())
             tag = 'h3' if level >= 3 else 'h2'
             blocks.append(f'<{tag}>{txt}</{tag}>')
         else:
-            flush_bullets()
+            flush_bullets(); flush_poem()
             buf.append(inline(s))
-    flush_bullets(); flush()
+    flush_bullets(); flush(); flush_poem()
     return '\n'.join(blocks)
+
+def category_of(num):
+    if num in (1, 2, 13, 21, 40, 49):
+        return 'منهج العلم وعام'
+    if 3 <= num <= 12 or 14 <= num <= 20 or num in (42, 47, 48):
+        return 'التوحيد والعقيدة'
+    if 22 <= num <= 28 or num in (41, 43, 44, 45):
+        return 'الردود على الفرق'
+    if 29 <= num <= 34:
+        return 'التوسل والزيارة والتبرك'
+    if 35 <= num <= 39 or num == 46:
+        return 'الأنبياء والرسل'
+    return 'عام'
 
 # ─── Préparation des données ───────────────────────────────────────────────
 data = []
@@ -159,12 +188,14 @@ for L in lectures:
     title = ' '.join(title_txt).strip()
     # troncature au basmala / hamd s'ils ont débordé dans le titre
     title = re.split(r'بسم الله|بِسْمِ الله|بِسْمِ اللَّه|الحمدُ لله|الحمد لله|الرَّحْمَنِ الرَّحِيم|الرَّحْمٰنِ الرَّحِيم', title)[0].strip()
+    title = re.sub(r'<br\s*/?>', ' ', title)
     title = re.sub(r'<[^>]+>', '', title).strip()
     title = re.sub(r'\s+', ' ', title).strip()
     data.append({
         'num': L['num'],
         'ordinal': L['ordinal'],
         'title': title or 'محاضرة',
+        'category': category_of(L['num']),
         'body_html': body_to_html(body_clean),
     })
     print(f'{L["num"]:3d} | {L["ordinal"]} | {title[:60]}')
@@ -206,6 +237,8 @@ CSS = """
       article li { margin:.3rem 0; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
       .topics { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:.7rem; }
+      .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold); display:flex; align-items:center; gap:.6rem; }
+      .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
       .card { display:flex; align-items:center; gap:.8rem; padding:.8rem 1rem; background:var(--card);
         border:1px solid var(--border); border-radius:12px; text-decoration:none; color:var(--ink); }
       .card:hover { transform:translateY(-2px); border-color:var(--gold); }
@@ -213,6 +246,8 @@ CSS = """
         border-radius:50%; background:var(--green); color:#fff; font-size:.8rem; }
       .card .label { font-size:1rem; font-weight:600; }
       .card .sub { display:block; font-size:.8rem; font-weight:400; color:#7a6f58; }
+      .poem { text-align:center; margin:1rem 0; }
+      .poem p { margin:.45rem 0; line-height:2.2; }
 """
 
 def lesson_page(d, prev, nxt, all_lessons):
@@ -226,7 +261,7 @@ def lesson_page(d, prev, nxt, all_lessons):
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>المحاضرة {ordinal} — {title} — موقع الشيخ العربي التبّان</title>
+    <title>{H.escape(title)} — موقع الشيخ العربي التبّان</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -241,8 +276,8 @@ def lesson_page(d, prev, nxt, all_lessons):
       </nav>
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
-        <h1>المحاضرة {ordinal}</h1>
-        <p class="sub">{H.escape(title)}</p>
+        <h1>{H.escape(title)}</h1>
+        <p class="sub">المحاضرة {ordinal} · {d['category']}</p>
       </header>
       <div class="vnav">
         {prev_html}
@@ -267,10 +302,20 @@ def lesson_page(d, prev, nxt, all_lessons):
 '''
 
 def category_page(all_lessons):
-    cards = '\n'.join(
-        f'<a class="card" href="{x["num"]}"><span class="dot">{ar(x["num"])}</span>'
-        f'<span class="label">المحاضرة {x["ordinal"]}<span class="sub">{H.escape(x["title"])}</span></span></a>'
-        for x in all_lessons)
+    # grouper par sous-catégorie (dans l'ordre d'apparition)
+    categories = []
+    for x in all_lessons:
+        if x['category'] not in categories:
+            categories.append(x['category'])
+    sections = []
+    for cat in categories:
+        items = [x for x in all_lessons if x['category'] == cat]
+        cards = '\n'.join(
+            f'<a class="card" href="{x["num"]}"><span class="dot">{ar(x["num"])}</span>'
+            f'<span class="label">{H.escape(x["title"])}<span class="sub">المحاضرة {x["ordinal"]}</span></span></a>'
+            for x in items)
+        sections.append(f'<div class="section-title">{cat} ({len(items)})</div>\n<div class="topics">\n{cards}\n</div>')
+    sections_html = '\n'.join(sections)
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
   <head>
@@ -294,10 +339,7 @@ def category_page(all_lessons):
         <h1>دروس</h1>
         <p class="sub">{len(all_lessons)} محاضرة</p>
       </header>
-      <div class="section-title">المحاضرات</div>
-      <div class="topics">
-{cards}
-      </div>
+      {sections_html}
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
     </div>
   </body>

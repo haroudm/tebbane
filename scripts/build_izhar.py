@@ -227,7 +227,7 @@ def resolve_title(m, tq):
     elif tq:
         head = _clean_taliq_title(tq[0])
         if head.startswith('فائدة'):
-            return 'فائدة'
+            return 'فائدة. من كتاب "القوانين الفقهية"'
     else:
         return ''
     for key, val in TITLE_OVERRIDES:
@@ -254,6 +254,14 @@ for b, m in matan:
 while ti < len(taliq):
     lessons.append({'bab': taliq[ti][0], 'title': resolve_title([], taliq[ti][1]), 'matn': [], 'taliq': taliq[ti][1]})
     ti += 1
+
+# ─── regroupement des leçons en « باب الردة » ─────────────────────────────
+BAB_RIDDA_PREFIXES = ('وأعظم الذنوب', 'فائدة', 'فصل يجبُ', 'فصل ويبطلُ')
+for L in lessons:
+    if L['title'].startswith(BAB_RIDDA_PREFIXES):
+        L['bab'] = 'باب الردة'
+    elif L['title'].startswith('زيارة قبر'):
+        L['bab'] = 'بَابُ الْحَجِّ'
 
 
 # ─── HTML ──────────────────────────────────────────────────────────────────

@@ -95,6 +95,7 @@ def clean_text(s):
     s = re.sub(r'<[^>]+>', ' ', s)
     s = s.replace('&nbsp;', ' ')
     s = re.sub(r'\s+', ' ', s).strip()
+    s = s.lstrip('>|').strip()
     return s
 
 

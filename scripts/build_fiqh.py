@@ -434,6 +434,9 @@ def category_page(all_lessons):
 
 
 # ─── écriture ──────────────────────────────────────────────────────────────
+import glob as _glob
+for _f in _glob.glob(str(OUT / '[0-9]*.html')):
+    Path(_f).unlink()
 for i, d in enumerate(lessons):
     d['num'] = i + 1
 

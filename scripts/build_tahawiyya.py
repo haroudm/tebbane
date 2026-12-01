@@ -189,6 +189,7 @@ def lesson_page(d, prev, nxt, all_lessons):
     <div class="frame">
       <nav class="top">
         <a href="../">→ الرئيسية</a>
+        <a href="../aqeedah">↑ العقيدة</a>
         <a href="./">↑ العقيدة الطحاوية</a>
       </nav>
       <header>
@@ -240,7 +241,7 @@ def category_page(all_lessons):
     <div class="frame">
       <nav class="top">
         <a href="../">→ الرئيسية</a>
-        <a href="../mushaf">مصحف ورش ←</a>
+        <a href="../aqeedah">↑ العقيدة ←</a>
       </nav>
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>

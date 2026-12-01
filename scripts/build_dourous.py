@@ -212,7 +212,9 @@ def bonus_body():
             continue
         if re.match(r'^[—–-]+\s*\d+\s*[—–-]+$', s):  # numéro de page
             continue
-        if s in ('## خطبة الكتاب', 'بسم الله الرحمن الرحيم'):  # titre + basmala déjà dans l'en-tête
+        if re.match(r'^#+\s*خطبة الكتاب\s*$', s):  # titre déjà dans le h1
+            continue
+        if s in ('بسم الله الرحمن الرحيم', '* * *', '***'):  # basmala + séparateur
             continue
         clean.append(s)
     clean.append('**المصدر** خطبة كتاب براءة الأشعريين')

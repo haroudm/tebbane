@@ -20,6 +20,9 @@ SHURUH_DIR = ROOT / 'shuruh-assunnah'
 TARAJIM_DIR.mkdir(parents=True, exist_ok=True)
 SHURUH_DIR.mkdir(parents=True, exist_ok=True)
 
+# Auteur du شرح (d'autres chouyoukh pourront être ajoutés plus tard)
+SHEIKH = 'الشيخ طارق'
+
 # ─── Ordinaux arabes 1 → 42 ────────────────────────────────────────────────
 ORD = {
     'الأول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5,
@@ -283,8 +286,8 @@ for idx, d in enumerate(tj_lessons, start=1):
 sh_lessons = []
 if intro is not None:
     sh_lessons.append({
-        'num': 1, 'title': 'الباعث على تصنيف النووي للأربعين',
-        'label': 'مقدمة — الباعث على تصنيف الأربعين',
+        'num': 1, 'title': f'الباعث على تصنيف النووي للأربعين — {SHEIKH}',
+        'label': f'مقدمة — الباعث على تصنيف الأربعين — {SHEIKH}',
         'matn': None, 'body': intro,
     })
 for hadith_num in sorted(hadiths):
@@ -292,8 +295,8 @@ for hadith_num in sorted(hadiths):
     word = ORD_WORDS.get(hadith_num, str(hadith_num))
     sh_lessons.append({
         'num': seq, 'hadith': hadith_num,
-        'title': f'شرح الحديث {word}',
-        'label': f'شرح الحديث {word}',
+        'title': f'شرح الحديث {word} — {SHEIKH}',
+        'label': f'شرح الحديث {word} — {SHEIKH}',
         'sub': SHARH_SUB.get(hadith_num, ''),
         'matn': hadiths.get(hadith_num, []),
         'body': shuruh.get(hadith_num, []),

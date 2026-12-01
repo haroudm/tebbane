@@ -211,8 +211,8 @@ def lesson_page(d, prev, nxt, all_lessons):
     num, ordinal, title = d['num'], d['ordinal'], d['title']
     opts = '\n'.join(
         f'<option value="{x["num"]}">المحاضرة {x["ordinal"]}</option>' for x in all_lessons)
-    prev_html = (f'<a href="{prev["num"]}.html">← السابقة</a>' if prev else '<a class="disabled">← السابقة</a>')
-    next_html = (f'<a href="{nxt["num"]}.html">التالية →</a>' if nxt else '<a class="disabled">التالية →</a>')
+    prev_html = (f'<a href="{prev["num"]}">← السابقة</a>' if prev else '<a class="disabled">← السابقة</a>')
+    next_html = (f'<a href="{nxt["num"]}">التالية →</a>' if nxt else '<a class="disabled">التالية →</a>')
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
   <head>
@@ -238,7 +238,7 @@ def lesson_page(d, prev, nxt, all_lessons):
       </header>
       <div class="vnav">
         {prev_html}
-        <select id="lessonSelect" onchange="if(this.value)location.href=this.value+'.html';">
+        <select id="lessonSelect" onchange="if(this.value)location.href=this.value;">
           <option value="{num}" selected>المحاضرة {ordinal}</option>
 {opts}
         </select>
@@ -260,7 +260,7 @@ def lesson_page(d, prev, nxt, all_lessons):
 
 def category_page(all_lessons):
     cards = '\n'.join(
-        f'<a class="card" href="{x["num"]}.html"><span class="dot">{ar(x["num"])}</span>'
+        f'<a class="card" href="{x["num"]}"><span class="dot">{ar(x["num"])}</span>'
         f'<span class="label">المحاضرة {x["ordinal"]}<span class="sub">{H.escape(x["title"])}</span></span></a>'
         for x in all_lessons)
     return f'''<!doctype html>

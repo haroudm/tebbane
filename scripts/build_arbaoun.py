@@ -1,34 +1,209 @@
 #!/usr/bin/env python3
-"""Génère deux catégories à partir de « الأربعون النووية 1.docx.txt » :
+"""Génère deux catégories à partir du شرح الأربعين النووية (parties 1 et 2) :
 
-  1. التراجم (tarajim/) — une leçon par ترجمة (biographie) : النووي، عمر،
-     عبد الله بن عمر، عبد الله بن مسعود، البخاري، مسلم.
-  2. شروح السنة (shuruh-assunnah/) — une leçon = texte du hadith + شرح :
-     مقدمة (الباعث على التصنيف) + شرح الأحاديث ١→٤.
+  1. التراجم (tarajim/) — une leçon par ترجمة (biographie).
+  2. شروح السنة (shuruh-assunnah/) — une leçon = texte du hadith + شرح.
 
-  Liens croisés : chaque شرح renvoie aux تراجم de ses روات, et chaque ترجمة
-  renvoie aux شروح des hadiths correspondants."""
+  Sources : الأربعون النووية 1.docx.txt (hadiths 1-4) + الأربعون النووية 2.docx.txt
+  (hadiths 5-31). Liens croisés شرح ↔ تراجم des روات."""
 import re
 import html as H
 from pathlib import Path
 
-SRC = Path('/media/malek/DONNEES/pydev/ocr/data_out/الأربعون النووية 1.docx.txt')
 ROOT = Path('/media/malek/DONNEES/pydev/tebbane')
-
+SOURCES = [
+    Path('/media/malek/DONNEES/pydev/ocr/data_out/الأربعون النووية 1.docx.txt'),
+    Path('/media/malek/DONNEES/pydev/ocr/data_out/الأربعون النووية 2.docx.txt'),
+]
 TARAJIM_DIR = ROOT / 'tarajim'
 SHURUH_DIR = ROOT / 'shuruh-assunnah'
 TARAJIM_DIR.mkdir(parents=True, exist_ok=True)
 SHURUH_DIR.mkdir(parents=True, exist_ok=True)
 
-# ─── Lecture ───────────────────────────────────────────────────────────────
-lines = SRC.read_text(encoding='utf-8').splitlines()
-if lines and lines[0].startswith('\ufeff'):
-    lines[0] = lines[0][1:]
+# ─── Ordinaux arabes 1 → 42 ────────────────────────────────────────────────
+ORD = {
+    'الأول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5,
+    'السادس': 6, 'السابع': 7, 'الثامن': 8, 'التاسع': 9, 'العاشر': 10,
+    'الحادي عشر': 11, 'الثاني عشر': 12, 'الثالث عشر': 13, 'الرابع عشر': 14,
+    'الخامس عشر': 15, 'السادس عشر': 16, 'السابع عشر': 17, 'الثامن عشر': 18,
+    'التاسع عشر': 19, 'العشرون': 20, 'الحادي والعشرون': 21, 'الثاني والعشرون': 22,
+    'الثالث والعشرون': 23, 'الرابع والعشرون': 24, 'الخامس والعشرون': 25,
+    'السادس والعشرون': 26, 'السابع والعشرون': 27, 'الثامن والعشرون': 28,
+    'التاسع والعشرون': 29, 'الثلاثون': 30, 'الحادي والثلاثون': 31,
+    'الثاني والثلاثون': 32, 'الثالث والثلاثون': 33, 'الرابع والثلاثون': 34,
+    'الخامس والثلاثون': 35, 'السادس والثلاثون': 36, 'السابع والثلاثون': 37,
+    'الثامن والثلاثون': 38, 'التاسع والثلاثون': 39, 'الأربعون': 40,
+    'الحادي والأربعون': 41, 'الثاني والأربعون': 42,
+}
+ORD_WORDS = {v: k for k, v in ORD.items()}
 
-ORD = {'الأول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5,
-       'السادس': 6, 'السابع': 7, 'الثامن': 8, 'التاسع': 9, 'العاشر': 10}
+# ─── Sous-titres des شروح (phrase clé du hadith) ──────────────────────────
+SHARH_SUB = {
+    1: '«إنما الأعمال بالنيات» — عن عمر بن الخطاب',
+    2: 'حديث جبريل — الإسلام والإيمان والإحسان — عن عمر',
+    3: '«بني الإسلام على خمس» — عن عبد الله بن عمر',
+    4: '«إن أحدكم يُجمع خلقه في بطن أمه» — عن عبد الله بن مسعود',
+    5: '«من أحدث في أمرنا هذا ما ليس منه فهو رد» — عن عائشة',
+    6: '«إن الحلال بيّن وإن الحرام بيّن» — عن النعمان بن بشير',
+    7: '«الدين النصيحة» — عن تميم الداري',
+    8: '«أمرت أن أقاتل الناس حتى يشهدوا أن لا إله إلا الله» — عن ابن عمر',
+    9: '«ما نهيتكم عنه فاجتنبوه» — عن أبي هريرة',
+    10: '«إن الله طيب لا يقبل إلا طيبًا» — عن أبي هريرة',
+    11: '«دع ما يريبك إلى ما لا يريبك» — عن الحسن بن علي',
+    12: '«من حسن إسلام المرء تركه ما لا يعنيه» — عن أبي هريرة',
+    13: '«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه» — عن أنس',
+    14: '«لا يحل دم امرئ مسلم إلا بإحدى ثلاث» — عن ابن مسعود',
+    15: '«من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت» — عن أبي هريرة',
+    16: '«لا تغضب» — عن أبي هريرة',
+    17: '«إن الله كتب الإحسان على كل شيء» — عن شداد بن أوس',
+    18: '«اتق الله حيثما كنت وأتبع السيئة الحسنة تمحها» — عن أبي ذر ومعاذ',
+    19: '«احفظ الله يحفظك» — عن ابن عباس',
+    20: '«إذا لم تستح فاصنع ما شئت» — عن أبي مسعود',
+    21: '«قل آمنت بالله ثم استقم» — عن سفيان الثقفي',
+    22: '«أرأيت إذا صليت المكتوبات وصمت رمضان» — عن جابر',
+    23: '«الطهور شطر الإيمان» — عن الحارث بن عاصم',
+    24: '«يا عبادي إني حرمت الظلم على نفسي» — عن أبي ذر',
+    25: '«ذهب أهل الدثور بالأجور» — عن أبي ذر',
+    26: '«كل سلامى من الناس عليه صدقة» — عن أبي هريرة',
+    27: '«البر حسن الخلق والإثم ما حاك في صدرك» — عن النواس ووابصة',
+    28: '«أوصيكم بتقوى الله والسمع والطاعة» — عن العرباض بن سارية',
+    29: '«أخبرني بعمل يدخلني الجنة» — عن معاذ',
+    30: '«إن الله فرض فرائض فلا تضيعوها» — عن أبي ثعلبة',
+    31: '«ازهد في الدنيا يحبك الله» — عن سهل بن سعد',
+}
+
+# ─── تراجم : clé → libellé + ordre d'affichage ────────────────────────────
+TARAJIM_LABEL = {
+    'nawawi': 'الإمام النووي',
+    'omar': 'عمر بن الخطاب',
+    'abdullah-ibn-omar': 'عبد الله بن عمر',
+    'abdullah-ibn-masud': 'عبد الله بن مسعود',
+    'bukhari': 'الإمام البخاري',
+    'muslim': 'الإمام مسلم',
+    'aisha': 'عائشة أم المؤمنين',
+    'numan-ibn-bashir': 'النعمان بن بشير',
+    'tamim-al-dari': 'تميم الداري',
+    'abu-hurayra': 'أبو هريرة',
+    'hasan-ibn-ali': 'الحسن بن علي',
+    'anas-ibn-malik': 'أنس بن مالك',
+    'shaddad-ibn-aws': 'شداد بن أوس',
+    'abu-dharr': 'أبو ذر',
+    'muadh-ibn-jabal': 'معاذ بن جبل',
+    'abdullah-ibn-abbas': 'عبد الله بن عباس',
+    'abu-masud': 'أبو مسعود',
+    'sufyan-al-thaqafi': 'سفيان بن عبد الله الثقفي',
+    'jabir-ibn-abdullah': 'جابر بن عبد الله',
+    'harith': 'الحارث بن عاصم',
+    'nawwas-ibn-saman': 'النواس بن سمعان',
+    'wabisa-ibn-mabad': 'وابصة بن معبد',
+    'irbad-ibn-sariya': 'العرباض بن سارية',
+    'abu-thalaba': 'أبو ثعلبة',
+    'sahl-ibn-sad': 'سهل بن سعد',
+}
+
+# ordre d'affichage des تراجم (ordre du livre)
+TARAJIM_ORDER = [
+    'nawawi', 'omar', 'bukhari', 'muslim',
+    'abdullah-ibn-omar', 'abdullah-ibn-masud',
+    'aisha', 'numan-ibn-bashir', 'tamim-al-dari', 'abu-hurayra',
+    'hasan-ibn-ali', 'anas-ibn-malik', 'shaddad-ibn-aws',
+    'abu-dharr', 'muadh-ibn-jabal', 'abdullah-ibn-abbas', 'abu-masud',
+    'sufyan-al-thaqafi', 'jabir-ibn-abdullah', 'harith',
+    'nawwas-ibn-saman', 'wabisa-ibn-mabad', 'irbad-ibn-sariya',
+    'abu-thalaba', 'sahl-ibn-sad',
+]
 
 
+def tarjama_key(heading):
+    if 'عبد الله بن عمر' in heading:
+        return 'abdullah-ibn-omar'
+    if 'عبد الله بن مسعود' in heading:
+        return 'abdullah-ibn-masud'
+    if 'عبد الله بن عباس' in heading:
+        return 'abdullah-ibn-abbas'
+    if 'النووي' in heading:
+        return 'nawawi'
+    if 'البخاري' in heading:
+        return 'bukhari'
+    if 'أبي مسعود' in heading:
+        return 'abu-masud'
+    if 'مسلم' in heading:
+        return 'muslim'
+    if 'عمر' in heading:
+        return 'omar'
+    if 'عائشة' in heading:
+        return 'aisha'
+    if 'النعمان' in heading:
+        return 'numan-ibn-bashir'
+    if 'تميم' in heading:
+        return 'tamim-al-dari'
+    if 'هريرة' in heading:
+        return 'abu-hurayra'
+    if 'الحسن' in heading:
+        return 'hasan-ibn-ali'
+    if 'أنس' in heading:
+        return 'anas-ibn-malik'
+    if 'شداد' in heading:
+        return 'shaddad-ibn-aws'
+    if 'أبي ذر' in heading or 'ذر' in heading:
+        return 'abu-dharr'
+    if 'معاذ' in heading:
+        return 'muadh-ibn-jabal'
+    if 'سفيان' in heading:
+        return 'sufyan-al-thaqafi'
+    if 'جابر' in heading:
+        return 'jabir-ibn-abdullah'
+    if 'الحارث' in heading:
+        return 'harith'
+    if 'النواس' in heading:
+        return 'nawwas-ibn-saman'
+    if 'وابصة' in heading:
+        return 'wabisa-ibn-mabad'
+    if 'العرباض' in heading:
+        return 'irbad-ibn-sariya'
+    if 'ثعلبة' in heading:
+        return 'abu-thalaba'
+    if 'سهل' in heading:
+        return 'sahl-ibn-sad'
+    return None
+
+
+# hadith → تراجم de ses روات (clés)
+SHARH_TO_TARAJIM = {
+    1: ['omar', 'bukhari', 'muslim'],
+    2: ['omar'],
+    3: ['abdullah-ibn-omar'],
+    4: ['abdullah-ibn-masud'],
+    5: ['aisha'],
+    6: ['numan-ibn-bashir'],
+    7: ['tamim-al-dari'],
+    8: ['abdullah-ibn-omar'],
+    9: ['abu-hurayra'],
+    10: ['abu-hurayra'],
+    11: ['hasan-ibn-ali'],
+    12: ['abu-hurayra'],
+    13: ['anas-ibn-malik'],
+    14: ['abdullah-ibn-masud'],
+    15: ['abu-hurayra'],
+    16: ['abu-hurayra'],
+    17: ['shaddad-ibn-aws'],
+    18: ['abu-dharr', 'muadh-ibn-jabal'],
+    19: ['abdullah-ibn-abbas'],
+    20: ['abu-masud'],
+    21: ['sufyan-al-thaqafi'],
+    22: ['jabir-ibn-abdullah'],
+    23: ['harith'],
+    24: ['abu-dharr'],
+    25: ['abu-dharr'],
+    26: ['abu-hurayra'],
+    27: ['nawwas-ibn-saman', 'wabisa-ibn-mabad'],
+    28: ['irbad-ibn-sariya'],
+    29: ['muadh-ibn-jabal'],
+    30: ['abu-thalaba'],
+    31: ['sahl-ibn-sad'],
+}
+
+# ─── Lecture et découpage en sections ──────────────────────────────────────
 def classify(s):
     s = s.strip()
     if s.startswith('ترجمة '):
@@ -44,107 +219,35 @@ def classify(s):
     return (None, s)
 
 
-# découper en sections (type, payload, heading_line, end_line)
 sections = []
-i = 0
-n = len(lines)
-while i < n:
-    t, payload = classify(lines[i])
-    if t:
-        j = i + 1
-        while j < n:
-            t2, _ = classify(lines[j])
-            if t2:
-                break
-            j += 1
-        sections.append({'type': t, 'payload': payload, 'body': lines[i + 1:j]})
-        i = j
-    else:
-        i += 1
+for src in SOURCES:
+    lines = src.read_text(encoding='utf-8').splitlines()
+    if lines and lines[0].startswith('\ufeff'):
+        lines[0] = lines[0][1:]
+    i, n = 0, len(lines)
+    while i < n:
+        t, payload = classify(lines[i])
+        if t:
+            j = i + 1
+            while j < n:
+                t2, _ = classify(lines[j])
+                if t2:
+                    break
+                j += 1
+            sections.append({'type': t, 'payload': payload, 'body': lines[i + 1:j]})
+            i = j
+        else:
+            i += 1
 
-
-def tarjama_key(heading):
-    if 'عبد الله بن عمر' in heading:
-        return 'abdullah-ibn-omar'
-    if 'عبد الله بن مسعود' in heading:
-        return 'abdullah-ibn-masud'
-    if 'عمر' in heading:
-        return 'omar'
-    if 'البخاري' in heading:
-        return 'bukhari'
-    if 'مسلم' in heading:
-        return 'muslim'
-    if 'النووي' in heading:
-        return 'nawawi'
-    return None
-
-
-def clean_title(heading):
-    # normalise quelques fins de titre redondantes
-    t = re.sub(r'رحمه الله تعالى', 'رحمه الله', heading)
-    t = re.sub(r'\s*$', '', t)
-    return t
-
-
-TARAJIM_ORDER = ['nawawi', 'omar', 'bukhari', 'muslim',
-                 'abdullah-ibn-omar', 'abdullah-ibn-masud']
-
-TARAJIM_LABEL = {
-    'nawawi': 'الإمام النووي',
-    'omar': 'عمر بن الخطاب',
-    'abdullah-ibn-omar': 'عبد الله بن عمر',
-    'abdullah-ibn-masud': 'عبد الله بن مسعود',
-    'bukhari': 'الإمام البخاري',
-    'muslim': 'الإمام مسلم',
-}
-
-# slug → chemin relatif depuis une leçon de شروح السنة / التراجم
-def tj_path(key):
-    return f'../tarajim/{key}.html'
-
-
-def sh_path(n):
-    # n = numéro séquentiel de la leçon de شروح السنة (1 = مقدمة, 2 = شرح الحديث الأول …)
-    return f'../shuruh-assunnah/{n}.html'
-
-
-# hadiths : numéro → phrase clé (sous-titre) + تراجم liées
-SHARH_SUB = {
-    1: '«إنما الأعمال بالنيات» — عن عمر بن الخطاب',
-    2: 'حديث جبريل — الإسلام والإيمان والإحسان — عن عمر',
-    3: '«بني الإسلام على خمس» — عن عبد الله بن عمر',
-    4: '«إن أحدكم يُجمع خلقه في بطن أمه» — عن عبد الله بن مسعود',
-}
-
-# تراجم liées à chaque شرح (رواة)
-SHARH_TO_TARAJIM = {
-    1: ['omar', 'bukhari', 'muslim'],
-    2: ['omar'],
-    3: ['abdullah-ibn-omar'],
-    4: ['abdullah-ibn-masud'],
-}
-
-# hadiths liés à chaque ترجمة (ordre séquentiel de شروح السنة : 2 = شرح الحديث الأول …)
-TARAJIM_TO_SHARH = {
-    'nawawi': [],           # l'auteur → renvoie à toute la catégorie
-    'omar': [2, 3],
-    'abdullah-ibn-omar': [4],
-    'abdullah-ibn-masud': [5],
-    'bukhari': [2, 4, 5],
-    'muslim': [2, 3, 4, 5],
-}
-
-# ─── Assemblage des données ────────────────────────────────────────────────
-tarajim = {}   # key -> {'heading', 'body'}
-hadiths = {}   # num -> body (texte du hadith)
-shuruh = {}    # num -> body (شرح)
+tarajim = {}
+hadiths = {}
+shuruh = {}
 intro = None
-
 for sec in sections:
     t = sec['type']
     if t == 'tarjama':
         key = tarjama_key(sec['payload'])
-        if key:
+        if key and key not in tarajim:  # garder la première occurrence
             tarajim[key] = {'heading': sec['payload'], 'body': sec['body']}
     elif t == 'intro':
         intro = sec['body']
@@ -157,19 +260,26 @@ for sec in sections:
         if num:
             shuruh[num] = sec['body']
 
-# leçons التراجم (ordre du livre)
+
+def clean_title(heading):
+    return re.sub(r'رحمه الله تعالى', 'رحمه الله', heading).strip()
+
+
+# leçons التراجم
 tj_lessons = []
-for idx, key in enumerate(TARAJIM_ORDER, start=1):
+for key in TARAJIM_ORDER:
     if key not in tarajim:
         continue
     tj_lessons.append({
-        'num': idx, 'key': key,
+        'key': key,
         'title': clean_title(tarajim[key]['heading']),
         'label': TARAJIM_LABEL.get(key, tarajim[key]['heading']),
         'body': tarajim[key]['body'],
     })
+for idx, d in enumerate(tj_lessons, start=1):
+    d['num'] = idx
 
-# leçons شروح السنة : 1 = مقدمة, puis شرح الحديث 1..N
+# leçons شروح السنة : 1 = مقدمة, puis شرح hadiths 1..N
 sh_lessons = []
 if intro is not None:
     sh_lessons.append({
@@ -177,8 +287,6 @@ if intro is not None:
         'label': 'مقدمة — الباعث على تصنيف الأربعين',
         'matn': None, 'body': intro,
     })
-ORD_WORDS = {v: k for k, v in ORD.items()}
-
 for hadith_num in sorted(hadiths):
     seq = len(sh_lessons) + 1
     word = ORD_WORDS.get(hadith_num, str(hadith_num))
@@ -190,6 +298,17 @@ for hadith_num in sorted(hadiths):
         'matn': hadiths.get(hadith_num, []),
         'body': shuruh.get(hadith_num, []),
     })
+
+# index hadith_num → numéro séquentiel de la leçon شرح
+hadith_to_lesson = {d['hadith']: d['num'] for d in sh_lessons if 'hadith' in d}
+# clé ترجمة → numéros séquentiels des leçons شرح
+TARAJIM_TO_SHARH = {}
+for hnum, keys in SHARH_TO_TARAJIM.items():
+    lesson_num = hadith_to_lesson.get(hnum)
+    if not lesson_num:
+        continue
+    for k in keys:
+        TARAJIM_TO_SHARH.setdefault(k, []).append(lesson_num)
 
 # ─── Rendu HTML ────────────────────────────────────────────────────────────
 def ar(n):
@@ -260,7 +379,7 @@ CSS = """
 """
 
 
-def page(title, sub, content, crumbs, extra_head=''):
+def page(title, sub, content, crumbs):
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
   <head>
@@ -272,7 +391,6 @@ def page(title, sub, content, crumbs, extra_head=''):
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
     <style>{CSS}
     </style>
-    {extra_head}
   </head>
   <body>
     <div class="frame">
@@ -301,22 +419,17 @@ def related_links(items):
 for d in tj_lessons:
     prev = tj_lessons[d['num'] - 2] if d['num'] > 1 else None
     nxt = tj_lessons[d['num']] if d['num'] < len(tj_lessons) else None
-    crumbs = f'<a href="../">→ الرئيسية</a><a href="./">↑ التراجم</a>'
-    # liens croisés → شروح السنة
+    crumbs = '<a href="/">→ الرئيسية</a><a href="/tarajim/">↑ التراجم</a>'
     rel = []
-    sh_nums = TARAJIM_TO_SHARH.get(d['key'], [])
     if d['key'] == 'nawawi':
-        rel.append(('../shuruh-assunnah/', 'شروح السنة (الأربعون النووية)'))
-    for sn in sh_nums:
+        rel.append(('/shuruh-assunnah/', 'شروح السنة (الأربعون النووية)'))
+    for sn in TARAJIM_TO_SHARH.get(d['key'], []):
         lesson = next(x for x in sh_lessons if x['num'] == sn)
-        rel.append((f'../shuruh-assunnah/{sn}.html', lesson['label']))
-    content = f'''<article>
-{paragraphs(d['body'])}
-</article>
-{related_links(rel)}'''
+        rel.append((f'/shuruh-assunnah/{sn}.html', lesson['label']))
+    content = f'<article>\n{paragraphs(d["body"])}\n</article>\n{related_links(rel)}'
     nav = f'''<div class="vnav">
 {'<a href="%d.html">← السابق</a>' % prev['num'] if prev else '<a class="disabled">← السابق</a>'}
-<a href="./">↑ التراجم</a>
+<a href="/tarajim/">↑ التراجم</a>
 {'<a href="%d.html">التالي →</a>' % nxt['num'] if nxt else '<a class="disabled">التالي →</a>'}
 </div>'''
     html = page(d['title'], f'الترجمة {ar(d["num"])} من {ar(len(tj_lessons))}',
@@ -327,23 +440,19 @@ for d in tj_lessons:
 for d in sh_lessons:
     prev = sh_lessons[d['num'] - 2] if d['num'] > 1 else None
     nxt = sh_lessons[d['num']] if d['num'] < len(sh_lessons) else None
-    crumbs = f'<a href="../">→ الرئيسية</a><a href="./">↑ شروح السنة</a>'
+    crumbs = '<a href="/">→ الرئيسية</a><a href="/shuruh-assunnah/">↑ شروح السنة</a>'
     rel = []
     if 'hadith' in d:
         for key in SHARH_TO_TARAJIM.get(d['hadith'], []):
             tj = next(x for x in tj_lessons if x['key'] == key)
-            rel.append((tj_path(key), tj['label']))
+            rel.append((f'/tarajim/{tj["num"]}.html', tj['label']))
     matn_html = ''
     if d.get('matn'):
-        matn_html = f'<div class="matn">{paragraphs(d["matn"], cls="matnline")}</div>'
-    content = f'''<article>
-{matn_html}
-{paragraphs(d['body'])}
-</article>
-{related_links(rel)}'''
+        matn_html = f'<div class="matn">{paragraphs(d["matn"])}</div>'
+    content = f'<article>\n{matn_html}\n{paragraphs(d["body"])}\n</article>\n{related_links(rel)}'
     nav = f'''<div class="vnav">
 {'<a href="%d.html">← السابق</a>' % prev['num'] if prev else '<a class="disabled">← السابق</a>'}
-<a href="./">↑ شروح السنة</a>
+<a href="/shuruh-assunnah/">↑ شروح السنة</a>
 {'<a href="%d.html">التالي →</a>' % nxt['num'] if nxt else '<a class="disabled">التالي →</a>'}
 </div>'''
     html = page(d['title'], d.get('sub', ''), nav + content, crumbs)
@@ -360,21 +469,14 @@ def category_index(cat_dir, cat_title, cat_sub, items, back_href, back_label):
             f'<a class="card" href="{x["num"]}.html"><span class="dot">{ar(x["num"])}</span>'
             f'<span class="label">{H.escape(x["label"])}{sub_html}</span></a>')
     cards = '\n'.join(cards)
-    crumbs = f'<a href="../">→ الرئيسية</a><a href="{back_href}">{back_label} ←</a>'
-    content = f'''<div class="section-title">{cat_title} ({len(items)})</div>
-<div class="topics">
-{cards}
-</div>'''
+    crumbs = f'<a href="/">→ الرئيسية</a><a href="{back_href}">{back_label} ←</a>'
+    content = f'<div class="section-title">{cat_title} ({len(items)})</div>\n<div class="topics">\n{cards}\n</div>'
     html = page(cat_title, cat_sub, content, crumbs)
     (cat_dir / 'index.html').write_text(html, encoding='utf-8')
 
 
-category_index(
-    TARAJIM_DIR, 'التراجم', 'تراجم الأعلام والصحابة',
-    tj_lessons, '../mushaf', 'مصحف ورش')
-category_index(
-    SHURUH_DIR, 'شروح السنة', 'شرح الأربعين النووية',
-    sh_lessons, '../tarajim', 'التراجم')
+category_index(TARAJIM_DIR, 'التراجم', 'تراجم الأعلام والصحابة', tj_lessons, '/mushaf', 'مصحف ورش')
+category_index(SHURUH_DIR, 'شروح السنة', 'شرح الأربعين النووية', sh_lessons, '/tarajim/', 'التراجم')
 
 print(f'{len(tj_lessons)} ترجمة + index → {TARAJIM_DIR}')
 print(f'{len(sh_lessons)} شروح + index → {SHURUH_DIR}')

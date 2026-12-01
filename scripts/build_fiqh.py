@@ -72,6 +72,46 @@ def _norm(s):
     return re.sub(r'\s+', ' ', s).strip()
 
 
+def _norm_char(ch):
+    o = ord(ch)
+    if 0x064B <= o <= 0x0652 or 0x0653 <= o <= 0x065F or o == 0x0670 or 0x06D6 <= o <= 0x06ED or o == 0x0640:
+        return ''
+    if ch in ' \t\n\r':
+        return ' '
+    for a, b in [('ٱ', 'ا'), ('أ', 'ا'), ('إ', 'ا'), ('آ', 'ا'), ('ء', 'ا'),
+                 ('ؤ', 'و'), ('ئ', 'ي'), ('ى', 'ي'), ('ة', 'ه')]:
+        if ch == a:
+            return b
+    return ch
+
+
+def _build_norm_map(raw):
+    """Construit le texte normalisé (espaces collapsés, strip) + le mapping
+    norm_idx → raw_idx pour une découpe au caractère près."""
+    norm = []
+    rmap = []
+    prev_space = False
+    for i, ch in enumerate(raw):
+        n = _norm_char(ch)
+        if n == '':
+            continue
+        if n == ' ':
+            if prev_space:
+                continue
+            prev_space = True
+        else:
+            prev_space = False
+        norm.append(n)
+        rmap.append(i)
+    s = 0
+    while s < len(norm) and norm[s] == ' ':
+        s += 1
+    e = len(norm)
+    while e > s and norm[e - 1] == ' ':
+        e -= 1
+    return ''.join(norm[s:e]), rmap[s:e]
+
+
 def strip_html(s):
     return re.sub(r'<[^>]+>', ' ', s)
 
@@ -167,39 +207,23 @@ for ln in lines:
     else:
         cur['sharh'].append(s)
 
-def _slice_raw(raw_lines, norm_full, start, end):
-    """Coupe raw_lines (liste de lignes) selon les indices du texte normalisé."""
-    if start >= end:
-        return []
-    out = []
-    pos = 0
-    for ln in raw_lines:
-        s = ln.strip()
-        if not s:
-            continue
-        n = _norm(s)
-        if not n:
-            continue
-        ln_start = pos
-        ln_end = pos + len(n)
-        if ln_end <= start:
-            pos = ln_end + 1
-            continue
-        if ln_start >= end:
-            break
-        out.append(s)
-        pos = ln_end + 1
-    return out
-
-
 # ─── associer le شرح à chaque vers (ancres multiples) ────────────────────
 lessons = []
 
 
 def _find_anchor(verse_norm, sharh_norm):
     """Position de l'ancre d'un vers dans le شرح normalisé, en essayant
-    plusieurs mots distinctifs du vers (en ignorant le « و » initial)."""
-    for w in verse_norm.split(' '):
+    d'abord les phrases de 3 puis 2 mots (plus précises), puis les mots seuls."""
+    words = [w for w in verse_norm.split(' ') if w]
+    for k in (3, 2):
+        for i in range(len(words) - k + 1):
+            phrase = ' '.join(words[i:i + k])
+            # essayer aussi la forme entre parenthèses « (phrase » (citation du متن)
+            for cand in ('(' + phrase, phrase):
+                p = sharh_norm.find(cand)
+                if p >= 0:
+                    return p
+    for w in words:
         if len(w) <= 3:
             continue
         for cand in (w, w.lstrip('و')):
@@ -215,68 +239,23 @@ for sec in sections:
     sharh = sec['sharh']
     if not verses:
         continue
-    sharh_norm = _norm('\n'.join(sharh))
-    bounds = [_find_anchor(_norm(v), sharh_norm) for v in verses]
+    raw_full = '\n'.join(sharh)
+    norm_full, raw_map = _build_norm_map(raw_full)
+    bounds = [_find_anchor(_norm(v), norm_full) for v in verses]
     n = len(verses)
     for i, v in enumerate(verses):
-        start = bounds[i] if bounds[i] >= 0 else 0
-        end = bounds[i + 1] if i + 1 < n and bounds[i + 1] > start else len(sharh_norm)
-        seg = _slice_raw(sharh, sharh_norm, start, end)
-        lessons.append({'title': sec['title'], 'verse': v, 'sharh': seg})
-
-
-def _slice_raw(raw_lines, norm_full, start, end):
-    """Coupe raw_lines (liste de lignes) selon les indices du texte normalisé."""
-    if start >= end:
-        return []
-    # reconstruire les lignes brutes avec leurs indices normalisés
-    out = []
-    pos = 0
-    for ln in raw_lines:
-        s = ln.strip()
-        if not s:
-            continue
-        # inclure la partie de cette ligne dans [start, end)
-        n = _norm(s)
-        if not n:
-            continue
-        ln_start = pos
-        ln_end = pos + len(n)
-        # approximation : on prend la ligne si elle chevauche la plage
-        if ln_end <= start:
-            pos = ln_end + 1  # +1 pour le saut de ligne
-            continue
-        if ln_start >= end:
-            break
-        # découpe grossière : inclure la ligne entière (ou une portion)
-        out.append(s)
-        pos = ln_end + 1
-    return out
-
-
-def _slice_raw(raw_lines, norm_full, start, end):
-    """Coupe raw_lines (liste de lignes) selon les indices du texte normalisé."""
-    if start >= end:
-        return []
-    out = []
-    pos = 0
-    for ln in raw_lines:
-        s = ln.strip()
-        if not s:
-            continue
-        n = _norm(s)
-        if not n:
-            continue
-        ln_start = pos
-        ln_end = pos + len(n)
-        if ln_end <= start:
-            pos = ln_end + 1
-            continue
-        if ln_start >= end:
-            break
-        out.append(s)
-        pos = ln_end + 1
-    return out
+        if i == 0:
+            start = 0  # inclure l'intro de la section (« لما فرغ الناظم… »)
+        else:
+            start = bounds[i] if bounds[i] >= 0 else 0
+        end = bounds[i + 1] if i + 1 < n and bounds[i + 1] > start else len(norm_full)
+        if start >= end:
+            seg_lines = []
+        else:
+            rs = raw_map[start]
+            re_ = raw_map[end - 1] + 1 if end - 1 < len(raw_map) else len(raw_full)
+            seg_lines = [ln for ln in raw_full[rs:re_].split('\n') if ln.strip()]
+        lessons.append({'title': sec['title'], 'verse': v, 'sharh': seg_lines})
 
 
 # ─── HTML ──────────────────────────────────────────────────────────────────

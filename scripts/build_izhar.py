@@ -180,10 +180,10 @@ CSS = """
       .vnav a:hover { background:var(--green-dark); }
       .vnav a.disabled { background:#c9c0a8; pointer-events:none; }
       article { font-size:1.08rem; text-align:justify; }
-      .matn { margin:1rem 0; padding:1rem 1.2rem; background:#f4eedd; border:1px solid var(--border);
-        border-radius:10px; font-weight:600; color:var(--green-dark); }
+      .matn { margin:1rem 0; padding:1rem 1.2rem; background:#eef3fd; border:1px solid #c6d5f0;
+        border-radius:10px; font-weight:600; color:#1d4ed8; }
       .matn p { margin:.4rem 0; }
-      .taliq { color:#6f6757; }
+      .taliq { color:#44403c; }
       .taliq p { margin:.5rem 0; }
       .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold);
         display:flex; align-items:center; gap:.6rem; }

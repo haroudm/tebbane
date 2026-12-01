@@ -136,19 +136,75 @@ def parse_taliq(lines):
 matan = parse_matan(matan_lines)
 taliq = parse_taliq(taliq_lines)
 
+# ─── découper « معنى لا إله إلا الله » / « معنى محمد رسول الله » ─────────
+def _split_matan(matan):
+    out = []
+    for bab, blk in matan:
+        hit = next((i for i, ln in enumerate(blk) if 'ومعنى محمد' in ln), None)
+        if hit is None:
+            out.append((bab, blk))
+            continue
+        ln = blk[hit]
+        idx = ln.index('ومعنى محمد')
+        before = blk[:hit] + ([ln[:idx].rstrip()] if idx > 0 else [])
+        after = [ln[idx:].lstrip()] + blk[hit + 1:]
+        if before:
+            out.append((bab, before))
+        out.append((bab, after))
+    return out
+
+def _split_taliq(taliq):
+    out = []
+    for bab, blk in taliq:
+        hit = next((i for i, ln in enumerate(blk) if ln.lstrip().startswith('(ومعنى محمد')), None)
+        if hit is None:
+            out.append((bab, blk))
+            continue
+        before, after = blk[:hit], blk[hit:]
+        if before:
+            out.append((bab, before))
+        out.append((bab, after))
+    return out
+
+matan = _split_matan(matan)
+taliq = _split_taliq(taliq)
+
+# ─── titres ───────────────────────────────────────────────────────────────
+TITLE_OVERRIDES = [
+    ('فصّل ومعنى لا إله', 'فصّل ومعنى لا إلهَ إلّا اللهُ أنْ أحدًا لا يقدرُ على الخلقِ إلّا اللهُ'),
+    ('تُسَنُّ زِيَارَةُ قَبْر', 'زيارة قبر الرسول ﷺ'),
+]
+
+def _clean_taliq_title(head):
+    s = re.sub(r'<[^>]+>', '', head).strip()
+    s = re.sub(r'^\(فَ?صْ?لٌ?\s*\)\s*', '', s)
+    return s.strip()
+
+def resolve_title(m, tq):
+    if m:
+        head = m[0]
+    elif tq:
+        head = _clean_taliq_title(tq[0])
+    else:
+        return ''
+    for key, val in TITLE_OVERRIDES:
+        if key in head:
+            return val
+    return head
+
 # ─── appariement par ordre, en sautant les فصول extra du تعليق ───────────
 lessons = []
 ti = 0
 for b, m in matan:
     # sauter les فصول تعليق « extra » (ex. زيارة قبر الرسول) sans متن
     while ti < len(taliq) and 'زيارة قبر' in _norm(' '.join(taliq[ti][1])):
-        lessons.append({'bab': taliq[ti][0], 'title': ' '.join(taliq[ti][1])[:80], 'matn': [], 'taliq': taliq[ti][1]})
+        lessons.append({'bab': taliq[ti][0], 'title': resolve_title([], taliq[ti][1]), 'matn': [], 'taliq': taliq[ti][1]})
         ti += 1
     tq = taliq[ti][1] if ti < len(taliq) else []
-    lessons.append({'bab': b, 'title': ' '.join(m)[:80], 'matn': m, 'taliq': tq})
+    lessons.append({'bab': b, 'title': resolve_title(m, tq), 'matn': m, 'taliq': tq})
     ti += 1
 while ti < len(taliq):
-    lessons.append({'bab': taliq[ti][0], 'title': ' '.join(taliq[ti][1])[:80], 'matn': [], 'taliq': taliq[ti][1]})
+    lessons.append({'bab': taliq[ti][0], 'title': resolve_title([], taliq[ti][1]), 'matn': [], 'taliq': taliq[ti][1]})
     ti += 1
 
 
@@ -221,7 +277,7 @@ def lesson_page(d, prev, nxt, all_lessons):
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{H.escape(d["title"][:60])} — {SHEIKH} — موقع الشيخ العربي التبّان</title>
+    <title>{H.escape(d["title"])} — {SHEIKH} — موقع الشيخ العربي التبّان</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -269,7 +325,7 @@ def category_page(all_lessons):
     for bab, lst in groups:
         cards = '\n'.join(
             f'<a class="card" href="{x["num"]}.html"><span class="dot">{ar(x["num"])}</span>'
-            f'<span class="label">{H.escape(x["title"][:60])}</span></a>'
+            f'<span class="label">{H.escape(x["title"])}</span></a>'
             for x in lst)
         parts.append(f'<div class="section-title">{H.escape(bab)} ({len(lst)})</div>\n<div class="topics">\n{cards}\n</div>')
     body = '\n'.join(parts)

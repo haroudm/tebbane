@@ -83,12 +83,19 @@ def diacritic_ratio(s):
 
 
 def clean_verse(s):
-    s = s.strip()
-    s = s.lstrip('>').strip()
-    s = s.lstrip('|').strip()
+    s = re.sub(r'<[^>]+>', ' ', s)   # retirer les balises HTML résiduelles
     s = s.replace('&nbsp;', ' ')
-    s = re.sub(r'\s+', ' ', s)
-    return s.strip()
+    s = re.sub(r'\s+', ' ', s).strip()
+    s = s.lstrip('>').lstrip('|').strip()
+    return s
+
+
+def clean_text(s):
+    """Nettoie une ligne de شرح : retire les balises HTML résiduelles de l'OCR."""
+    s = re.sub(r'<[^>]+>', ' ', s)
+    s = s.replace('&nbsp;', ' ')
+    s = re.sub(r'\s+', ' ', s).strip()
+    return s
 
 
 # ─── découpage en sections (titre → bloc) ─────────────────────────────────
@@ -287,10 +294,9 @@ CSS = """
 def paragraphs(block):
     out = []
     for raw in block:
-        s = raw.strip()
+        s = clean_text(raw)
         if not s:
             continue
-        s = s.replace('&nbsp;', ' ')
         s = H.escape(s)
         # notes de bas de page : les rendre plus petites/grises
         if re.match(r'^\([0-9]+\)', s):

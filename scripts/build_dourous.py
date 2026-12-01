@@ -196,9 +196,36 @@ for L in lectures:
         'ordinal': L['ordinal'],
         'title': title or 'محاضرة',
         'category': category_of(L['num']),
+        'label': f'المحاضرة {L["ordinal"]}',
         'body_html': body_to_html(body_clean),
     })
     print(f'{L["num"]:3d} | {L["ordinal"]} | {title[:60]}')
+
+# ─── Leçon bonus : خطبة كتاب براءة الأشعريين ────────────────────────────
+BONUS_SRC = Path('/media/malek/DONNEES/pydev/ocr/data_out/tebbane1_ocr_deepseek.md')
+def bonus_body():
+    lines = BONUS_SRC.read_text(encoding='utf-8').splitlines()
+    clean = []
+    for ln in lines:
+        s = ln.strip()
+        if not s or s in ('```markdown', '```'):
+            continue
+        if re.match(r'^[—–-]+\s*\d+\s*[—–-]+$', s):  # numéro de page
+            continue
+        if s in ('## خطبة الكتاب', 'بسم الله الرحمن الرحيم'):  # titre + basmala déjà dans l'en-tête
+            continue
+        clean.append(s)
+    clean.append('**المصدر** خطبة كتاب براءة الأشعريين')
+    return body_to_html(clean)
+
+data.append({
+    'num': 100,
+    'ordinal': 'خطبة',
+    'title': 'مفهوم الفرقة الناجية للشيخ العربي التبان',
+    'category': 'منهج العلم وعام',
+    'label': 'خطبة كتاب براءة الأشعريين',
+    'body_html': bonus_body(),
+})
 
 # tri par numéro
 data.sort(key=lambda d: d['num'])
@@ -251,9 +278,9 @@ CSS = """
 """
 
 def lesson_page(d, prev, nxt, all_lessons):
-    num, ordinal, title = d['num'], d['ordinal'], d['title']
+    num, ordinal, title, label = d['num'], d['ordinal'], d['title'], d['label']
     opts = '\n'.join(
-        f'<option value="{x["num"]}">المحاضرة {x["ordinal"]}</option>' for x in all_lessons)
+        f'<option value="{x["num"]}">{x["label"]}</option>' for x in all_lessons)
     prev_html = (f'<a href="{prev["num"]}">← السابقة</a>' if prev else '<a class="disabled">← السابقة</a>')
     next_html = (f'<a href="{nxt["num"]}">التالية →</a>' if nxt else '<a class="disabled">التالية →</a>')
     return f'''<!doctype html>
@@ -277,12 +304,12 @@ def lesson_page(d, prev, nxt, all_lessons):
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{H.escape(title)}</h1>
-        <p class="sub">المحاضرة {ordinal} · {d['category']}</p>
+        <p class="sub">{label} · {d['category']}</p>
       </header>
       <div class="vnav">
         {prev_html}
         <select id="lessonSelect" onchange="if(this.value)location.href=this.value;">
-          <option value="{num}" selected>المحاضرة {ordinal}</option>
+          <option value="{num}" selected>{label}</option>
 {opts}
         </select>
         {next_html}
@@ -312,7 +339,7 @@ def category_page(all_lessons):
         items = [x for x in all_lessons if x['category'] == cat]
         cards = '\n'.join(
             f'<a class="card" href="{x["num"]}"><span class="dot">{ar(x["num"])}</span>'
-            f'<span class="label">{H.escape(x["title"])}<span class="sub">المحاضرة {x["ordinal"]}</span></span></a>'
+            f'<span class="label">{H.escape(x["title"])}<span class="sub">{x["label"]}</span></span></a>'
             for x in items)
         sections.append(f'<div class="section-title">{cat} ({len(items)})</div>\n<div class="topics">\n{cards}\n</div>')
     sections_html = '\n'.join(sections)
@@ -337,7 +364,7 @@ def category_page(all_lessons):
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>دروس</h1>
-        <p class="sub">{len(all_lessons)} محاضرة</p>
+        <p class="sub">{len(all_lessons)} درسًا</p>
       </header>
       {sections_html}
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>

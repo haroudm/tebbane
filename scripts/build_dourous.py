@@ -70,6 +70,7 @@ RUNNING = re.compile(r'^[*#]*\s*(?:نفائس|نقائص|نقاش|تناقض)\s*
 RUNNING_TEXT = re.compile(r'(?:نفائس|نقائص|نقاش|تناقض)\s*المحاضرات')
 PAGE = re.compile(r'^\s*[٠-٩0-9]{1,3}\s*$')
 SEP = re.compile(r'^\s*-{3,}\s*$')
+AST = re.compile(r'^\s*\*{2,}\s*$')
 FOOT = re.compile(r'^\s*\([٠-٩0-9]+\)\s*')
 
 def clean_and_split(body_lines):
@@ -100,6 +101,8 @@ def clean_and_split(body_lines):
         if PAGE.match(plain):
             continue
         if SEP.match(plain):
+            continue
+        if AST.match(plain):
             continue
         if FOOT.match(plain):
             continue

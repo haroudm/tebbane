@@ -33,6 +33,7 @@ CATEGORY_LABEL = 'العقيدة'
 # corrections OCR ponctuelles (appliquées au texte nettoyé)
 CORRECTIONS = [
     ('وِقْرٌ بغيرِ', 'وِقْر بعيرِ أي حمل ثقيل'),
+    ('ويُورِكُ في عِلْمِهِ', 'وبورِك في عِلْمِهِ'),
 ]
 
 # ─── leçons (titre, ligne début, ligne fin INCLUSIVE) ─────────────────────

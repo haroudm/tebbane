@@ -5,7 +5,7 @@ import html as H
 from pathlib import Path
 
 ROOT = Path('/media/malek/DONNEES/pydev/tebbane')
-OUT = ROOT / 'tajweed' / 'sifat-al-huruf'
+OUT = ROOT / 'sifat-al-huruf'
 OUT.mkdir(parents=True, exist_ok=True)
 
 SHEIKH = 'الشيخ البيسوسي'
@@ -120,11 +120,11 @@ def lesson_page(d, prev, nxt):
         <h1>{H.escape(d["verse"])}</h1>
         <p class="sub">{H.escape(d["bab"])} — {SHEIKH}</p>
       </header>
-      <div class="vnav">{prev_html}<a href="/tajweed/sifat-al-huruf/">↑ صفات الحروف</a>{next_html}</div>
+      <div class="vnav">{prev_html}<a href="/sifat-al-huruf/">↑ صفات الحروف</a>{next_html}</div>
       <article>
         <div class="matn">{H.escape(d["verse"])}</div>
       </article>
-      <div class="vnav" style="position:static;">{prev_html}<a href="/tajweed/sifat-al-huruf/">↑ صفات الحروف</a>{next_html}</div>
+      <div class="vnav" style="position:static;">{prev_html}<a href="/sifat-al-huruf/">↑ صفات الحروف</a>{next_html}</div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
     </div>
   </body>

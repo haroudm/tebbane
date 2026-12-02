@@ -32,7 +32,7 @@ CATEGORY_LABEL = 'العقيدة'
 
 # corrections OCR ponctuelles (appliquées au texte nettoyé)
 CORRECTIONS = [
-    ('وِقْرٌ بغيرِ', 'وِقْر بعيرِ أي حمل ثقيل'),
+    ('وِقْرٌ (١) بغيرِ', 'وِقْرٌ (١) بعيرِ أي حمل ثقيل'),
     ('ويُورِكُ في عِلْمِهِ', 'وبورِك في عِلْمِهِ'),
     ('فَبَشِّرْهُ بِالْجَنَّةِ ﷺ', 'فَبَشِّرْهُ بِالْجَنَّةِ'),
     ('الْجَنَّةَ ﷺ', 'الْجَنَّةَ'),
@@ -127,29 +127,49 @@ THRESHOLD = 1200
 
 
 def clean_to_paragraphs(block_lines):
-    """Nettoie un bloc de lignes sources et rend une liste de paragraphes."""
+    """Nettoie un bloc de lignes sources et rend une liste de paragraphes
+    (dict: text + notes), avec les notes « الفقير » réintégrées en fin de paragraphe."""
     paras = []
     cur = []
+    cur_notes = []
     in_footnote = False
+    footnote = None  # {'num': str, 'text': str}
 
     def flush():
-        nonlocal cur
+        nonlocal cur, cur_notes
         if cur:
-            paras.append(' '.join(cur))
+            paras.append({'text': ' '.join(cur), 'notes': list(cur_notes)})
             cur = []
+            cur_notes = []
+
+    def finalize_footnote():
+        nonlocal footnote, cur_notes
+        if footnote:
+            txt = footnote['text'].strip()
+            txt = re.sub(r'\s*الفقير\s*\.?\s*$', '', txt)
+            txt = re.sub(r'\s*(اهـ?|ا هـ?)\s*\.?\s*$', '', txt).strip()
+            for old, new in CORRECTIONS:
+                txt = txt.replace(old, new)
+            if txt:
+                cur_notes.append(f'({footnote["num"]}) {txt}')
+            footnote = None
 
     for ln in block_lines:
         s = ln.strip()
         if not s:
-            if len(' '.join(cur)) >= THRESHOLD:
+            if not in_footnote and len(' '.join(cur)) >= THRESHOLD:
                 flush()
             continue
-        # mode note de bas de page (… الفقير)
+        # collecte d'une note de bas de page (… الفقير)
         if in_footnote:
             if _ends_footnote(s):
+                footnote['text'] += ' ' + s
+                finalize_footnote()
                 in_footnote = False
             elif _is_page_marker(s) or re.match(r'^[٠-٩\s]+$', s):
-                in_footnote = False  # saut de page : le matn de la page suivante suit
+                in_footnote = False  # saut de page : le matn suit, la note peut continuer
+            else:
+                footnote['text'] += ' ' + s
             continue
         # en-tête / pied de page « كتاب الاعتقاد والهداية إلى سبيل الرشاد … »
         if _is_page_marker(s):
@@ -166,17 +186,28 @@ def clean_to_paragraphs(block_lines):
         # numéro de page isolé (chiffres arabes)
         if re.match(r'^[٠-٩\s]+$', s):
             continue
+        # début (ou continuation « = ») d'une note
         if _is_footnote_start(s) or _ends_footnote(s):
-            in_footnote = True
+            if re.match(r'^=', s):
+                # continuation d'une note coupée par un saut de page
+                if footnote is not None:
+                    footnote['text'] += ' ' + s.lstrip('=').strip()
+                else:
+                    footnote = {'num': '؟', 'text': s.lstrip('=').strip()}
+            else:
+                m = re.match(r'^\((\d+)\)\s*(.*)$', s)
+                footnote = {'num': m.group(1), 'text': m.group(2)} if m else {'num': '؟', 'text': s}
             if _ends_footnote(s):
+                finalize_footnote()
                 in_footnote = False
+            else:
+                in_footnote = True
             continue
-        # retirer les marqueurs markdown de titre et les balises HTML résiduelles
+        # texte du matn
         s = HEADING.sub('', s)
         s = re.sub(r'<[^>]+>', '', s)
         s = re.sub(r'&nbsp;', ' ', s)
-        # retirer les appels de note en ligne « (١) »
-        s = re.sub(r'\(\d+\)', '', s)
+        # on conserve les appels de note en ligne « (١) » pour le renvoi
         s = re.sub(r'\s+', ' ', s)
         s = s.strip()
         for old, new in CORRECTIONS:
@@ -187,6 +218,8 @@ def clean_to_paragraphs(block_lines):
         # saut de paragraphe après un marqueur de fin de section
         if re.search(r'[۞⊙◉۝○☉☼]\s*$', s):
             flush()
+    if footnote is not None:
+        finalize_footnote()
     flush()
     return paras
 
@@ -194,7 +227,13 @@ def clean_to_paragraphs(block_lines):
 def lesson_html(d, prev, nxt):
     prev_h = f'<a href="{prev["num"]}.html">← السابق</a>' if prev else '<a class="disabled">← السابق</a>'
     next_h = f'<a href="{nxt["num"]}.html">التالي →</a>' if nxt else '<a class="disabled">التالي →</a>'
-    paras = '\n'.join(f'      <p>{H.escape(p)}</p>' for p in d['paragraphs'])
+    def render_para(p):
+        html = f'      <p>{H.escape(p["text"])}</p>'
+        if p['notes']:
+            notes = ' · '.join(H.escape(n) for n in p['notes'])
+            html += f'\n      <p class="note">{notes}</p>'
+        return html
+    paras = '\n'.join(render_para(p) for p in d['paragraphs'])
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
   <head>
@@ -291,6 +330,7 @@ CSS = """
       .vnav a.disabled { opacity:.4; pointer-events:none; }
       article { font-size:1.08rem; text-align:justify; }
       article p { margin:.55rem 0; }
+      .note { color:#57534e; font-size:0.94em; }
       .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold); }
       .topics { display:grid; grid-template-columns:1fr; gap:.5rem; }
       .card { display:flex; gap:.7rem; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.6rem .9rem; text-decoration:none; color:var(--ink); }

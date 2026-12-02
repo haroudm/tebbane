@@ -10,6 +10,8 @@ OUT = ROOT / 'akhdari'
 OUT.mkdir(parents=True, exist_ok=True)
 
 SHEIKH = 'الإمام أبو عبد الرحمن الأخضري'
+BIO_URL = '/tarajim/26.html'
+BIO_LABEL = 'ترجمة المؤلف'
 TITLE = 'متن مختصر الأخضري في فقه مالك'
 
 # ─── leçons : (titre, ligne de début 1-indexée) ────────────────────────────
@@ -69,6 +71,8 @@ CSS = """
       .basmala { font-size:1.25rem; font-weight:600; color:var(--green); }
       h1 { margin:.6rem 0 0; font-size:clamp(1.3rem,4vw,1.8rem); font-weight:700; color:var(--green-dark); line-height:1.7; }
       .sub { margin-top:.4rem; color:#7a6f58; font-size:1rem; }
+      .sub a { color:var(--green-dark); text-decoration:none; border-bottom:1px dotted var(--gold); }
+      .sub a:hover { color:var(--gold); }
       .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; }
       .vnav a { font-family:inherit; font-size:1rem; padding:.3rem .9rem; text-decoration:none; background:var(--green); color:#fff; border-radius:8px; }
       .vnav a.disabled { opacity:.4; pointer-events:none; }
@@ -81,6 +85,10 @@ CSS = """
       .card:hover { transform:translateY(-2px); border-color:var(--gold); }
       .dot { flex:0 0 auto; width:1.8rem; height:1.8rem; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--green); color:#fff; font-size:.75rem; }
       .card .label { font-weight:600; }
+      .related { margin-top:2rem; padding:1rem 1.2rem; border-top:2px solid var(--border); text-align:center; }
+      .related .rt { font-weight:700; color:var(--gold); margin-bottom:.6rem; }
+      .related a { display:inline-block; margin:.2rem .4rem; padding:.3rem .9rem; background:var(--card); border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--green-dark); }
+      .related a:hover { border-color:var(--gold); }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
 """
 
@@ -109,13 +117,17 @@ def lesson_page(d, prev, nxt):
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{H.escape(d["title"])}</h1>
-        <p class="sub">{SHEIKH}</p>
+        <p class="sub"><a href="{BIO_URL}">{SHEIKH}</a></p>
       </header>
       <div class="vnav">{prev_html}<a href="/akhdari/">↑ مختصر الأخضري</a>{next_html}</div>
       <article>
         <div class="matn">{matn}</div>
       </article>
       <div class="vnav" style="position:static;">{prev_html}<a href="/akhdari/">↑ مختصر الأخضري</a>{next_html}</div>
+      <div class="related">
+        <div class="rt">عن المؤلف</div>
+        <a href="{BIO_URL}">{BIO_LABEL}</a>
+      </div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
     </div>
   </body>
@@ -145,11 +157,15 @@ def category_page(all_lessons):
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{TITLE}</h1>
-        <p class="sub">{SHEIKH}</p>
+        <p class="sub"><a href="{BIO_URL}">{SHEIKH}</a></p>
       </header>
       <div class="section-title">الفصول ({len(all_lessons)})</div>
       <div class="topics">
 {cards}
+      </div>
+      <div class="related">
+        <div class="rt">عن المؤلف</div>
+        <a href="{BIO_URL}">{BIO_LABEL}</a>
       </div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
     </div>

@@ -6,7 +6,7 @@ from pathlib import Path
 
 SRC = Path('/media/malek/DONNEES/pydev/ocr/data_out/الدقائق المحكمة في شرح المقدمة الجزرية في التجويد__6548ff67_ocr_deepseek.md')
 ROOT = Path('/media/malek/DONNEES/pydev/tebbane')
-OUT = ROOT / 'tajweed'
+OUT = ROOT / 'jazariyya'
 OUT.mkdir(parents=True, exist_ok=True)
 
 # ─── versets (أبيات) de la المقدمة الجزرية ────────────────────────────────
@@ -267,12 +267,12 @@ def lesson_page(d, prev, nxt, all_lessons):
         <h1>{H.escape(d["verse"])}</h1>
         <p class="sub">{H.escape(d["bab"])} — {MATN_AUTHOR}</p>
       </header>
-      <div class="vnav">{prev_html}<a href="/tajweed/">↑ المقدمة الجزرية</a>{next_html}</div>
+      <div class="vnav">{prev_html}<a href="/jazariyya/">↑ المقدمة الجزرية</a>{next_html}</div>
       <article>
         <div class="matn">{H.escape(d["verse"])}</div>
         <div class="sharh">{sharh_html}</div>
       </article>
-      <div class="vnav" style="position:static;">{prev_html}<a href="/tajweed/">↑ المقدمة الجزرية</a>{next_html}</div>
+      <div class="vnav" style="position:static;">{prev_html}<a href="/jazariyya/">↑ المقدمة الجزرية</a>{next_html}</div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
     </div>
   </body>

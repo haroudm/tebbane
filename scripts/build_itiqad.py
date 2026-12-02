@@ -37,6 +37,9 @@ LESSONS = [
     ('الباب الثاني : الاستدلال على حدوث العالم (١)', 660, 706),
     ('الباب الثاني : الاستدلال على حدوث العالم (٢)', 707, 955),
     ('الباب الثاني : الاستدلال على حدوث العالم (٣)', 956, 1330),
+    ('الباب الثالث : ذكر أسماء الله وصفاته', 1332, 1502),
+    ('الباب الرابع : معاني الأسماء (١)', 1503, 1849),
+    ('الباب الرابع : معاني الأسماء (٢)', 1850, 2137),
 ]
 
 lines = SRC.read_text(encoding='utf-8').splitlines()
@@ -61,7 +64,8 @@ def _is_page_marker(s):
 
 
 def _is_footnote_start(s):
-    return bool(re.match(r'^\(\d+\)', s))
+    # note de bas de page : commence par « (١) » ou par « = » (artefact OCR du marqueur)
+    return bool(re.match(r'^\(\d+\)', s) or re.match(r'^=', s))
 
 
 def _ends_footnote(s):
@@ -101,7 +105,10 @@ def clean_to_paragraphs(block_lines):
             continue
         if re.match(r'^</?(div|p|h[1-6]|br|center|b|i)', s) or s in ('</div>', '<br>', '<br/>'):
             continue
-        if re.match(r'^\(\d+\)', s):
+        # numéro de page isolé (chiffres arabes)
+        if re.match(r'^[٠-٩\s]+$', s):
+            continue
+        if _is_footnote_start(s) or _ends_footnote(s):
             in_footnote = True
             if _ends_footnote(s):
                 in_footnote = False

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Génère la catégorie « الفقه المالكي » à partir du شرح متن ابن عاشر
-(المسك العاطري — الجزء الثاني : الطهارة والصلاة).
+(المسك العاطر — الجزء الثاني : الطهارة والصلاة).
 
 Découpage : un vers (بيت) à la fois, comme la tahawiyya. Chaque leçon = le vers
 du متن (en gras) + la portion du شرح qui l'explique.
@@ -31,7 +31,7 @@ def is_noise(s):
         return True
     if re.match(r'^[0-9]+$', stripped):
         return True
-    if 'المسك العاطري' in s or 'الطبعة الأولى' in s:
+    if 'المسك العاطر' in s or 'الطبعة الأولى' in s:
         return True
     if stripped == '---':
         return True
@@ -403,7 +403,7 @@ def category_page(all_lessons):
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>الفقه المالكي</h1>
-        <p class="sub">المسك العاطري في شرح متن ابن عاشر — {SHEIKH} — الطهارة والصلاة</p>
+        <p class="sub">المسك العاطر في شرح متن ابن عاشر — {SHEIKH} — الطهارة والصلاة</p>
       </header>
       {body}
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>

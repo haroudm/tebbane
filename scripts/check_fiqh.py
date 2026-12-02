@@ -38,7 +38,7 @@ def is_noise_line(s):
         return True
     if re.match(r'^[0-9]+$', s):
         return True
-    if 'المسك العاطري' in s or 'الطبعة الأولى' in s:
+    if 'المسك العاطر' in s or 'الطبعة الأولى' in s:
         return True
     if s.startswith('---'):
         return True

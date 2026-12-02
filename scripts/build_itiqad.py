@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Génère les leçons de « الاعتقاد والهداية إلى سبيل الرشاد » (الحافظ البيهقي).
+
+Traitement incrémental : on ajoute des entrées à LESSONS (titre, ligne début,
+ligne fin 1-indexée INCLUSIVE) puis on relance. L'état d'avancement est
+sauvegardé dans scripts/itiqad_progress.json (prochaine ligne à traiter + leçons
+produites). Les numéros de page, en-têtes/pieds de page et les notes « الفقير »
+sont retirés.
+"""
+import re
+import json
+import html as H
+import glob
+from pathlib import Path
+
+# le nom du fichier OCR contient des codepoints composites (ا + ٕ) : on le localise par motif
+_src_matches = glob.glob('/media/malek/DONNEES/pydev/ocr/data_out/*بيهقي*_ocr_deepseek.md')
+if not _src_matches:
+    raise SystemExit('fichier source البيهقي introuvable')
+SRC = Path(_src_matches[0])
+ROOT = Path('/media/malek/DONNEES/pydev/tebbane')
+OUT = ROOT / 'itiqad'
+OUT.mkdir(parents=True, exist_ok=True)
+PROGRESS = ROOT / 'scripts' / 'itiqad_progress.json'
+
+SHEIKH = 'الحافظ أبو بكر البيهقي رحمه الله'
+TITLE = 'الاعتقاد والهداية إلى سبيل الرشاد'
+CATEGORY_URL = '/aqeedah'
+CATEGORY_LABEL = 'العقيدة'
+
+# ─── leçons (titre, ligne début, ligne fin INCLUSIVE) ─────────────────────
+LESSONS = [
+    ('ترجمة الحافظ البيهقي رحمه الله', 66, 198),
+    ('منهج المحقق في تحقيق الكتاب', 200, 268),
+    ('الباب الأول : أول ما يجب على العبد معرفته والإقرار به', 556, 659),
+]
+
+lines = SRC.read_text(encoding='utf-8').splitlines()
+
+
+def ar(n):
+    return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+
+
+PAGE_MARKER = re.compile(r'كتاب.*الرشاد')
+HEADING = re.compile(r'^#{1,4}\s*')
+DIACRITICS = re.compile(r'[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\u0610-\u061A]')
+
+
+def strip_tashkeel(s):
+    return DIACRITICS.sub('', s)
+
+
+def _is_page_marker(s):
+    t = strip_tashkeel(s)
+    return 'كتاب' in t and 'الرشاد' in t
+
+
+def _is_footnote_start(s):
+    return bool(re.match(r'^\(\d+\)', s))
+
+
+def _ends_footnote(s):
+    return s.rstrip().endswith('الفقير') or s.rstrip().endswith('الفقير.')
+
+
+def clean_to_paragraphs(block_lines):
+    """Nettoie un bloc de lignes sources et rend une liste de paragraphes."""
+    paras = []
+    cur = []
+    in_footnote = False
+
+    def flush():
+        nonlocal cur
+        if cur:
+            paras.append(' '.join(cur))
+            cur = []
+
+    for ln in block_lines:
+        s = ln.strip()
+        if not s:
+            if not in_footnote:
+                flush()
+            continue
+        # mode note de bas de page (… الفقير)
+        if in_footnote:
+            if _ends_footnote(s):
+                in_footnote = False
+            continue
+        # en-tête / pied de page « كتاب الاعتقاد والهداية إلى سبيل الرشاد … »
+        if _is_page_marker(s):
+            flush()
+            continue
+        # séparateurs / filigrane / HTML
+        if s.startswith('---') or s.startswith('***') or 'CamScanner' in s:
+            flush()
+            continue
+        if re.match(r'^</?(div|p|h[1-6]|br|center|b|i)', s) or s in ('</div>', '<br>', '<br/>'):
+            continue
+        if re.match(r'^\(\d+\)', s):
+            in_footnote = True
+            if _ends_footnote(s):
+                in_footnote = False
+            continue
+        # retirer les marqueurs markdown de titre et les balises HTML résiduelles
+        s = HEADING.sub('', s)
+        s = re.sub(r'<[^>]+>', '', s)
+        s = re.sub(r'&nbsp;', ' ', s)
+        # retirer les appels de note en ligne « (١) »
+        s = re.sub(r'\(\d+\)', '', s)
+        s = re.sub(r'\s+', ' ', s)
+        s = s.strip()
+        if not s:
+            continue
+        cur.append(s)
+        # saut de paragraphe après un marqueur de fin de section
+        if re.search(r'[۞⊙◉۝○☉☼]\s*$', s):
+            flush()
+    flush()
+    return paras
+
+
+def lesson_html(d, prev, nxt):
+    prev_h = f'<a href="{prev["num"]}.html">← السابق</a>' if prev else '<a class="disabled">← السابق</a>'
+    next_h = f'<a href="{nxt["num"]}.html">التالي →</a>' if nxt else '<a class="disabled">التالي →</a>'
+    paras = '\n'.join(f'      <p>{H.escape(p)}</p>' for p in d['paragraphs'])
+    return f'''<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{H.escape(d["title"])} — {TITLE} — {SHEIKH}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>{CSS}</style>
+  </head>
+  <body>
+    <div class="frame">
+      <nav class="top">
+        <a href="/">→ الرئيسية</a>
+        <a href="{CATEGORY_URL}">↑ {CATEGORY_LABEL}</a>
+      </nav>
+      <header>
+        <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <h1>{H.escape(d["title"])}</h1>
+        <p class="sub">{SHEIKH}</p>
+      </header>
+      <div class="vnav">{prev_h}<a href="/itiqad/">↑ {TITLE}</a>{next_h}</div>
+      <article>
+{paras}
+      </article>
+      <div class="vnav" style="position:static;">{prev_h}<a href="/itiqad/">↑ {TITLE}</a>{next_h}</div>
+      <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
+    </div>
+  </body>
+</html>
+'''
+
+
+def index_html(all_lessons):
+    cards = '\n'.join(
+        f'<a class="card" href="{x["num"]}.html"><span class="dot">{ar(x["num"])}</span>'
+        f'<span class="label">{H.escape(x["title"])}</span></a>'
+        for x in all_lessons)
+    return f'''<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{TITLE} — {SHEIKH}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>{CSS}</style>
+  </head>
+  <body>
+    <div class="frame">
+      <nav class="top"><a href="/">→ الرئيسية</a><a href="{CATEGORY_URL}">↑ {CATEGORY_LABEL}</a></nav>
+      <header>
+        <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <h1>{TITLE}</h1>
+        <p class="sub">{SHEIKH}</p>
+      </header>
+      <div class="section-title">الدروس ({len(all_lessons)})</div>
+      <div class="topics">
+{cards}
+      </div>
+      <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
+    </div>
+  </body>
+</html>
+'''
+
+
+CSS = """
+      :root { --cream:#faf6ee; --card:#fff; --ink:#3a3528; --green:#1e6b52; --green-dark:#15533f; --gold:#b48a3f; --border:#e7dcc3; }
+      * { box-sizing:border-box; }
+      body { margin:0; min-height:100vh; background:radial-gradient(circle at 50% 0%, #f3ead5 0%, var(--cream) 46%); color:var(--ink); font-family:'Noto Naskh Arabic','Amiri',serif; line-height:2.1; overflow-x:hidden; }
+      .frame { max-width:820px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+      nav.top { display:flex; justify-content:space-between; align-items:center; gap:.75rem; padding-bottom:.8rem; border-bottom:1px solid var(--border); margin-bottom:1.4rem; }
+      nav.top a { color:var(--green-dark); text-decoration:none; font-weight:600; }
+      nav.top a:hover { color:var(--gold); }
+      header { text-align:center; margin-bottom:1.4rem; }
+      .basmala { font-size:1.25rem; font-weight:600; color:var(--green); }
+      h1 { margin:.6rem 0 0; font-size:clamp(1.3rem,4vw,1.8rem); font-weight:700; color:var(--green-dark); line-height:1.7; }
+      .sub { margin-top:.4rem; color:#7a6f58; font-size:1rem; }
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; }
+      .vnav a { font-family:inherit; font-size:1rem; padding:.3rem .9rem; text-decoration:none; background:var(--green); color:#fff; border-radius:8px; }
+      .vnav a.disabled { opacity:.4; pointer-events:none; }
+      article { font-size:1.08rem; text-align:justify; }
+      article p { margin:.55rem 0; }
+      .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold); }
+      .topics { display:grid; grid-template-columns:1fr; gap:.5rem; }
+      .card { display:flex; gap:.7rem; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.6rem .9rem; text-decoration:none; color:var(--ink); }
+      .card:hover { transform:translateY(-2px); border-color:var(--gold); }
+      .dot { flex:0 0 auto; width:1.8rem; height:1.8rem; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--green); color:#fff; font-size:.75rem; }
+      .card .label { font-weight:600; }
+      footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
+"""
+
+
+def main():
+    lessons = []
+    for num, (title, start, end) in enumerate(LESSONS, start=1):
+        block = lines[start - 1:end]
+        paragraphs = clean_to_paragraphs(block)
+        lessons.append({'num': num, 'title': title, 'paragraphs': paragraphs})
+
+    # réécrit toutes les leçons (idempotent) et l'index
+    for i, d in enumerate(lessons):
+        prev = lessons[i - 1] if i > 0 else None
+        nxt = lessons[i + 1] if i < len(lessons) - 1 else None
+        (OUT / f'{d["num"]}.html').write_text(lesson_html(d, prev, nxt), encoding='utf-8')
+    (OUT / 'index.html').write_text(index_html(lessons), encoding='utf-8')
+
+    next_line = lessons[-1]['title'] and (LESSONS[-1][2] + 1) or 1
+    state = {
+        'source': str(SRC),
+        'total_lessons': len(LESSONS),
+        'next_line': LESSONS[-1][2] + 1,
+        'lessons': [
+            {'num': d['num'], 'title': d['title'], 'start': LESSONS[d['num'] - 1][1], 'end': LESSONS[d['num'] - 1][2]}
+            for d in lessons
+        ],
+    }
+    PROGRESS.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding='utf-8')
+    print(f'{len(lessons)} leçons écrites dans {OUT} (reprise à la ligne {state["next_line"]})')
+
+
+if __name__ == '__main__':
+    main()

@@ -253,7 +253,17 @@ for sec in sections:
         continue
     raw_full = '\n'.join(sharh)
     norm_full, raw_map = _build_norm_map(raw_full)
-    bounds = [_find_anchor(_norm(v), norm_full) for v in verses]
+    bounds = []
+    for v in verses:
+        b = _find_anchor(_norm(v), norm_full)
+        # ancre corrigée : certains أبيات commencent par un mot court que la
+        # recherche de phrases ne trouve pas (ex. « رَدًّا » = رِدًا).
+        vn = _norm(v)
+        if 'ردا وتسبيح' in vn:
+            p = norm_full.find('(ردا')
+            if p >= 0:
+                b = p
+        bounds.append(b)
     n = len(verses)
     for i, v in enumerate(verses):
         if i == 0:

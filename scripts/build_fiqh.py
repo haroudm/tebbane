@@ -143,7 +143,7 @@ def is_verse_line(s):
     if re.search(r'[\u0621-\u064a].*?\s{3,}.*?[\u0621-\u064a]', raw):
         return True
     # « ... » (ellipse) entre deux hémistiches arabes (OCR des espaces)
-    if re.search(r'[\u0621-\u064a]\s+\.\.\.+\s+[\u0621-\u064a]', raw):
+    if re.search(r'[\u0621-\u064a][\u064b-\u0652\u0670]*\s+\.\.\.+\s*[\u0621-\u064a]', raw):
         return True
     # tableau markdown : | hémistiche 1 | hémistiche 2 |
     if raw.startswith('|') and raw.count('|') >= 3:
@@ -186,7 +186,7 @@ def get_verse_title(verse):
 # On repère les titres (headings) et les marqueurs شرح ; les vers d'une section
 # sont les lignes « fortement vocalisées » entre son titre et son شرح.
 sections = []   # {'title':..., 'verses':[...], 'sharh':[...]}
-cur = {'title': 'المقدمة من الأصول', 'verses': [], 'sharh': []}
+cur = {'title': 'المقدمة من الأصول', 'verses': [], 'sharh': [], 'in_sharh': False}
 sections.append(cur)
 started = False  # devient True au premier vers (المقدمة)
 
@@ -198,7 +198,7 @@ for ln in lines:
         title = clean_heading(s)
         if title in ('البرهان الواضح', 'في شرح متن ابن عاشر', 'البرهان الواضح في شرح متن ابن عاشر'):
             continue
-        cur = {'title': title, 'verses': [], 'sharh': []}
+        cur = {'title': title, 'verses': [], 'sharh': [], 'in_sharh': False}
         sections.append(cur)
         started = True
         continue
@@ -208,12 +208,13 @@ for ln in lines:
         else:
             continue  # page de titre / auteur / intro (hors contenu)
     if is_sharh_marker(s):
+        cur['in_sharh'] = True
         # garder le texte après « الشرح : »
         rest = re.sub(r'^\*{0,2}\s*(?:الشَّرْحُ|الشرح)\s*[:：]?\s*', '', s).strip()
         if rest:
             cur['sharh'].append(rest)
         continue
-    if is_verse_line(s):
+    if is_verse_line(s) and not cur['in_sharh']:
         cur['verses'].append(clean_verse(s))
     else:
         cur['sharh'].append(s)

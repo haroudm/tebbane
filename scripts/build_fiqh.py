@@ -171,6 +171,17 @@ def clean_text(s):
     return s
 
 
+# titres corrigés (certains « vers » sont en réalité des passages de شرح)
+TITLE_OVERRIDES = {
+    'السدل بدعة قبيح لا صلاح به ليس فيه سوى الإعراض عن سنن': 'حكم السدل في الصلاة',
+}
+
+
+def get_verse_title(verse):
+    v = clean_verse(verse)
+    return TITLE_OVERRIDES.get(v, v)
+
+
 # ─── découpage en sections (titre → bloc) ─────────────────────────────────
 # On repère les titres (headings) et les marqueurs شرح ; les vers d'une section
 # sont les lignes « fortement vocalisées » entre son titre et son شرح.
@@ -306,6 +317,7 @@ CSS = """
 
 def paragraphs(block):
     out = []
+    buf = []
     for raw in block:
         s = clean_text(raw)
         if not s:
@@ -313,16 +325,24 @@ def paragraphs(block):
         s = H.escape(s)
         # notes de bas de page : les rendre plus petites/grises
         if re.match(r'^\([0-9]+\)', s):
+            if buf:
+                out.append('<p>' + ' '.join(buf) + '</p>')
+                buf = []
             out.append(f'<p class="foot">{s}</p>')
         else:
-            out.append(f'<p>{s}</p>')
+            buf.append(s)
+            if s.endswith(('.', '؟', '!')):
+                out.append('<p>' + ' '.join(buf) + '</p>')
+                buf = []
+    if buf:
+        out.append('<p>' + ' '.join(buf) + '</p>')
     return '\n'.join(out)
 
 
 def lesson_page(d, prev, nxt, all_lessons):
     prev_html = f'<a href="{prev["num"]}.html">← السابق</a>' if prev else '<a class="disabled">← السابق</a>'
     next_html = f'<a href="{nxt["num"]}.html">التالي →</a>' if nxt else '<a class="disabled">التالي →</a>'
-    verse_clean = clean_verse(d['verse'])
+    verse_clean = get_verse_title(d['verse'])
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
   <head>
@@ -378,7 +398,7 @@ def category_page(all_lessons):
     for title, lst in groups:
         cards = '\n'.join(
             f'<a class="card" href="{x["num"]}.html"><span class="dot">{ar(x["num"])}</span>'
-            f'<span class="label">{H.escape(x["verse"].replace("&nbsp;"," "))}</span></a>'
+            f'<span class="label">{H.escape(get_verse_title(x["verse"]))}</span></a>'
             for x in lst)
         html_parts.append(f'<div class="section-title">{H.escape(title)} ({len(lst)})</div>\n<div class="topics">\n{cards}\n</div>')
     body = '\n'.join(html_parts)

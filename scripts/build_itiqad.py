@@ -121,6 +121,10 @@ def _is_footnote_start(s):
 def _ends_footnote(s):
     return s.rstrip().endswith('الفقير') or s.rstrip().endswith('الفقير.')
 
+# longueur minimale d'un paragraphe (caractères) : en dessous, une ligne vide ou un
+# saut de page ne coupe pas le paragraphe (le matn continue après les notes)
+THRESHOLD = 1200
+
 
 def clean_to_paragraphs(block_lines):
     """Nettoie un bloc de lignes sources et rend une liste de paragraphes."""
@@ -137,21 +141,25 @@ def clean_to_paragraphs(block_lines):
     for ln in block_lines:
         s = ln.strip()
         if not s:
-            if not in_footnote:
+            if len(' '.join(cur)) >= THRESHOLD:
                 flush()
             continue
         # mode note de bas de page (… الفقير)
         if in_footnote:
             if _ends_footnote(s):
                 in_footnote = False
+            elif _is_page_marker(s) or re.match(r'^[٠-٩\s]+$', s):
+                in_footnote = False  # saut de page : le matn de la page suivante suit
             continue
         # en-tête / pied de page « كتاب الاعتقاد والهداية إلى سبيل الرشاد … »
         if _is_page_marker(s):
-            flush()
+            if len(' '.join(cur)) >= THRESHOLD:
+                flush()
             continue
         # séparateurs / filigrane / HTML
         if s.startswith('---') or s.startswith('***') or 'CamScanner' in s:
-            flush()
+            if len(' '.join(cur)) >= THRESHOLD:
+                flush()
             continue
         if re.match(r'^</?(div|p|h[1-6]|br|center|b|i)', s) or s in ('</div>', '<br>', '<br/>'):
             continue

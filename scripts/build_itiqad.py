@@ -31,7 +31,6 @@ CATEGORY_LABEL = 'العقيدة'
 # ─── leçons (titre, ligne début, ligne fin INCLUSIVE) ─────────────────────
 LESSONS = [
     ('ترجمة الحافظ البيهقي رحمه الله', 66, 198),
-    ('منهج المحقق في تحقيق الكتاب', 200, 268),
     ('الباب الأول : أول ما يجب على العبد معرفته والإقرار به', 556, 659),
     ('الباب الثاني : الاستدلال على حدوث العالم (١)', 660, 706),
     ('الباب الثاني : الاستدلال على حدوث العالم (٢)', 707, 955),
@@ -236,6 +235,12 @@ def main():
         nxt = lessons[i + 1] if i < len(lessons) - 1 else None
         (OUT / f'{d["num"]}.html').write_text(lesson_html(d, prev, nxt), encoding='utf-8')
     (OUT / 'index.html').write_text(index_html(lessons), encoding='utf-8')
+
+    # supprime les leçons obsolètes (numéro > nombre de leçons)
+    for f in OUT.glob('[0-9]*.html'):
+        n = int(f.stem)
+        if n > len(lessons):
+            f.unlink()
 
     next_line = lessons[-1]['title'] and (LESSONS[-1][2] + 1) or 1
     state = {

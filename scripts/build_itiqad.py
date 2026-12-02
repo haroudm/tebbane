@@ -30,6 +30,11 @@ TITLE = 'الاعتقاد والهداية إلى سبيل الرشاد'
 CATEGORY_URL = '/aqeedah'
 CATEGORY_LABEL = 'العقيدة'
 
+# corrections OCR ponctuelles (appliquées au texte nettoyé)
+CORRECTIONS = [
+    ('وِقْرٌ بغيرِ', 'وِقْر بعيرِ أي حمل ثقيل'),
+]
+
 # ─── leçons (titre, ligne début, ligne fin INCLUSIVE) ─────────────────────
 LESSONS = [
     ('ترجمة الحافظ البيهقي رحمه الله', 66, 198),
@@ -160,6 +165,8 @@ def clean_to_paragraphs(block_lines):
         s = re.sub(r'\(\d+\)', '', s)
         s = re.sub(r'\s+', ' ', s)
         s = s.strip()
+        for old, new in CORRECTIONS:
+            s = s.replace(old, new)
         if not s:
             continue
         cur.append(s)

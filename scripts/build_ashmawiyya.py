@@ -250,6 +250,11 @@ INTRO_MARKERS = ['وأشار المصنف', 'قدم الشيخ رحمه الله
                  'فقال رحمه الله', 'ثم لما فرغ رحمه الله', 'ثم شرع رحمه الله',
                  'ثم بعد أن أنهى الشيخ', 'ثم لما أكمل الشيخ']
 
+# passages à retirer du sharh (références à d'autres ouvrages de l'auteur…)
+DROP_PHRASES = [
+    'وقد عددنا من الردة بأقسامها الثلاثة الاعتقادية والفعلية والقولية أمثلة كثيرة منتشرة بين الناس في أيامنا في كتابنا "عمدة السالك شرح مختصر ابن مسعود على مذهب مالك" وذكرنا بعض من ألف في التحذير منها وخصها بالتأليف من مشايخ مذهبنا ومذاهب أهل السنة من الشافعية والحنابلة والحنفية',
+]
+
 
 def sharh_for(lesson):
     matn_positions = [k for k, t in enumerate(tokens) if t[0] == 'matn']
@@ -264,6 +269,9 @@ def sharh_for(lesson):
     text = re.sub(r'\(\d+/\d+\)', '', text)
     text = re.sub(r'\(\d+\)', '', text)
     text = re.sub(r'\[\d+\]', '', text)
+    text = re.sub(r'\s+', ' ', text).strip()
+    for phrase in DROP_PHRASES:
+        text = text.replace(phrase, '')
     text = re.sub(r'\s+', ' ', text).strip()
     # tronquer au premier marqueur d'intro de la leçon suivante
     for mk in INTRO_MARKERS:

@@ -61,7 +61,7 @@
   var EVENTS = [
     { fr: 'Hijra (Nouvel An hégirien)', ar: 'رأس السنة الهجرية', m: 1, d: 1 },
     { fr: 'Mawlid (naissance du Prophète)', ar: 'المولد النبوي', m: 3, d: 12 },
-    { fr: 'Isrâʾ et Miʿrâj', ar: 'الإسراء والمعراج', m: 7, d: 27 },
+    { fr: 'Isrâʾ et Miʿrâj', ar: 'الإسراء والمعراج', m: 7, d: 27, url: '/munasabat-islamiyya/isra-wal-miraj/' },
     { fr: 'Mi-Chaʿbân (Nisf Chaʿbân)', ar: 'ليلة النصف من شعبان', m: 8, d: 15 },
     { fr: 'Début du Ramadan', ar: 'بداية رمضان', m: 9, d: 1 },
     { fr: 'Aïd al-Fitr', ar: 'عيد الفطر', m: 10, d: 1 },
@@ -140,8 +140,16 @@
       var ev = next.ev;
       var hijriDateFr = ev.d + ' ' + HIJRI_MONTHS_FR[ev.m - 1] + ' ' + next.year;
       var hijriDateAr = ar(ev.d) + ' ' + HIJRI_MONTHS_AR[ev.m - 1] + ' ' + ar(next.year);
-      if (el('wid-cd-fr')) el('wid-cd-fr').textContent = ev.fr + ' — ' + countdownFr(next.days);
-      if (el('wid-cd-ar')) el('wid-cd-ar').textContent = ev.ar + ' — ' + countdownAr(next.days);
+      if (el('wid-cd-fr')) {
+        var cdFr = ev.fr;
+        if (ev.url) cdFr = '<a href="' + ev.url + '">' + ev.fr + '</a>';
+        el('wid-cd-fr').innerHTML = cdFr + ' — ' + countdownFr(next.days);
+      }
+      if (el('wid-cd-ar')) {
+        var cdAr = ev.ar;
+        if (ev.url) cdAr = '<a href="' + ev.url + '">' + ev.ar + '</a>';
+        el('wid-cd-ar').innerHTML = cdAr + ' — ' + countdownAr(next.days);
+      }
       if (el('wid-cd-date-fr')) el('wid-cd-date-fr').textContent = hijriDateFr;
       if (el('wid-cd-date-ar')) el('wid-cd-date-ar').textContent = hijriDateAr;
     }

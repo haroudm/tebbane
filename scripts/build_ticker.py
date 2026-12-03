@@ -11,7 +11,7 @@ OUT = ROOT / 'ticker.js'
 
 # Couleurs par catégorie (fond des puces, texte blanc)
 COLORS = ['#15533f', '#0f766e', '#9a3412', '#1e40af', '#6d28d9',
-          '#be185d', '#0e7490', '#3f6212', '#3730a3', '#991b1b']
+          '#be185d', '#0e7490', '#3f6212', '#3730a3', '#991b1b', '#a16207']
 
 # (fichier_index, url, dossier_leçons ou None)
 CATEGORIES = [
@@ -59,6 +59,10 @@ CATEGORIES = [
         ('fiqh-maliki/index.html', '/fiqh-maliki/', None),
         ('fiqh-maliki/al-misk-al-atir/index.html', '/fiqh-maliki/al-misk-al-atir/', 'fiqh-maliki/al-misk-al-atir'),
         ('fiqh-maliki/masail-as-siyam/index.html', '/fiqh-maliki/masail-as-siyam/', 'fiqh-maliki/masail-as-siyam'),
+    ]),
+    ('مناسبات إسلامية', [
+        ('munasabat-islamiyya/index.html', '/munasabat-islamiyya/', None),
+        ('munasabat-islamiyya/isra-wal-miraj/index.html', '/munasabat-islamiyya/isra-wal-miraj/', 'munasabat-islamiyya/isra-wal-miraj'),
     ]),
 ]
 

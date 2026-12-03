@@ -210,6 +210,14 @@
       .wid-cd-line-fr { margin-top: 0.15rem; font-size: 0.95rem; color: #6b6250; }
       .wid-cd-date { margin-top: 0.25rem; font-size: 0.85rem; color: #7a6f58; }
       .wid-note { margin-top: 0.9rem; font-size: 0.78rem; color: #a89a7d; line-height: 1.7; }
+
+      .ticker { margin: 0 0 1.4rem; padding: 0.6rem 0; overflow: hidden; background: var(--green-dark); border-radius: 10px; direction: ltr; }
+      .ticker-track { display: inline-block; white-space: nowrap; animation: ticker-scroll 170s linear infinite; will-change: transform; }
+      .ticker:hover .ticker-track { animation-play-state: paused; }
+      .ticker-track a { color: #fff; text-decoration: none; font-size: 0.95rem; }
+      .ticker-track a:hover { color: var(--gold); }
+      .tick-sep { color: rgba(255, 255, 255, 0.45); margin: 0 0.5rem; }
+      @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     </style>
   </head>
   <body>
@@ -241,6 +249,10 @@
         </div>
         <div class="wid-note">العدّ التنازلي تقريبي — بداية الشهر القمري تثبت بالرؤية البصرية للهلال.<br>Compte à rebours approximatif — le début du mois lunaire se confirme par l'observation visuelle de la nouvelle lune.</div>
       </section>
+
+      <div class="ticker">
+        <div class="ticker-track" id="ticker-track"></div>
+      </div>
 
       <main>
         <div class="section-title">المواضيع</div>
@@ -310,5 +322,6 @@
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
     </div>
     <script src="/widget.js"></script>
+    <script src="/ticker.js"></script>
   </body>
 </html>

@@ -454,7 +454,16 @@ def category_page(all_lessons):
             f'<span class="label">{H.escape(x["title"])}<span class="sub">{x["label"]}</span></span></a>'
             for x in items)
         sections.append(f'<div class="section-title">{cat} ({len(items)})</div>\n<div class="topics">\n{cards}\n</div>')
-    sections.append(mawlid_sections_html())
+    # insérer les sous-catégories mawlid juste après « التوحيد والعقيدة »
+    mawlid_html = mawlid_sections_html()
+    inserted = False
+    for _i, _sec in enumerate(sections):
+        if _sec.startswith('<div class="section-title">التوحيد والعقيدة'):
+            sections.insert(_i + 1, mawlid_html)
+            inserted = True
+            break
+    if not inserted:
+        sections.append(mawlid_html)
     sections_html = '\n'.join(sections)
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">

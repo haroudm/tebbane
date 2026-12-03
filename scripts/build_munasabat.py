@@ -72,6 +72,20 @@ BOOKS = [
         'ids': [6606, 2953],
         'titles': {2953: 'فوائد منثورة عن ليلة القدر'},
     },
+    {
+        'title': 'المولد النبوي الشريف',
+        'slug': 'mawlid',
+        'data': 'mawlid_data.json',
+        'themes': [
+            ('مشروعية الاحتفال بالمولد والرد على المنكرين', [29369, 29365, 29362, 29357, 29353, 28678, 19912, 19784, 16052, 15969, 15957, 14924, 14922, 14918, 14915, 14913, 14905, 14900, 14898, 14892, 8268, 8266, 8262, 3703, 6265, 3008]),
+            ('مولده الشريف', [20325, 20317, 16271, 16022, 16013, 16011, 16008, 16005, 16000, 15998, 15996, 15992, 15990, 15975, 15972, 15966, 8260, 5851, 5854]),
+            ('صفاته وشمائله وأخلاقه', [29405, 29350, 29339, 20306, 20167, 19896, 18952, 16043, 15994, 15988, 15985, 14878, 8264, 15880]),
+            ('محبته ومدحه وفضله', [21666, 20351, 19941, 19903, 19876, 19847, 19481, 16263, 15977, 15963, 8258, 12403, 28567, 23429]),
+            ('تاريخ الاحتفال بالمولد', [15979, 8240, 8238, 8236, 8271, 8273, 28501, 28505, 8275, 2626, 2621]),
+            ('إحياء المولد ووفاته ودفنه', [28719, 15883, 15959, 15876, 16266]),
+        ],
+        'titles': {},
+    },
 ]
 
 
@@ -165,13 +179,26 @@ def lesson_page(d, prev, nxt, book_title, book_url):
 
 
 def book_page(all_lessons, book_title):
-    cards = '\n'.join(
-        f'<a class="card" href="{x["num"]}.html"><span class="dot">{ar(x["num"])}</span>'
-        f'<span class="label">{H.escape(x["title"])}</span></a>'
-        for x in all_lessons)
+    # regrouper par thème (None = liste plate)
+    groups = []
+    for d in all_lessons:
+        theme = d.get('theme')
+        if not groups or groups[-1][0] != theme:
+            groups.append([theme, [d]])
+        else:
+            groups[-1][1].append(d)
+    parts = []
+    for theme, lst in groups:
+        cards = '\n'.join(
+            f'<a class="card" href="{x["num"]}.html"><span class="dot">{ar(x["num"])}</span>'
+            f'<span class="label">{H.escape(x["title"])}</span></a>'
+            for x in lst)
+        if theme:
+            parts.append(f'<div class="section-title">{H.escape(theme)} ({len(lst)})</div>')
+        parts.append(f'<div class="topics">\n{cards}\n      </div>')
     nav = (f'<a href="/">→ الرئيسية</a>'
            f'<a href="{CATEGORY_URL}">↑ {H.escape(CATEGORY)}</a>')
-    body = f'      <div class="topics">\n{cards}\n      </div>'
+    body = '\n'.join(parts)
     return _shell(book_title, nav, body)
 
 
@@ -187,14 +214,19 @@ for book in BOOKS:
     posts = {p['id']: p for p in raw}
 
     lessons = []
-    for i, pid in enumerate(book['ids'], 1):
+    # construire la liste ordonnée (thème optionnel)
+    if 'themes' in book:
+        ordered = [(pid, theme) for theme, ids in book['themes'] for pid in ids]
+    else:
+        ordered = [(pid, None) for pid in book['ids']]
+    for i, (pid, theme) in enumerate(ordered, 1):
         p = posts[pid]
         src_title = H.unescape(p['title']['rendered'])
         lesson_title = book['titles'].get(pid) or strip_tashkeel(re.sub(r'\s+', ' ', src_title).strip())
         paras = clean_content(p['content']['rendered'])
         if paras and (_norm(paras[0]) == _norm(lesson_title) or _norm(paras[0]) == _norm(src_title)):
             paras = paras[1:]
-        lessons.append({'num': i, 'title': lesson_title, 'paras': paras})
+        lessons.append({'num': i, 'title': lesson_title, 'paras': paras, 'theme': theme})
 
     for _f in _glob.glob(str(out / '[0-9]*.html')):
         Path(_f).unlink()

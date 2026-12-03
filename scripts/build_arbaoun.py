@@ -41,6 +41,11 @@ CORRECTIONS = [
      'الأشهر الحرم، وهي ذو القَعدة وذو الحجة والمحرم ورجب. أما أشهر الحج فهي: شوال، ذو القعدة، عشر ليال من ذي الحجة'),
 ]
 
+# lignes sources à retirer (phrases inachevées / artefacts OCR)
+DROP_LINES = {
+    'والعلامات الكبرى هي عشرة علامات، لم يحصل منها شيء، وهي:',
+}
+
 
 def _strip(s):
     return ''.join(c for c in s if not (
@@ -380,6 +385,8 @@ def paragraphs(block, cls=None):
     for raw in block:
         s = raw.strip()
         if not s:
+            continue
+        if s in DROP_LINES:
             continue
         s = apply_corrections(s)
         s = H.escape(s)

@@ -275,13 +275,21 @@ lessons = []
 
 
 def _find_anchor(verse_norm, sharh_norm):
-    """Position de l'ancre d'un vers dans le شرح normalisé, en essayant
-    d'abord les phrases de 3 puis 2 mots (plus précises), puis les mots seuls."""
+    """Position de l'ancre d'un vers dans le شرح normalisé.
+    On privilégie les 2 premiers mots (début du vers = première sunna expliquée),
+    puis les phrases de 3 puis 2 mots, puis les mots seuls."""
     words = [w for w in verse_norm.split(' ') if w]
+    # 1) les 2 premiers mots du vers (souvent la première sunna du vers)
+    if len(words) >= 2:
+        phrase2 = ' '.join(words[:2])
+        for cand in ('(' + phrase2, phrase2):
+            p = sharh_norm.find(cand)
+            if p >= 0:
+                return p
+    # 2) phrases de 3 puis 2 mots, puis mots seuls
     for k in (3, 2):
         for i in range(len(words) - k + 1):
             phrase = ' '.join(words[i:i + k])
-            # essayer aussi la forme entre parenthèses « (phrase » (citation du متن)
             for cand in ('(' + phrase, phrase):
                 p = sharh_norm.find(cand)
                 if p >= 0:

@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 SRC = Path('/media/malek/DONNEES/pydev/ocr/data_out/المسك العاطر في شرح متن ابن عاشر - الطهارة والصلاة_ocr_deepseek.md')
-OUT_DIR = Path('/media/malek/DONNEES/pydev/tebbane/fiqh-maliki')
+OUT_DIR = Path('/media/malek/DONNEES/pydev/tebbane/fiqh-maliki/al-misk-al-atir')
 
 
 def strip_html(s):

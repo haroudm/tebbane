@@ -1,16 +1,11 @@
 #!/usr/bin/env python3
-"""Génère la catégorie « الردود على الفرق » et ses leçons."""
-import html as H
-from pathlib import Path
-
-ROOT = Path('/media/malek/DONNEES/pydev/tebbane')
-SLUG = 'rudud-ala-al-firaq'
-OUT = ROOT / SLUG
-OUT.mkdir(parents=True, exist_ok=True)
-
-CATEGORY = 'الردود على الفرق'
+"""Données de la leçon « الشيخ المحدث محمد عربي التبان يفضح المجسّمة »
+(intégrée à « دروس », section « الردود على الفرق »)."""
 
 TITLE = 'الشيخ المحدث محمد عربي التبان المالكي شيخ علماء الحرم المكي الشريف في عصره يفضح المجسّمة ودسهم في كتب الأشعري وغيره من علماء الإسلام شيئاً كثيراً فمن ذلك دسهم التجسيم'
+
+CATEGORY = 'الردود على الفرق'
+LABEL = 'ردّ على المجسّمة'
 
 BODY = [
     'الحمدُ لله ربِّ العالمين والصلاةُ والسلامُ على سيّدنا محمّدٍ الصادقِ الوعدِ الأمينِ وعلى إخوانِهِ النبيّينَ والمرسلينَ ورضيَ اللهُ عن أمهاتِ المؤمنينَ وآلِ البيتِ الطاهرينَ وعنِ الخلفاءِ الراشدينَ أبي بكرٍ وعمرَ وعثمانَ وعليٍّ وعن الأئمةِ المهتدينَ أبي حنيفةَ ومالكٍ والشافعيِّ وأحمدَ وعن الأولياءِ والصالحينَ، أمّا بعد فقد قال العلامة النحرير شيخ علماء الحرم المكي الشريف في عصره المحدث محمد عربي التبان (1) المالكي في براءة الأشعريين من عقائد المخالفين (1 – 64) (ودس المبتدعة في كتب الأشعري وغيره من علماء الإسلام شيئاً كثيراً فمن ذلك دسهم التجسيم في تفسير الإمام ابن جرير الطبري عند قوله تعالى (عسى أن يبعثك ربك مقاماً محموداً) ودسهم التشبيه في إبانة الإمام أبي الحسن الأشعري ودسهم التشبيه أيضاً في تفسير القرطبي عند قوله تعالى (وهو القاهر فوق عباده) فمن طالعه يجده متضارباً ودس التيميون في تفسير الألوسي) وقال ما نصه (اتفق العقلاء من أهل السنة الشافعية والحنفية والمالكية وفضلاء الحنابلة وغيرهم على أن الله تبارك وتعالى منـزه عن الجهة والجسمية والحد والمكان ومشابهة مخلوقاته). اهـ',
@@ -40,89 +35,3 @@ BODY = [
 ]
 
 FOOTNOTE = '(1) محمد العَربي التّبّان شيخ المالكية في الحرم المكي يُلَقَّبُ بالشّيخ أبي حَامِد بن مرزُوق كانَ مِنَ القَوّالِينَ بالحَقّ الذينَ لا يخَافُونَ في اللهِ لَومَةَ لائِم، محمّد العَربي التّبّان هو ومحمّد أمِين الكُتْبي الحَنَفِي كانَا مِن عُلَماءِ الآخِرَةِ في الزُّهْدِ والجُرأة على قَولِ الحَقّ، ثم بعدَ ذَهابِ هَذين وذهَابِ الشَّيخ حسَن المشَّاط المَالِكِي وذهَاب الشّيخ حَسَن اليَمَاني وذَهَاب الشّيخ عَلَوي المَالِكِي مَكّة كأَنّها خَلَتْ مِنَ العُلَماء.'
-
-CSS = """
-      :root { --cream:#faf6ee; --card:#fff; --ink:#3a3528; --green:#1e6b52;
-        --green-dark:#15533f; --gold:#b48a3f; --border:#e7dcc3; }
-      * { box-sizing:border-box; }
-      body { margin:0; min-height:100vh; background:radial-gradient(circle at 50% 0%,#f3ead5 0%,var(--cream) 46%);
-        color:var(--ink); font-family:'Noto Naskh Arabic','Amiri',serif; line-height:2; }
-      .frame { max-width:780px; margin:0 auto; padding:2rem 1.25rem 4rem; }
-      nav.top { display:flex; justify-content:space-between; gap:.75rem; padding-bottom:.8rem;
-        border-bottom:1px solid var(--border); margin-bottom:1.4rem; }
-      nav.top a { color:var(--green-dark); text-decoration:none; font-weight:600; }
-      nav.top a:hover { color:var(--gold); }
-      header { text-align:center; margin-bottom:1.4rem; }
-      .basmala { font-size:1.25rem; font-weight:600; color:var(--green); }
-      h1 { margin:.6rem 0 0; font-size:clamp(1.3rem,3.6vw,1.7rem); font-weight:700; color:var(--green-dark); line-height:1.7; }
-      .sub { margin-top:.4rem; color:#7a6f58; font-size:1rem; }
-      article { font-size:1.08rem; text-align:justify; }
-      article p { margin:.5rem 0; }
-      article .note { color:#57534e; font-size:0.95em; margin-top:1.4rem; }
-      footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
-      .topics { display:grid; gap:.8rem; }
-      .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold);
-        display:flex; align-items:center; gap:.6rem; }
-      .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
-      .card { display:flex; align-items:center; gap:.8rem; padding:.9rem 1rem; background:var(--card);
-        border:1px solid var(--border); border-radius:12px; text-decoration:none; color:var(--ink); }
-      .card:hover { transform:translateY(-2px); border-color:var(--gold); }
-      .card .dot { flex:0 0 auto; min-width:2.3rem; height:2rem; display:grid; place-items:center;
-        border-radius:50%; background:var(--green); color:#fff; font-size:.75rem; padding:0 .4rem; }
-      .card .label { font-size:1rem; font-weight:600; }
-      .card .sub { display:block; font-size:.8rem; font-weight:400; color:#7a6f58; }
-"""
-
-
-def _shell(title, body_html):
-    return f'''<!doctype html>
-<html lang="ar" dir="rtl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{H.escape(title)} — موقع الشيخ العربي التبّان</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
-    <style>{CSS}
-    </style>
-  </head>
-  <body>
-    <div class="frame">
-      <nav class="top">
-        <a href="/">→ الرئيسية</a>
-        <a href="/{SLUG}/">↑ {H.escape(CATEGORY)}</a>
-      </nav>
-      <header>
-        <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
-        <h1>{H.escape(title)}</h1>
-      </header>
-      <article>
-{body_html}
-      </article>
-      <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
-    </div>
-  </body>
-</html>
-'''
-
-
-def lesson_page():
-    paras = '\n'.join(f'<p>{H.escape(p)}</p>' for p in BODY)
-    note = f'<p class="note">{H.escape(FOOTNOTE)}</p>'
-    return _shell(TITLE, paras + '\n' + note)
-
-
-def category_page():
-    card = (f'<a class="card" href="1.html"><span class="dot">١</span>'
-            f'<span class="label">{H.escape(TITLE)}</span></a>')
-    body = f'''      <div class="section-title">{H.escape(CATEGORY)} (١)</div>
-      <div class="topics">
-        {card}
-      </div>'''
-    return _shell(CATEGORY, body)
-
-
-(OUT / '1.html').write_text(lesson_page(), encoding='utf-8')
-(OUT / 'index.html').write_text(category_page(), encoding='utf-8')
-print(f'{SLUG}/ écrit (1 leçon)')

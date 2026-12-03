@@ -232,6 +232,23 @@ data.append({
     'body_html': bonus_body(),
 })
 
+# ─── Leçon bonus : الشيخ التبان يفضح المجسّمة ────────────────────────────
+import build_radud
+
+def radud_body():
+    paras = '\n'.join(f'<p>{H.escape(p)}</p>' for p in build_radud.BODY)
+    note = f'<p class="note">{H.escape(build_radud.FOOTNOTE)}</p>'
+    return paras + '\n' + note
+
+data.append({
+    'num': 101,
+    'ordinal': 'ردّ',
+    'title': build_radud.TITLE,
+    'category': build_radud.CATEGORY,
+    'label': build_radud.LABEL,
+    'body_html': radud_body(),
+})
+
 # tri par numéro
 data.sort(key=lambda d: d['num'])
 print(f'\nTotal leçons : {len(data)}')
@@ -265,6 +282,7 @@ CSS = """
       article h2 { color:var(--green-dark); font-size:1.3rem; margin:1.4rem 0 .5rem; }
       article h3 { color:var(--green-dark); font-size:1.15rem; margin:1.2rem 0 .4rem; }
       article p { margin:.5rem 0; }
+      article .note { color:#57534e; font-size:0.95em; margin-top:1.4rem; }
       article ul { margin:.5rem 0; padding-inline-start:1.4rem; }
       article li { margin:.3rem 0; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }

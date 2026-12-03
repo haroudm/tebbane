@@ -8,48 +8,121 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
     <style>
-      :root { --cream:#faf6ee; --card:#fff; --ink:#3a3528; --green:#1e6b52;
-        --green-dark:#15533f; --gold:#b48a3f; --border:#e7dcc3; }
-      * { box-sizing:border-box; }
-      body { margin:0; min-height:100vh; background:radial-gradient(circle at 50% 0%,#f3ead5 0%,var(--cream) 46%);
-        color:var(--ink); font-family:'Noto Naskh Arabic','Amiri',serif; line-height:2; }
-      .frame { max-width:780px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+      :root { --cream: #faf6ee; --card: #fff; --ink: #3a3528; --green: #1e6b52;
+        --green-dark: #15533f; --gold: #b48a3f; --border: #e7dcc3; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 0%, #f3ead5 0%, var(--cream) 46%);
+        color: var(--ink); font-family: 'Noto Naskh Arabic','Amiri',serif; line-height: 2; }
+      .frame { max-width: 780px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
       nav.top { display:flex; justify-content:space-between; gap:.75rem; padding-bottom:.8rem;
         border-bottom:1px solid var(--border); margin-bottom:1.4rem; }
-      nav.top a { color:var(--green-dark); text-decoration:none; font-weight:600; }
-      nav.top a:hover { color:var(--gold); }
+      nav.top a { color: var(--green-dark); text-decoration:none; font-weight:600; }
+      nav.top a:hover { color: var(--gold); }
       header { text-align:center; margin-bottom:1.4rem; }
-      .basmala { font-size:1.25rem; font-weight:600; color:var(--green); }
-      h1 { margin:.6rem 0 0; font-size:clamp(1.3rem,3.6vw,1.7rem); font-weight:700; color:var(--green-dark); line-height:1.7; }
+      .basmala { font-size:1.25rem; font-weight:600; color: var(--green); }
+      h1 { margin:.6rem 0 0; font-size:clamp(1.5rem,4vw,2rem); font-weight:700; color:var(--green-dark); line-height:1.5; }
       .sub { margin-top:.4rem; color:#7a6f58; font-size:1rem; }
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap;
+        padding:.6rem .8rem; margin-bottom:1.2rem; border:1px solid var(--border); border-radius:10px;
+        background:var(--card); position:sticky; top:0; z-index:10; }
+      .vnav a, .vnav button { font-family:inherit; font-size:1rem; padding:.3rem .9rem; text-decoration:none;
+        background:var(--green); color:#fff; border:none; border-radius:8px; cursor:pointer; }
+      .vnav a:hover, .vnav button:hover { background:var(--green-dark); }
+      .vnav a.disabled { background:#c9c0a8; pointer-events:none; }
+      .vnav select { font-family:inherit; font-size:1rem; padding:.3rem .5rem; border:1px solid #d8d2c4;
+        border-radius:8px; background:#fff; max-width:11rem; }
       article { font-size:1.08rem; text-align:justify; }
+      article h2 { color:var(--green-dark); font-size:1.3rem; margin:1.4rem 0 .5rem; }
+      article h3 { color:var(--green-dark); font-size:1.15rem; margin:1.2rem 0 .4rem; }
       article p { margin:.5rem 0; }
       article .note { color:#57534e; font-size:0.95em; margin-top:1.4rem; }
+      article ul { margin:.5rem 0; padding-inline-start:1.4rem; }
+      article li { margin:.3rem 0; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
-      .topics { display:grid; gap:.8rem; }
-      .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold);
-        display:flex; align-items:center; gap:.6rem; }
+      .topics { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:.7rem; }
+      .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold); display:flex; align-items:center; gap:.6rem; }
       .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
-      .card { display:flex; align-items:center; gap:.8rem; padding:.9rem 1rem; background:var(--card);
+      .card { display:flex; align-items:center; gap:.8rem; padding:.8rem 1rem; background:var(--card);
         border:1px solid var(--border); border-radius:12px; text-decoration:none; color:var(--ink); }
       .card:hover { transform:translateY(-2px); border-color:var(--gold); }
-      .card .dot { flex:0 0 auto; min-width:2.3rem; height:2rem; display:grid; place-items:center;
-        border-radius:50%; background:var(--green); color:#fff; font-size:.75rem; padding:0 .4rem; }
+      .card .dot { flex:0 0 auto; width:2rem; height:2rem; display:grid; place-items:center;
+        border-radius:50%; background:var(--green); color:#fff; font-size:.8rem; }
       .card .label { font-size:1rem; font-weight:600; }
       .card .sub { display:block; font-size:.8rem; font-weight:400; color:#7a6f58; }
+      .poem { text-align:center; margin:1rem 0; }
+      .poem p { margin:.45rem 0; line-height:2.2; }
 
     </style>
   </head>
   <body>
     <div class="frame">
       <nav class="top">
-        <a href="/">→ الرئيسية</a>
-        <a href="/rudud-ala-al-firaq/">↑ الردود على الفرق</a>
+        <a href="../">→ الرئيسية</a>
+        <a href="./">↑ دروس</a>
       </nav>
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>الشيخ المحدث محمد عربي التبان المالكي شيخ علماء الحرم المكي الشريف في عصره يفضح المجسّمة ودسهم في كتب الأشعري وغيره من علماء الإسلام شيئاً كثيراً فمن ذلك دسهم التجسيم</h1>
+        <p class="sub">ردّ على المجسّمة · الردود على الفرق</p>
       </header>
+      <div class="vnav">
+        <a href="100">← السابقة</a>
+        <select id="lessonSelect" onchange="if(this.value)location.href=this.value;">
+          <option value="101" selected>ردّ على المجسّمة</option>
+<option value="1">المحاضرة الأولى</option>
+<option value="2">المحاضرة الثانية</option>
+<option value="3">المحاضرة الثالثة</option>
+<option value="4">المحاضرة الرابعة</option>
+<option value="5">المحاضرة الخامسة</option>
+<option value="6">المحاضرة السادسة</option>
+<option value="7">المحاضرة السابعة</option>
+<option value="8">المحاضرة الثامنة</option>
+<option value="9">المحاضرة التاسعة</option>
+<option value="10">المحاضرة العاشرة</option>
+<option value="11">المحاضرة الحادية عشرة</option>
+<option value="12">المحاضرة الثانية عشرة</option>
+<option value="13">المحاضرة الثالثة عشرة</option>
+<option value="14">المحاضرة الرابعة عشرة</option>
+<option value="15">المحاضرة الخامسة عشرة</option>
+<option value="16">المحاضرة السادسة عشرة</option>
+<option value="17">المحاضرة السابعة عشرة</option>
+<option value="18">المحاضرة الثامنة عشرة</option>
+<option value="19">المحاضرة التاسعة عشرة</option>
+<option value="20">المحاضرة العشرون</option>
+<option value="21">المحاضرة الحادية والعشرون</option>
+<option value="22">المحاضرة الثانية والعشرون</option>
+<option value="23">المحاضرة الثالثة والعشرون</option>
+<option value="24">المحاضرة الرابعة والعشرون</option>
+<option value="25">المحاضرة الخامسة والعشرون</option>
+<option value="26">المحاضرة السادسة والعشرون</option>
+<option value="27">المحاضرة السابعة والعشرون</option>
+<option value="28">المحاضرة الثامنة والعشرون</option>
+<option value="29">المحاضرة التاسعة والعشرون</option>
+<option value="30">المحاضرة الثلاثون</option>
+<option value="31">المحاضرة الحادية والثلاثون</option>
+<option value="32">المحاضرة الثانية والثلاثون</option>
+<option value="33">المحاضرة الثالثة والثلاثون</option>
+<option value="34">المحاضرة الرابعة والثلاثون</option>
+<option value="35">المحاضرة الخامسة والثلاثون</option>
+<option value="36">المحاضرة السادسة والثلاثون</option>
+<option value="37">المحاضرة السابعة والثلاثون</option>
+<option value="38">المحاضرة الثامنة والثلاثون</option>
+<option value="39">المحاضرة التاسعة والثلاثون</option>
+<option value="40">المحاضرة الأربعون</option>
+<option value="41">المحاضرة الحادية والأربعون</option>
+<option value="42">المحاضرة الثانية والأربعون</option>
+<option value="43">المحاضرة الثالثة والأربعون</option>
+<option value="44">المحاضرة الرابعة والأربعون</option>
+<option value="45">المحاضرة الخامسة والأربعون</option>
+<option value="46">المحاضرة السادسة والأربعون</option>
+<option value="47">المحاضرة السابعة والأربعون</option>
+<option value="48">المحاضرة الثامنة والأربعون</option>
+<option value="49">المحاضرة التاسعة والأربعون</option>
+<option value="100">خطبة كتاب براءة الأشعريين</option>
+<option value="101">ردّ على المجسّمة</option>
+        </select>
+        <a class="disabled">التالية →</a>
+      </div>
       <article>
 <p>الحمدُ لله ربِّ العالمين والصلاةُ والسلامُ على سيّدنا محمّدٍ الصادقِ الوعدِ الأمينِ وعلى إخوانِهِ النبيّينَ والمرسلينَ ورضيَ اللهُ عن أمهاتِ المؤمنينَ وآلِ البيتِ الطاهرينَ وعنِ الخلفاءِ الراشدينَ أبي بكرٍ وعمرَ وعثمانَ وعليٍّ وعن الأئمةِ المهتدينَ أبي حنيفةَ ومالكٍ والشافعيِّ وأحمدَ وعن الأولياءِ والصالحينَ، أمّا بعد فقد قال العلامة النحرير شيخ علماء الحرم المكي الشريف في عصره المحدث محمد عربي التبان (1) المالكي في براءة الأشعريين من عقائد المخالفين (1 – 64) (ودس المبتدعة في كتب الأشعري وغيره من علماء الإسلام شيئاً كثيراً فمن ذلك دسهم التجسيم في تفسير الإمام ابن جرير الطبري عند قوله تعالى (عسى أن يبعثك ربك مقاماً محموداً) ودسهم التشبيه في إبانة الإمام أبي الحسن الأشعري ودسهم التشبيه أيضاً في تفسير القرطبي عند قوله تعالى (وهو القاهر فوق عباده) فمن طالعه يجده متضارباً ودس التيميون في تفسير الألوسي) وقال ما نصه (اتفق العقلاء من أهل السنة الشافعية والحنفية والمالكية وفضلاء الحنابلة وغيرهم على أن الله تبارك وتعالى منـزه عن الجهة والجسمية والحد والمكان ومشابهة مخلوقاته). اهـ</p>
 <p>وقد قال الله تعالى (ليْسَ كَمِثْلِهِ شَىء) سورة الشورى ءاية 11، وقال تعالى (وَلم يَكُنْ لَهُ كُفُوًا أحَد) سورة الإخلاص ءاية 4، وهذه نصوص علماء المذاهب الأربعة ونقل الإجماع على تكفير من يقول الله جسم كالأجسام وعلى كفر من يقول الله جسم لا كالأجسام.</p>
@@ -77,6 +150,11 @@
 <p>فالخلاصة أن كل كتاب أو موضع ذُكِرَ فيه أن المُجسِّم مختلف في تكفيره فهذا غير صحيح وهو تعبير ظاهره باطل فقد قال شيخ جامع الزيتونة سيدي إبراهيم المارغني التونسي الأشعري المالكي في كتابه طالع البشرى على العقيدة الصغرى (ويسمى الاعتقاد الفاسد كاعتقاد قِدمِ العالم أو تعدد الإله أو أن الله تعالى جسم وصاحب هذا الاعتقاد مجمع على كفره) انتهى، لاحظوا كيف دلَّ أن الإجماع منعقد على كفر من نسب الجسم إلى الله سبحانه وتعالى عما يقول الظالمون لتعلموا أن الحكم بالكفر على المجسمة إجماعيٌّ أي بإجماع علماء أمة محمد بإجماع المعتبرين من العلماء وما خالف الإجماع فهو ضلال بلا شك لأن أمتنا معصومة أن تجتمع على ضلالة والحمد لله.</p>
 <p class="note">(1) محمد العَربي التّبّان شيخ المالكية في الحرم المكي يُلَقَّبُ بالشّيخ أبي حَامِد بن مرزُوق كانَ مِنَ القَوّالِينَ بالحَقّ الذينَ لا يخَافُونَ في اللهِ لَومَةَ لائِم، محمّد العَربي التّبّان هو ومحمّد أمِين الكُتْبي الحَنَفِي كانَا مِن عُلَماءِ الآخِرَةِ في الزُّهْدِ والجُرأة على قَولِ الحَقّ، ثم بعدَ ذَهابِ هَذين وذهَابِ الشَّيخ حسَن المشَّاط المَالِكِي وذهَاب الشّيخ حَسَن اليَمَاني وذَهَاب الشّيخ عَلَوي المَالِكِي مَكّة كأَنّها خَلَتْ مِنَ العُلَماء.</p>
       </article>
+      <div class="vnav" style="position:static;">
+        <a href="100">← السابقة</a>
+        <a href="./">↑ دروس</a>
+        <a class="disabled">التالية →</a>
+      </div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
     </div>
   </body>

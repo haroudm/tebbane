@@ -43,7 +43,7 @@ LESSONS = [
     ('وينتقض الوضوء بالردة', 'الردة والشك في الحدث'),
     ('بمس الذكر المتصل', 'مس الذكر وأقسامه'),
     ('ولا ينتقض الوضوء بمس', 'ما لا ينقض الوضوء'),
-    ('أن الماء على', 'الماء قسمان'),
+    ('اعلم وفقك الله تعالى أن الماء', 'الماء قسمان'),
     ('غير المخلوط', 'الماء المطلق الطهور'),
     ('وأما المخلوط إذا تغير', 'الماء المتغير بالنجس'),
     ('إن كان الطاهر مما يمكن', 'الطاهر الذي يمكن الاحتراز منه'),
@@ -133,6 +133,13 @@ def flush_sharh():
 NOISE_REF = re.compile(r'^[0-9٠-٩/ ٠-٩]+$')
 
 
+def clean_sharh(s):
+    s = re.sub(r'<[^>]+>', ' ', s)
+    s = s.replace('**', '').replace('*', '')
+    s = H.unescape(s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
 for ln in lines:
     s = ln.strip()
     # ignorer notes de bas de page, numéros de page, titres, en-têtes
@@ -147,15 +154,16 @@ for ln in lines:
     if re.match(r'^الدرر السنية', s) and len(s) < 70:  # en-tête courant
         continue
     if s.startswith('#') and 'الدرر' not in s and 'في شرح' not in s:
-        # titre de chapitre : ne pas l'inclure dans le flux
+        continue
+    # page de titre
+    if s in ('**تأليف**', 'تأليف') or s.startswith('د. الطاهر') or s.startswith('قال الشيخ الإمام'):
         continue
 
-    # découper la ligne en segments matn (...) et sharh (hors parenthèses)
     pos = 0
     for m in re.finditer(r'\(([^()]*)\)', s):
         before = s[pos:m.start()]
         if before.strip():
-            sharh_buf.append(before.strip())
+            sharh_buf.append(clean_sharh(before))
         inner = m.group(1).strip()
         inner = inner.replace('**', '').replace('*', '').strip()
         pos = m.end()
@@ -165,7 +173,7 @@ for ln in lines:
         tokens.append(('matn', inner))
     tail = s[pos:]
     if tail.strip():
-        sharh_buf.append(tail.strip())
+        sharh_buf.append(clean_sharh(tail))
 flush_sharh()
 
 # ─── reconstituer le matn et l'ancrer ──────────────────────────────────────
@@ -208,16 +216,24 @@ for i, (idx, title) in enumerate(anchors):
         continue
     matn_phrases = [t[1] for t in matn_tokens[start:end]]
     matn_text = strip_tashkeel(' '.join(matn_phrases))
+    matn_text = re.sub(r'\[\d+\]', '', matn_text)
+    matn_text = re.sub(r'\s+', ' ', matn_text).strip()
     lessons.append({'title': title, 'matn': matn_text, 'start': start, 'end': end})
 
 # ─── associer le sharh (entre les positions source des matn) ──────────────
 # reprendre le flux : pour chaque token matn (ordre), lui associer le sharh qui précède
 # → on regroupe le sharh entre la 1re et la dernière phrase matn de chaque leçon
+# marqueurs d'intro de la leçon suivante (à exclure du sharh courant)
+INTRO_MARKERS = ['وأشار المصنف', 'قدم الشيخ رحمه الله', 'ثم قال رحمه الله',
+                 'فقال رحمه الله', 'ثم لما فرغ رحمه الله', 'ثم شرع رحمه الله',
+                 'ثم بعد أن أنهى الشيخ', 'ثم لما أكمل الشيخ']
+
+
 def sharh_for(lesson, prev_end):
-    last = lesson['end'] - 1
     matn_positions = [k for k, t in enumerate(tokens) if t[0] == 'matn']
     k_start = matn_positions[prev_end - 1] + 1 if prev_end > 0 else 0
-    k_end = matn_positions[last]
+    next_first = lesson['end']
+    k_end = matn_positions[next_first] - 1 if next_first < len(matn_positions) else len(tokens) - 1
     parts = []
     for k in range(k_start, k_end + 1):
         if tokens[k][0] == 'sharh':
@@ -225,7 +241,14 @@ def sharh_for(lesson, prev_end):
     text = ' '.join(parts)
     text = re.sub(r'\(\d+/\d+\)', '', text)
     text = re.sub(r'\(\d+\)', '', text)
+    text = re.sub(r'\[\d+\]', '', text)
     text = re.sub(r'\s+', ' ', text).strip()
+    # tronquer au premier marqueur d'intro de la leçon suivante
+    for mk in INTRO_MARKERS:
+        p = text.find(mk)
+        if p > 0:
+            text = text[:p].strip()
+            break
     paras = re.split(r'(?<=[.؟!٠])\s+', text)
     return [p for p in paras if p and re.search(r'[\u0621-\u064a]', p)]
 

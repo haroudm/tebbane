@@ -95,6 +95,7 @@ LESSONS = [
     ('ويجوز للصائم السواك', 'السواك والمضمضة للصائم'),
     ('والحامل إذا خافت', 'الحامل والمرضع والشيخ الهرم'),
     ('ويستحب صوم يوم عرفة', 'صوم التطوع'),
+    ('وكذلك كره', 'مكروهات الصوم'),
     ('ومقدمات الجماع مكروهة', 'مقدمات الجماع'),
     ('وقيام رمضان مستحب', 'قيام رمضان'),
 ]
@@ -229,9 +230,9 @@ INTRO_MARKERS = ['وأشار المصنف', 'قدم الشيخ رحمه الله
                  'ثم بعد أن أنهى الشيخ', 'ثم لما أكمل الشيخ']
 
 
-def sharh_for(lesson, prev_end):
+def sharh_for(lesson):
     matn_positions = [k for k, t in enumerate(tokens) if t[0] == 'matn']
-    k_start = matn_positions[prev_end - 1] + 1 if prev_end > 0 else 0
+    k_start = matn_positions[lesson['start']]
     next_first = lesson['end']
     k_end = matn_positions[next_first] - 1 if next_first < len(matn_positions) else len(tokens) - 1
     parts = []
@@ -255,10 +256,8 @@ def sharh_for(lesson, prev_end):
 
 for d in lessons:
     d['sharh'] = []
-prev_end = 0
 for d in lessons:
-    d['sharh'] = sharh_for(d, prev_end)
-    prev_end = d['end']
+    d['sharh'] = sharh_for(d)
 
 print(f'{len(lessons)} leçons ancrées')
 

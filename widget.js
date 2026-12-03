@@ -91,9 +91,9 @@
   function countdownAr(n) {
     if (n === 0) return 'اليوم';
     if (n === 1) return 'غدًا';
-    if (n === 2) return 'بعد يومين';
-    if (n >= 3 && n <= 10) return 'بعد ' + ar(n) + ' أيام';
-    return 'بعد ' + ar(n) + ' يومًا';
+    if (n === 2) return 'بعد يومين إن شاء الله';
+    if (n >= 3 && n <= 10) return 'بعد ' + ar(n) + ' أيام إن شاء الله';
+    return 'بعد ' + ar(n) + ' يومًا إن شاء الله';
   }
 
   /* ─────────── Rendu ─────────── */

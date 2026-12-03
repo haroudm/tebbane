@@ -54,7 +54,8 @@ CATEGORIES = [
         ('shuruh-assunnah/index.html', '/shuruh-assunnah/', 'shuruh-assunnah'),
     ]),
     ('الفقه المالكي', [
-        ('fiqh-maliki/index.html', '/fiqh-maliki/', 'fiqh-maliki'),
+        ('fiqh-maliki/index.html', '/fiqh-maliki/', None),
+        ('fiqh-maliki/al-misk-al-atir/index.html', '/fiqh-maliki/al-misk-al-atir/', 'fiqh-maliki/al-misk-al-atir'),
     ]),
 ]
 

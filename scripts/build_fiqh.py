@@ -12,10 +12,16 @@ from pathlib import Path
 
 SRC = Path('/media/malek/DONNEES/pydev/ocr/data_out/المسك العاطر في شرح متن ابن عاشر - الطهارة والصلاة_ocr_deepseek.md')
 ROOT = Path('/media/malek/DONNEES/pydev/tebbane')
-OUT = ROOT / 'fiqh-maliki'
-OUT.mkdir(parents=True, exist_ok=True)
 
 SHEIKH = 'الشيخ طاهر'
+BOOK_TITLE = 'المسك العاطر في شرح متن ابن عاشر'
+BOOK_SUB = f'{SHEIKH} — الطهارة والصلاة'
+BOOK_SLUG = 'al-misk-al-atir'
+CATEGORY = ROOT / 'fiqh-maliki'
+OUT = CATEGORY / BOOK_SLUG
+OUT.mkdir(parents=True, exist_ok=True)
+CATEGORY_URL = '/fiqh-maliki/'
+BOOK_URL = f'/fiqh-maliki/{BOOK_SLUG}/'
 
 lines = SRC.read_text(encoding='utf-8').splitlines()
 if lines and lines[0].startswith('\ufeff'):
@@ -424,7 +430,7 @@ def lesson_page(d, prev, nxt, all_lessons):
       </header>
       <div class="vnav">
         {prev_html}
-        <a href="/fiqh-maliki/">↑ الفقه المالكي</a>
+        <a href="{BOOK_URL}">↑ {BOOK_TITLE}</a>
         {next_html}
       </div>
       <article>
@@ -433,7 +439,7 @@ def lesson_page(d, prev, nxt, all_lessons):
       </article>
       <div class="vnav" style="position:static;">
         {prev_html}
-        <a href="/fiqh-maliki/">↑ الفقه المالكي</a>
+        <a href="{BOOK_URL}">↑ {BOOK_TITLE}</a>
         {next_html}
       </div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
@@ -443,7 +449,7 @@ def lesson_page(d, prev, nxt, all_lessons):
 '''
 
 
-def category_page(all_lessons):
+def book_page(all_lessons):
     # regrouper par section (titre)
     groups = []
     for d in all_lessons:
@@ -464,7 +470,7 @@ def category_page(all_lessons):
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>الفقه المالكي — شرح متن ابن عاشر — موقع الشيخ العربي التبّان</title>
+    <title>{BOOK_TITLE} — {SHEIKH} — موقع الشيخ العربي التبّان</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -475,14 +481,48 @@ def category_page(all_lessons):
     <div class="frame">
       <nav class="top">
         <a href="/">→ الرئيسية</a>
-        <a href="/tahawiyya/">العقيدة الطحاوية ←</a>
+        <a href="{CATEGORY_URL}">↑ الفقه المالكي</a>
+      </nav>
+      <header>
+        <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <h1>{BOOK_TITLE}</h1>
+        <p class="sub">{BOOK_SUB}</p>
+      </header>
+      {body}
+      <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
+    </div>
+  </body>
+</html>
+'''
+
+
+def category_page():
+    return f'''<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>الفقه المالكي — موقع الشيخ العربي التبّان</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>{CSS}
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <nav class="top">
+        <a href="/">→ الرئيسية</a>
       </nav>
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>الفقه المالكي</h1>
-        <p class="sub">المسك العاطر في شرح متن ابن عاشر — {SHEIKH} — الطهارة والصلاة</p>
+        <p class="sub">كتب الفقه المالكي</p>
       </header>
-      {body}
+      <div class="section-title">الكتب (1)</div>
+      <div class="topics">
+        <a class="card" href="{BOOK_SLUG}/"><span class="dot">١</span><span class="label">{BOOK_TITLE}<span class="sub">{BOOK_SUB}</span></span></a>
+      </div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
     </div>
   </body>
@@ -503,7 +543,8 @@ for i, d in enumerate(lessons):
     nxt = lessons[i + 1] if i < len(lessons) - 1 else None
     (OUT / f'{d["num"]}.html').write_text(lesson_page(d, prev, nxt, lessons), encoding='utf-8')
 
-(OUT / 'index.html').write_text(category_page(lessons), encoding='utf-8')
+(OUT / 'index.html').write_text(book_page(lessons), encoding='utf-8')
+(CATEGORY / 'index.html').write_text(category_page(), encoding='utf-8')
 
 print(f'{len(lessons)} leçons écrites dans {OUT}')
 print(f'{len(sections)} sections détectées')

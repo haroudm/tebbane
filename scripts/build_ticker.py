@@ -18,6 +18,7 @@ CATEGORIES = [
     ('العقيدة', [
         ('aqeedah.html', '/aqeedah', None),
         ('aqida.html', '/aqida', None),
+        ('aqwal-al-malikiyya/index.html', '/aqwal-al-malikiyya/', 'aqwal-al-malikiyya'),
         ('itiqad/index.html', '/itiqad/', 'itiqad'),
         ('tahawiyya/index.html', '/tahawiyya/', 'tahawiyya'),
     ]),

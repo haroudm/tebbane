@@ -24,7 +24,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 PROGRESS = ROOT / 'scripts' / 'itiqad_progress.json'
 
 SHEIKH = 'الحافظ أبو بكر البيهقي رحمه الله'
-BIO_URL = '/tarajim/27.html'
+BIO_URL = '/tarajim/27'
 BIO_LABEL = 'ترجمة المؤلف'
 TITLE = 'الاعتقاد والهداية إلى سبيل الرشاد'
 CATEGORY_URL = '/aqeedah'
@@ -225,8 +225,8 @@ def clean_to_paragraphs(block_lines):
 
 
 def lesson_html(d, prev, nxt):
-    prev_h = f'<a href="{prev["num"]}.html">← السابق</a>' if prev else '<a class="disabled">← السابق</a>'
-    next_h = f'<a href="{nxt["num"]}.html">التالي →</a>' if nxt else '<a class="disabled">التالي →</a>'
+    prev_h = f'<a href="{prev["num"]}">← السابق</a>' if prev else '<a class="disabled">← السابق</a>'
+    next_h = f'<a href="{nxt["num"]}">التالي →</a>' if nxt else '<a class="disabled">التالي →</a>'
     def render_para(p):
         html = f'      <p>{H.escape(p["text"])}</p>'
         if p['notes']:
@@ -274,7 +274,7 @@ def lesson_html(d, prev, nxt):
 
 def index_html(all_lessons):
     cards = '\n'.join(
-        f'<a class="card" href="{x["num"]}.html"><span class="dot">{ar(x["num"])}</span>'
+        f'<a class="card" href="{x["num"]}"><span class="dot">{ar(x["num"])}</span>'
         f'<span class="label">{H.escape(x["title"])}</span></a>'
         for x in all_lessons)
     return f'''<!doctype html>

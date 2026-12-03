@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Génère ticker.js : la bande défilante des titres du site (livres + leçons),
-dans l'ordre : catégorie puis livres puis leçons."""
+dans l'ordre : catégorie puis livres puis leçons. Chaque titre porte la couleur
+de sa catégorie (le fond change donc quand on change de catégorie)."""
 import re
 import json
 from pathlib import Path
@@ -8,29 +9,53 @@ from pathlib import Path
 ROOT = Path('/media/malek/DONNEES/pydev/tebbane')
 OUT = ROOT / 'ticker.js'
 
+# Couleurs par catégorie (fond des puces, texte blanc)
+COLORS = ['#15533f', '#0f766e', '#9a3412', '#1e40af', '#6d28d9',
+          '#be185d', '#0e7490', '#3f6212', '#3730a3', '#991b1b']
+
 # (fichier_index, url, dossier_leçons ou None)
-BOOKS = [
-    ('aqeedah.html', '/aqeedah', None),
-    ('aqida.html', '/aqida', None),
-    ('itiqad/index.html', '/itiqad/', 'itiqad'),
-    ('tahawiyya/index.html', '/tahawiyya/', 'tahawiyya'),
-    ('tajweed.html', '/tajweed', None),
-    ('fath-al-aqfal.html', '/fath-al-aqfal', None),
-    ('taqrib-al-manal.html', '/taqrib-al-manal', None),
-    ('jazariyya/index.html', '/jazariyya/', 'jazariyya'),
-    ('al-durar-al-lawami.html', '/al-durar-al-lawami', None),
-    ('sharh-al-durar-al-lawami/index.html', '/sharh-al-durar-al-lawami/', 'sharh-al-durar-al-lawami'),
-    ('ilm-addin-addaruri.html', '/ilm-addin-addaruri', None),
-    ('bahjat-al-nazar.html', '/bahjat-al-nazar', None),
-    ('izhar-al-ifadat/index.html', '/izhar-al-ifadat/', 'izhar-al-ifadat'),
-    ('akhdari/index.html', '/akhdari/', 'akhdari'),
-    ('mushaf.html', '/mushaf', None),
-    ('tafseer.html', '/tafseer', 'tafseer'),
-    ('dourous/index.html', '/dourous/', 'dourous'),
-    ('tafaaseer/index.html', '/tafaaseer/', 'tafaaseer'),
-    ('tarajim/index.html', '/tarajim/', 'tarajim'),
-    ('shuruh-assunnah/index.html', '/shuruh-assunnah/', 'shuruh-assunnah'),
-    ('fiqh-maliki/index.html', '/fiqh-maliki/', 'fiqh-maliki'),
+CATEGORIES = [
+    ('العقيدة', [
+        ('aqeedah.html', '/aqeedah', None),
+        ('aqida.html', '/aqida', None),
+        ('itiqad/index.html', '/itiqad/', 'itiqad'),
+        ('tahawiyya/index.html', '/tahawiyya/', 'tahawiyya'),
+    ]),
+    ('التجويد', [
+        ('tajweed.html', '/tajweed', None),
+        ('fath-al-aqfal.html', '/fath-al-aqfal', None),
+        ('taqrib-al-manal.html', '/taqrib-al-manal', None),
+        ('jazariyya/index.html', '/jazariyya/', 'jazariyya'),
+        ('al-durar-al-lawami.html', '/al-durar-al-lawami', None),
+        ('sharh-al-durar-al-lawami/index.html', '/sharh-al-durar-al-lawami/', 'sharh-al-durar-al-lawami'),
+    ]),
+    ('علم الدين الضروري', [
+        ('ilm-addin-addaruri.html', '/ilm-addin-addaruri', None),
+        ('bahjat-al-nazar.html', '/bahjat-al-nazar', None),
+        ('izhar-al-ifadat/index.html', '/izhar-al-ifadat/', 'izhar-al-ifadat'),
+        ('akhdari/index.html', '/akhdari/', 'akhdari'),
+    ]),
+    ('مصحف ورش', [
+        ('mushaf.html', '/mushaf', None),
+    ]),
+    ('التفسير', [
+        ('tafseer.html', '/tafseer', 'tafseer'),
+    ]),
+    ('الدروس', [
+        ('dourous/index.html', '/dourous/', 'dourous'),
+    ]),
+    ('التفاسير', [
+        ('tafaaseer/index.html', '/tafaaseer/', 'tafaaseer'),
+    ]),
+    ('التراجم', [
+        ('tarajim/index.html', '/tarajim/', 'tarajim'),
+    ]),
+    ('شروح السنة', [
+        ('shuruh-assunnah/index.html', '/shuruh-assunnah/', 'shuruh-assunnah'),
+    ]),
+    ('الفقه المالكي', [
+        ('fiqh-maliki/index.html', '/fiqh-maliki/', 'fiqh-maliki'),
+    ]),
 ]
 
 
@@ -41,25 +66,31 @@ def h1_of(path: Path):
         return None
     m = re.search(r'<h1[^>]*>(.*?)</h1>', html, re.DOTALL)
     if not m:
+        m = re.search(r'<title[^>]*>(.*?)</title>', html, re.DOTALL)
+    if not m:
         return None
     t = re.sub(r'<[^>]+>', '', m.group(1))
     t = t.replace('&amp;', '&').replace('&nbsp;', ' ')
+    # retirer un éventuel suffixe « — nom du site »
+    t = re.split(r'\s*[—–-]\s*', t)[0]
     return re.sub(r'\s+', ' ', t).strip()
 
 
 items = []
-for index_file, url, dirname in BOOKS:
-    t = h1_of(ROOT / index_file)
-    if t:
-        items.append({'t': t, 'u': url})
-    if dirname:
-        d = ROOT / dirname
-        if d.is_dir():
-            nums = sorted(int(p.stem) for p in d.glob('[0-9]*.html'))
-            for n in nums:
-                lt = h1_of(d / f'{n}.html')
-                if lt:
-                    items.append({'t': lt, 'u': f'/{dirname}/{n}'})
+for ci, (_name, books) in enumerate(CATEGORIES):
+    color = COLORS[ci % len(COLORS)]
+    for index_file, url, dirname in books:
+        t = h1_of(ROOT / index_file)
+        if t:
+            items.append({'t': t, 'u': url, 'c': color})
+        if dirname:
+            d = ROOT / dirname
+            if d.is_dir():
+                nums = sorted(int(p.stem) for p in d.glob('[0-9]*.html'))
+                for n in nums:
+                    lt = h1_of(d / f'{n}.html')
+                    if lt:
+                        items.append({'t': lt, 'u': f'/{dirname}/{n}', 'c': color})
 
 data_js = json.dumps(items, ensure_ascii=False)
 
@@ -75,7 +106,7 @@ js = f'''/* Bande défilante — générée par scripts/build_ticker.py (ne pas 
     var track = document.getElementById('ticker-track');
     if (!track) return;
     var seg = DATA.map(function (it) {{
-      return '<a href="' + it.u + '">' + esc(it.t) + '</a>';
+      return '<a href="' + it.u + '" style="background:' + it.c + '">' + esc(it.t) + '</a>';
     }}).join('<span class="tick-sep">•</span>');
     // dupliqué pour une boucle continue
     track.innerHTML = seg + '<span class="tick-sep">•</span>' + seg;

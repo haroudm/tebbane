@@ -211,12 +211,12 @@
       .wid-cd-date { margin-top: 0.25rem; font-size: 0.85rem; color: #7a6f58; }
       .wid-note { margin-top: 0.9rem; font-size: 0.78rem; color: #a89a7d; line-height: 1.7; }
 
-      .ticker { margin: 0 0 1.4rem; padding: 0.6rem 0; overflow: hidden; background: var(--green-dark); border-radius: 10px; direction: ltr; }
+      .ticker { margin: 0 0 1.4rem; padding: 0.6rem 0.2rem; overflow: hidden; background: #f4eedd; border: 1px solid var(--border); border-radius: 10px; direction: ltr; }
       .ticker-track { display: inline-block; white-space: nowrap; animation: ticker-scroll 680s linear infinite; will-change: transform; }
       .ticker:hover .ticker-track { animation-play-state: paused; }
-      .ticker-track a { color: #fff; text-decoration: none; font-size: 0.95rem; }
-      .ticker-track a:hover { color: var(--gold); }
-      .tick-sep { color: rgba(255, 255, 255, 0.45); margin: 0 0.5rem; }
+      .ticker-track a { color: #fff; text-decoration: none; font-size: 0.9rem; padding: 0.25rem 0.6rem; border-radius: 6px; margin: 0 0.1rem; }
+      .ticker-track a:hover { filter: brightness(1.15); }
+      .tick-sep { color: #b0a68d; margin: 0 0.4rem; }
       @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
       .ticker-speed { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin: -0.4rem 0 1.3rem; font-size: 0.78rem; color: #7a6f58; }
       .ticker-speed input[type="range"] { width: 160px; accent-color: var(--green); }

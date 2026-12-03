@@ -59,14 +59,14 @@
   /* ─────────── Événements islamiques (dates hégiriennes) ─────────── */
 
   var EVENTS = [
-    { fr: 'Hijra (Nouvel An hégirien)', ar: 'رأس السنة الهجرية', m: 1, d: 1 },
+    { fr: 'Hijra (Nouvel An hégirien)', ar: 'رأس السنة الهجرية', m: 1, d: 1, url: '/munasabat-islamiyya/ras-assana-al-hijriyya/' },
     { fr: 'Mawlid (naissance du Prophète)', ar: 'المولد النبوي', m: 3, d: 12 },
     { fr: 'Isrâʾ et Miʿrâj', ar: 'الإسراء والمعراج', m: 7, d: 27, url: '/munasabat-islamiyya/isra-wal-miraj/' },
     { fr: 'Mi-Chaʿbân (Nisf Chaʿbân)', ar: 'ليلة النصف من شعبان', m: 8, d: 15 },
-    { fr: 'Début du Ramadan', ar: 'بداية رمضان', m: 9, d: 1 },
+    { fr: 'Début du Ramadan', ar: 'بداية رمضان', m: 9, d: 1, url: '/munasabat-islamiyya/ramadan/' },
     { fr: 'Aïd al-Fitr', ar: 'عيد الفطر', m: 10, d: 1, url: '/munasabat-islamiyya/eid-al-fitr/' },
     { fr: 'Jour de ʿArafah', ar: 'يوم عرفة', m: 12, d: 9 },
-    { fr: 'Aïd al-Adha', ar: 'عيد الأضحى', m: 12, d: 10 }
+    { fr: 'Aïd al-Adha', ar: 'عيد الأضحى', m: 12, d: 10, url: '/munasabat-islamiyya/eid-al-adha/' }
   ];
 
   function nextEvent(jdn, hijri) {

@@ -62,8 +62,12 @@ CATEGORIES = [
     ]),
     ('مناسبات إسلامية', [
         ('munasabat-islamiyya/index.html', '/munasabat-islamiyya/', None),
+        ('munasabat-islamiyya/ras-assana-al-hijriyya/index.html', '/munasabat-islamiyya/ras-assana-al-hijriyya/', 'munasabat-islamiyya/ras-assana-al-hijriyya'),
+        ('munasabat-islamiyya/ashura/index.html', '/munasabat-islamiyya/ashura/', 'munasabat-islamiyya/ashura'),
         ('munasabat-islamiyya/isra-wal-miraj/index.html', '/munasabat-islamiyya/isra-wal-miraj/', 'munasabat-islamiyya/isra-wal-miraj'),
+        ('munasabat-islamiyya/ramadan/index.html', '/munasabat-islamiyya/ramadan/', 'munasabat-islamiyya/ramadan'),
         ('munasabat-islamiyya/eid-al-fitr/index.html', '/munasabat-islamiyya/eid-al-fitr/', 'munasabat-islamiyya/eid-al-fitr'),
+        ('munasabat-islamiyya/eid-al-adha/index.html', '/munasabat-islamiyya/eid-al-adha/', 'munasabat-islamiyya/eid-al-adha'),
     ]),
 ]
 

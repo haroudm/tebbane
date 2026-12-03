@@ -407,6 +407,39 @@ def lesson_page(d, prev, nxt, all_lessons):
 </html>
 '''
 
+# ─── Sous-catégories liées au المولد النبوي (liens externes) ─────────────
+MAWLID_DIR = OUT.parent / 'munasabat-islamiyya' / 'mawlid'
+MAWLID_LINKS = [
+    ('صفاته وشمائله وأخلاقه', range(46, 60)),   # 46..59
+    ('محبته ومدحه وفضله', range(60, 74)),        # 60..73
+]
+
+
+def _mawlid_title(num):
+    p = MAWLID_DIR / f'{num}.html'
+    if not p.exists():
+        return None
+    html = p.read_text(encoding='utf-8')
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', html, re.DOTALL)
+    if not m:
+        return None
+    return re.sub(r'<[^>]+>', '', m.group(1)).strip()
+
+
+def mawlid_sections_html():
+    parts = []
+    for title, rng in MAWLID_LINKS:
+        cards = []
+        for num in rng:
+            t = _mawlid_title(num)
+            if not t:
+                continue
+            cards.append(f'<a class="card" href="/munasabat-islamiyya/mawlid/{num}"><span class="dot">{ar(num)}</span><span class="label">{H.escape(t)}</span></a>')
+        if cards:
+            parts.append(f'<div class="section-title">{title} ({len(cards)})</div>\n<div class="topics">\n' + '\n'.join(cards) + '\n</div>')
+    return '\n'.join(parts)
+
+
 def category_page(all_lessons):
     # grouper par sous-catégorie (dans l'ordre d'apparition)
     categories = []
@@ -421,6 +454,7 @@ def category_page(all_lessons):
             f'<span class="label">{H.escape(x["title"])}<span class="sub">{x["label"]}</span></span></a>'
             for x in items)
         sections.append(f'<div class="section-title">{cat} ({len(items)})</div>\n<div class="topics">\n{cards}\n</div>')
+    sections.append(mawlid_sections_html())
     sections_html = '\n'.join(sections)
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">

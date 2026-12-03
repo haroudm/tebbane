@@ -51,7 +51,9 @@ CATEGORIES = [
         ('tarajim/index.html', '/tarajim/', 'tarajim'),
     ]),
     ('شروح السنة', [
-        ('shuruh-assunnah/index.html', '/shuruh-assunnah/', 'shuruh-assunnah'),
+        ('shuruh-assunnah/index.html', '/shuruh-assunnah/', None),
+        ('shuruh-assunnah/arbaoun-nawawiyya/index.html', '/shuruh-assunnah/arbaoun-nawawiyya/', None),
+        ('shuruh-assunnah/arbaoun-nawawiyya/sharh-tariq/index.html', '/shuruh-assunnah/arbaoun-nawawiyya/sharh-tariq/', 'shuruh-assunnah/arbaoun-nawawiyya/sharh-tariq'),
     ]),
     ('الفقه المالكي', [
         ('fiqh-maliki/index.html', '/fiqh-maliki/', None),

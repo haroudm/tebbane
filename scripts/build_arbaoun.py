@@ -16,12 +16,20 @@ SOURCES = [
     Path('/media/malek/DONNEES/pydev/ocr/data_out/الأربعون النووية 2.docx.txt'),
 ]
 TARAJIM_DIR = ROOT / 'tarajim'
-SHURUH_DIR = ROOT / 'shuruh-assunnah'
+CATEGORY_DIR = ROOT / 'shuruh-assunnah'
+BOOK_DIR = ROOT / 'shuruh-assunnah' / 'arbaoun-nawawiyya'
+SHURUH_DIR = BOOK_DIR / 'sharh-tariq'
 TARAJIM_DIR.mkdir(parents=True, exist_ok=True)
 SHURUH_DIR.mkdir(parents=True, exist_ok=True)
 
 # Auteur du شرح (d'autres chouyoukh pourront être ajoutés plus tard)
 SHEIKH = 'الشيخ طارق'
+CATEGORY_TITLE = 'شروح السنة'
+BOOK_TITLE = 'شروح الأربعين النووية'
+SHARH_TITLE = 'شرح الشيخ طارق'
+CATEGORY_URL = '/shuruh-assunnah/'
+BOOK_URL = '/shuruh-assunnah/arbaoun-nawawiyya/'
+SHARH_URL = '/shuruh-assunnah/arbaoun-nawawiyya/sharh-tariq/'
 
 # ─── تصويبات (corrections) — le texte corrigé est rendu en gras ──────────
 CORRECTIONS = [
@@ -477,10 +485,10 @@ for d in tj_lessons:
     crumbs = '<a href="/">→ الرئيسية</a><a href="/tarajim/">↑ التراجم</a>'
     rel = []
     if d['key'] == 'nawawi':
-        rel.append(('/shuruh-assunnah/', 'شروح السنة (الأربعون النووية)'))
+        rel.append((BOOK_URL, BOOK_TITLE))
     for sn in TARAJIM_TO_SHARH.get(d['key'], []):
         lesson = next(x for x in sh_lessons if x['num'] == sn)
-        rel.append((f'/shuruh-assunnah/{sn}.html', lesson['label']))
+        rel.append((f'{SHARH_URL}{sn}.html', lesson['label']))
     content = f'<article>\n{paragraphs(d["body"])}\n</article>\n{related_links(rel)}'
     nav = f'''<div class="vnav">
 {'<a href="%d.html">← السابق</a>' % prev['num'] if prev else '<a class="disabled">← السابق</a>'}
@@ -495,7 +503,7 @@ for d in tj_lessons:
 for d in sh_lessons:
     prev = sh_lessons[d['num'] - 2] if d['num'] > 1 else None
     nxt = sh_lessons[d['num']] if d['num'] < len(sh_lessons) else None
-    crumbs = '<a href="/">→ الرئيسية</a><a href="/shuruh-assunnah/">↑ شروح السنة</a>'
+    crumbs = '<a href="/">→ الرئيسية</a><a href="{CATEGORY_URL}">↑ {CATEGORY_TITLE}</a>'
     rel = []
     if 'hadith' in d:
         for key in SHARH_TO_TARAJIM.get(d['hadith'], []):
@@ -507,7 +515,7 @@ for d in sh_lessons:
     content = f'<article>\n{matn_html}\n{paragraphs(d["body"])}\n</article>\n{related_links(rel)}'
     nav = f'''<div class="vnav">
 {'<a href="%d.html">← السابق</a>' % prev['num'] if prev else '<a class="disabled">← السابق</a>'}
-<a href="/shuruh-assunnah/">↑ شروح السنة</a>
+<a href="{SHARH_URL}">↑ {SHARH_TITLE}</a>
 {'<a href="%d.html">التالي →</a>' % nxt['num'] if nxt else '<a class="disabled">التالي →</a>'}
 </div>'''
     html = page(d['title'], d.get('sub', ''), nav + content, crumbs)
@@ -531,7 +539,27 @@ def category_index(cat_dir, cat_title, cat_sub, items, back_href, back_label):
 
 
 category_index(TARAJIM_DIR, 'التراجم', 'تراجم الأعلام والصحابة', tj_lessons, '/mushaf', 'مصحف ورش')
-category_index(SHURUH_DIR, 'شروح السنة', 'شرح الأربعين النووية', sh_lessons, '/tarajim/', 'التراجم')
+
+# Sharh index (شرح الشيخ طارق) — liste les leçons
+category_index(SHURUH_DIR, SHARH_TITLE, BOOK_TITLE, sh_lessons, BOOK_URL, BOOK_TITLE)
+
+
+def _sublevel_index(dir, title, section, card_html, back_href, back_label):
+    crumbs = f'<a href="/">→ الرئيسية</a><a href="{back_href}">{back_label} ←</a>'
+    content = f'<div class="section-title">{section} (1)</div>\n<div class="topics">\n{card_html}\n</div>'
+    html = page(title, section, content, crumbs)
+    (dir / 'index.html').write_text(html, encoding='utf-8')
+
+
+# Book index (شروح الأربعين النووية) — liste le sharh
+_sublevel_index(BOOK_DIR, BOOK_TITLE, 'الشروح',
+                f'<a class="card" href="sharh-tariq/"><span class="dot">١</span><span class="label">{SHARH_TITLE}<span class="sub">{SHEIKH}</span></span></a>',
+                CATEGORY_URL, CATEGORY_TITLE)
+
+# Category index (شروح السنة) — liste le livre
+_sublevel_index(CATEGORY_DIR, CATEGORY_TITLE, 'الكتب',
+                f'<a class="card" href="arbaoun-nawawiyya/"><span class="dot">١</span><span class="label">{BOOK_TITLE}</span></a>',
+                '/', 'الرئيسية')
 
 print(f'{len(tj_lessons)} ترجمة + index → {TARAJIM_DIR}')
 print(f'{len(sh_lessons)} شروح + index → {SHURUH_DIR}')

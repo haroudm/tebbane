@@ -150,6 +150,14 @@ def is_verse_line(s):
         cells = [c.strip() for c in raw.split('|')]
         if any(re.search(r'[\u0621-\u064a]', c) for c in cells):
             return True
+    # pipe simple entre deux hémistiches arabes : « ... | ... »
+    if raw.count('|') == 1:
+        parts = raw.split('|')
+        if len(parts) == 2 and all(re.search(r'[\u0621-\u064a]', p) for p in parts):
+            return True
+    # verset dont le 2e hémistiche est marqué par des points (OCR) : « ... ...... »
+    if re.search(r'[\u0621-\u064a].*\.{4,}\s*$', raw):
+        return True
     return False
 
 
@@ -175,6 +183,43 @@ def clean_text(s):
 TITLE_OVERRIDES = {
     'السدل بدعة قبيح لا صلاح به ليس فيه سوى الإعراض عن سنن': 'حكم السدل في الصلاة',
 }
+
+# titres descriptifs (sans tachkeel), dans l'ordre de génération des leçons
+TITLES = [
+    'تعريف الحكم الشرعي', 'خطاب الوضع : الأسباب والشروط والموانع',
+    'الأحكام التكليفية الخمسة', 'الواجب والمندوب', 'المكروه والحرام والمباح',
+    'فرض العين وفرض الكفاية', 'ما تصح به الطهارة من الماء', 'الماء المتغير بالنجس',
+    'التغير الملازم للماء', 'فرائض الوضوء السبعة', 'النية في الوضوء', 'أعضاء الوضوء',
+    'حدود الوجه واليدين والرجلين', 'تخليل الأصابع وشعر الوجه', 'سنن الوضوء',
+    'المضمضة والاستنشاق والاستنثار', 'فضائل الوضوء', 'تقليل الماء والتيامن',
+    'السواك والبدء باليمين', 'مسح الرأس والتخليل', 'نواقض الوضوء',
+    'الغائط والنوم والمذي والسكر', 'اللمس والقبلة', 'مس الذكر والشك في الحدث',
+    'بداية الغسل', 'إعادة الوضوء عند مس الفرج', 'الاستبراء والاستنجاء', 'فروض الغسل',
+    'دلك الجسم في الغسل', 'الوصل عند تعذر الدلك', 'سنن الغسل', 'مندوبات الغسل',
+    'تقديم أعضاء الوضوء في الغسل', 'بداية الغسل (مكرر)', 'إعادة الوضوء عند مس الفرج (مكرر)',
+    'موجبات الغسل', 'ما يمنع قبل الغسل', 'ما يمنع حتى الغسل', 'التيمم وسببه',
+    'ما يستباح بالتيمم', 'التيمم للنفل والفرض', 'فروض التيمم', 'شروط التيمم',
+    'وقت التيمم للمريض', 'مندوبات التيمم', 'نواقض التيمم', 'فرائض الصلاة',
+    'سنن الصلاة', 'الجهر والسر في الصلاة', 'التشهد والجلوس', 'التسميع والتحميد',
+    'حكم السنن للفذ والإمام', 'صفة السجود', 'الإنصات للإمام', 'السترة في الصلاة',
+    'الصلاة على النبي في التشهد', 'الأذان', 'قصر الصلاة في السفر', 'شروط القصر',
+    'التأمين بعد الفاتحة', 'التحميد والقنوت في الصبح', 'تسبيح الركوع والسجود',
+    'عقد الأصابع في التشهد', 'تحريك السبابة في التشهد', 'هيئة الركوع والسجود',
+    'هيئة الجلوس في الصلاة', 'قراءة المأموم ووضع اليدين', 'رفع اليدين عند الإحرام',
+    'تطويل القراءة في الصبح والظهر', 'قراءة الوسطى', 'البسملة والتعوذ في الفرض',
+    'حمل الشيء في الصلاة', 'التفكر المنافي للخشوع', 'العبث والالتفات',
+    'التشبيك والتخصر وتغميض العين', 'الصلوات الخمس وصلاة الجنازة', 'فروض صلاة الجنازة',
+    'غسل الميت ودفنه وكفنه', 'قضاء الصلاة', 'النوافل المؤكدة', 'الرواتب قبل وبعد الصلاة',
+    'مبطلات الصلاة', 'إعادة الصلاة في الوقت', 'القهقة والأكل والشرب',
+    'الزيادة في الصلاة', 'طول الفصل وفوات الموالاة', 'سجود السهو', 'أحكام سجود السهو',
+    'السجود البعدي', 'السجود القبلي', 'حكم الشك في السهو', 'فرض الجمعة',
+    'شروط الجمعة', 'السعي إلى الجمعة', 'سنن الجمعة', 'وجوب الجماعة في الجمعة',
+    'إعادة الجمعة', 'شروط الإمام', 'شروط الإمام (تابع)', 'من تكره إمامته',
+    'الإمامة في المسجد', 'موضع الإمام', 'من لا يصح إمامته', 'من تخفف إمامته',
+    'اتباع المقتدي للإمام', 'إدراك الصلاة', 'إدراك الإمام راكعا أو ساجدا',
+    'قضاء المسبوق', 'سهو المسبوق', 'سجود السهو للمسبوق', 'من لم يدرك الركعة',
+    'بطلان صلاة المقتدي', 'الخروج من الجماعة', 'انفراد المأمومين',
+]
 
 
 def get_verse_title(verse):
@@ -353,7 +398,7 @@ def paragraphs(block):
 def lesson_page(d, prev, nxt, all_lessons):
     prev_html = f'<a href="{prev["num"]}.html">← السابق</a>' if prev else '<a class="disabled">← السابق</a>'
     next_html = f'<a href="{nxt["num"]}.html">التالي →</a>' if nxt else '<a class="disabled">التالي →</a>'
-    verse_clean = get_verse_title(d['verse'])
+    verse_clean = d.get('lesson_title') or get_verse_title(d['verse'])
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
   <head>
@@ -383,6 +428,7 @@ def lesson_page(d, prev, nxt, all_lessons):
         {next_html}
       </div>
       <article>
+        <div class="matn">{H.escape(get_verse_title(d['verse']))}</div>
 {paragraphs(d["sharh"])}
       </article>
       <div class="vnav" style="position:static;">
@@ -409,7 +455,7 @@ def category_page(all_lessons):
     for title, lst in groups:
         cards = '\n'.join(
             f'<a class="card" href="{x["num"]}.html"><span class="dot">{ar(x["num"])}</span>'
-            f'<span class="label">{H.escape(get_verse_title(x["verse"]))}</span></a>'
+            f'<span class="label">{H.escape(x.get("lesson_title") or get_verse_title(x["verse"]))}</span></a>'
             for x in lst)
         html_parts.append(f'<div class="section-title">{H.escape(title)} ({len(lst)})</div>\n<div class="topics">\n{cards}\n</div>')
     body = '\n'.join(html_parts)
@@ -450,6 +496,7 @@ for _f in _glob.glob(str(OUT / '[0-9]*.html')):
     Path(_f).unlink()
 for i, d in enumerate(lessons):
     d['num'] = i + 1
+    d['lesson_title'] = TITLES[i] if i < len(TITLES) else get_verse_title(d['verse'])
 
 for i, d in enumerate(lessons):
     prev = lessons[i - 1] if i > 0 else None

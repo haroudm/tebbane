@@ -59,11 +59,10 @@ src_counter = Counter(words(src_text))
 out_parts = []
 for f in sorted(glob.glob(str(OUT_DIR / '[0-9]*.html')), key=lambda x: int(re.sub(r'\D', '', x))):
     html = open(f, encoding='utf-8').read()
-    # extraire le vers (h1) + le شرح (article)
-    m = re.search(r'<h1>(.*?)</h1>.*?<article>(.*?)</article>', html, re.S)
+    # le matn est dans .matn, le شرح dans article (le h1 est désormais un titre descriptif)
+    m = re.search(r'<article>(.*?)</article>', html, re.S)
     if m:
         out_parts.append(m.group(1))
-        out_parts.append(m.group(2))
 out_text = '\n'.join(out_parts)
 out_counter = Counter(words(out_text))
 
@@ -72,12 +71,27 @@ print(f"mots source : {sum(src_counter.values())} (uniques {len(src_counter)})")
 print(f"mots générés : {sum(out_counter.values())} (uniques {len(out_counter)})")
 
 missing = []
+surplus = []
 for w, c in src_counter.items():
     o = out_counter.get(w, 0)
     if o < c:
         missing.append((w, c, o, c - o))
+for w, c in out_counter.items():
+    s = src_counter.get(w, 0)
+    if c > s:
+        surplus.append((w, c, s, c - s))
 
 missing.sort(key=lambda x: -x[3])
-print(f"\nmots manquants (source > généré) : {len(missing)}")
-for w, c, o, d in missing[:80]:
+surplus.sort(key=lambda x: -x[3])
+
+covered = sum(src_counter.values()) - sum(d for _w, _c, _o, d in missing)
+total = sum(src_counter.values())
+print(f"\nCOUVERTURE : {covered}/{total} mots = {covered/total*100:.2f}%")
+print(f"mots manquants : {len(missing)} (déficit {sum(d for _w,_c,_o,d in missing)})")
+print(f"mots en surplus (doublons) : {len(surplus)} (excédent {sum(d for _w,_c,_s,d in surplus)})")
+print(f"\n--- mots manquants (source > généré) ---")
+for w, c, o, d in missing[:30]:
     print(f"  {w}: source={c} généré={o} manque={d}")
+print(f"\n--- mots en surplus (généré > source, signe de doublon) ---")
+for w, c, s, d in surplus[:20]:
+    print(f"  {w}: généré={c} source={s} surplus={d}")

@@ -63,6 +63,7 @@ CATEGORIES = [
     ('مناسبات إسلامية', [
         ('munasabat-islamiyya/index.html', '/munasabat-islamiyya/', None),
         ('munasabat-islamiyya/isra-wal-miraj/index.html', '/munasabat-islamiyya/isra-wal-miraj/', 'munasabat-islamiyya/isra-wal-miraj'),
+        ('munasabat-islamiyya/eid-al-fitr/index.html', '/munasabat-islamiyya/eid-al-fitr/', 'munasabat-islamiyya/eid-al-fitr'),
     ]),
 ]
 

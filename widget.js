@@ -64,7 +64,7 @@
     { fr: 'Isrâʾ et Miʿrâj', ar: 'الإسراء والمعراج', m: 7, d: 27, url: '/munasabat-islamiyya/isra-wal-miraj/' },
     { fr: 'Mi-Chaʿbân (Nisf Chaʿbân)', ar: 'ليلة النصف من شعبان', m: 8, d: 15 },
     { fr: 'Début du Ramadan', ar: 'بداية رمضان', m: 9, d: 1 },
-    { fr: 'Aïd al-Fitr', ar: 'عيد الفطر', m: 10, d: 1 },
+    { fr: 'Aïd al-Fitr', ar: 'عيد الفطر', m: 10, d: 1, url: '/munasabat-islamiyya/eid-al-fitr/' },
     { fr: 'Jour de ʿArafah', ar: 'يوم عرفة', m: 12, d: 9 },
     { fr: 'Aïd al-Adha', ar: 'عيد الأضحى', m: 12, d: 10 }
   ];

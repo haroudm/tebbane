@@ -171,17 +171,6 @@ def book_page(all_lessons):
     return _shell(BOOK_TITLE, nav, body)
 
 
-def category_page():
-    card = (f'<a class="card" href="{BOOK_SLUG}/"><span class="dot">١</span>'
-            f'<span class="label">{H.escape(BOOK_TITLE)}</span></a>')
-    nav = '<a href="/">→ الرئيسية</a>'
-    body = f'''      <div class="section-title">الكتب (١)</div>
-      <div class="topics">
-        {card}
-      </div>'''
-    return _shell(CATEGORY, nav, body)
-
-
 # ─── écriture ──────────────────────────────────────────────────────────────
 import glob as _glob
 for _f in _glob.glob(str(OUT / '[0-9]*.html')):
@@ -193,5 +182,4 @@ for i, d in enumerate(lessons):
     (OUT / f'{d["num"]}.html').write_text(lesson_page(d, prev, nxt), encoding='utf-8')
 
 (OUT / 'index.html').write_text(book_page(lessons), encoding='utf-8')
-(ROOT / CATEGORY_SLUG / 'index.html').write_text(category_page(), encoding='utf-8')
 print(f'{len(lessons)} leçons écrites dans {OUT}')

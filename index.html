@@ -201,14 +201,15 @@
         text-align: center;
       }
       .wid-clock { font-size: 2rem; font-weight: 700; color: var(--green-dark); letter-spacing: 0.06em; direction: ltr; }
-      .wid-date-row { margin-top: 0.5rem; font-size: 0.98rem; color: var(--ink); }
-      .wid-date-row .wid-date-ar { color: #7a6f58; }
+      .wid-date-row { margin-top: 0.5rem; }
+      .wid-date-row .wid-date-ar { color: var(--green-dark); font-size: 1.12rem; font-weight: 600; }
+      .wid-date-row .wid-date-fr { color: #7a6f58; font-size: 0.9rem; }
       .wid-cd { margin-top: 1rem; padding: 0.9rem 1rem; background: #f4eedd; border: 1px solid var(--border); border-radius: 10px; }
-      .wid-cd-label { font-size: 0.85rem; font-weight: 700; color: var(--gold); }
-      .wid-cd-line-fr { margin-top: 0.3rem; font-size: 1.02rem; font-weight: 600; color: var(--green-dark); }
-      .wid-cd-line-ar { margin-top: 0.1rem; font-size: 1.02rem; font-weight: 600; color: var(--green-dark); }
-      .wid-cd-date { margin-top: 0.25rem; font-size: 0.82rem; color: #7a6f58; }
-      .wid-note { margin-top: 0.9rem; font-size: 0.76rem; color: #a89a7d; line-height: 1.7; }
+      .wid-cd-label { font-size: 0.9rem; font-weight: 700; color: var(--gold); }
+      .wid-cd-line-ar { margin-top: 0.3rem; font-size: 1.2rem; font-weight: 700; color: var(--green-dark); }
+      .wid-cd-line-fr { margin-top: 0.15rem; font-size: 0.95rem; color: #6b6250; }
+      .wid-cd-date { margin-top: 0.25rem; font-size: 0.85rem; color: #7a6f58; }
+      .wid-note { margin-top: 0.9rem; font-size: 0.78rem; color: #a89a7d; line-height: 1.7; }
     </style>
   </head>
   <body>
@@ -225,20 +226,20 @@
       <section class="widget">
         <div class="wid-clock" id="wid-clock">--:--:--</div>
         <div class="wid-date-row">
-          <div id="wid-greg-fr"></div>
           <div class="wid-date-ar" id="wid-greg-ar"></div>
+          <div class="wid-date-fr" id="wid-greg-fr"></div>
         </div>
         <div class="wid-date-row">
-          <div id="wid-hijri-fr"></div>
           <div class="wid-date-ar" id="wid-hijri-ar"></div>
+          <div class="wid-date-fr" id="wid-hijri-fr"></div>
         </div>
         <div class="wid-cd">
-          <div class="wid-cd-label">Prochain événement · المناسبة</div>
-          <div class="wid-cd-line-fr" id="wid-cd-fr"></div>
+          <div class="wid-cd-label">المناسبة · Prochain événement</div>
           <div class="wid-cd-line-ar" id="wid-cd-ar"></div>
-          <div class="wid-cd-date"><span id="wid-cd-date-fr"></span> · <span id="wid-cd-date-ar"></span></div>
+          <div class="wid-cd-line-fr" id="wid-cd-fr"></div>
+          <div class="wid-cd-date"><span id="wid-cd-date-ar"></span> · <span id="wid-cd-date-fr"></span></div>
         </div>
-        <div class="wid-note">Compte à rebours approximatif — le début du mois lunaire se confirme par l'observation visuelle de la nouvelle lune.<br>العدّ التنازلي تقريبي — بداية الشهر القمري تثبت بالرؤية البصرية للهلال.</div>
+        <div class="wid-note">العدّ التنازلي تقريبي — بداية الشهر القمري تثبت بالرؤية البصرية للهلال.<br>Compte à rebours approximatif — le début du mois lunaire se confirme par l'observation visuelle de la nouvelle lune.</div>
       </section>
 
       <main>

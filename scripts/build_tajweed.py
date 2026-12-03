@@ -149,6 +149,14 @@ def norm(s):
     s = re.sub(r'[٠-٩0-9]', '', s)
     return re.sub(r'[\s*#ـ\[\]()«»،.\u06dd\u06de۝]+', '', s)
 
+
+# diacritiques (harakat/tachkeel) à retirer de l'affichage du matn
+DIACRITICS = re.compile(r'[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\u0610-\u061A]')
+
+
+def strip_tashkeel(s):
+    return DIACRITICS.sub('', s)
+
 lines = SRC.read_text(encoding='utf-8').splitlines()
 poem_start = 0
 for i, ln in enumerate(lines):
@@ -269,7 +277,7 @@ def lesson_page(d, prev, nxt, all_lessons):
       </header>
       <div class="vnav">{prev_html}<a href="/jazariyya/">↑ المقدمة الجزرية</a>{next_html}</div>
       <article>
-        <div class="matn">{H.escape(d["verse"])}</div>
+        <div class="matn">{H.escape(strip_tashkeel(d["verse"]))}</div>
         <div class="sharh">{sharh_html}</div>
       </article>
       <div class="vnav" style="position:static;">{prev_html}<a href="/jazariyya/">↑ المقدمة الجزرية</a>{next_html}</div>

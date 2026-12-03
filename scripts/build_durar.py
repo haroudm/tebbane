@@ -13,6 +13,13 @@ AUTHOR = 'الإمام أبو الحسن علي بن محمد الرباطي (ا
 
 AR_DIG = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 
+# diacritiques (harakat/tachkeel) à retirer de l'affichage du matn
+DIACRITICS = re.compile(r'[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\u0610-\u061A]')
+
+
+def strip_tashkeel(s):
+    return DIACRITICS.sub('', s)
+
 lines = SRC.read_text(encoding='utf-8').splitlines()
 
 # ─── parsing ───────────────────────────────────────────────────────────────
@@ -103,7 +110,7 @@ for i, title in sections:
     for vi, num, text, sec in verses:
         if sec == title:
             # afficher le numéro + le texte du بيت
-            article_parts.append(f'<div class="verse"><span class="vnum">{num}</span>{H.escape(text)}</div>')
+            article_parts.append(f'<div class="verse"><span class="vnum">{num}</span>{H.escape(strip_tashkeel(text))}</div>')
 article_html = '\n'.join(article_parts)
 
 html = f'''<!doctype html>

@@ -78,6 +78,14 @@ def _norm(s):
     return re.sub(r'\s+', ' ', s).strip()
 
 
+# diacritiques (harakat/tachkeel) à retirer de l'affichage du matn
+DIACRITICS = re.compile(r'[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\u0610-\u061A]')
+
+
+def strip_tashkeel(s):
+    return DIACRITICS.sub('', s)
+
+
 def _norm_char(ch):
     o = ord(ch)
     if 0x064B <= o <= 0x0652 or 0x0653 <= o <= 0x065F or o == 0x0670 or 0x06D6 <= o <= 0x06ED or o == 0x0640:
@@ -489,7 +497,7 @@ def lesson_page(d, prev, nxt, all_lessons):
         {next_html}
       </div>
       <article>
-        <div class="matn">{H.escape(get_verse_title(d['verse']))}</div>
+        <div class="matn">{H.escape(strip_tashkeel(get_verse_title(d['verse'])))}</div>
 {paragraphs(d["sharh"])}
       </article>
       <div class="vnav" style="position:static;">

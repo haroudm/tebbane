@@ -33,6 +33,14 @@ SECTIONS = [
 def _strip(s):
     return ''.join(c for c in s if not ('\u064b' <= c <= '\u0652' or '\u0653' <= c <= '\u065f' or c == '\u0670' or '\u06d6' <= c <= '\u06ed' or c == '\u0640'))
 
+
+# diacritiques (harakat/tachkeel) à retirer de l'affichage du matn
+DIACRITICS = re.compile(r'[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\u0610-\u061A]')
+
+
+def strip_tashkeel(s):
+    return DIACRITICS.sub('', s)
+
 def _norm(s):
     s = _strip(s)
     for a, b in [('ٱ', 'ا'), ('أ', 'ا'), ('إ', 'ا'), ('آ', 'ا'), ('ء', 'ا'), ('ؤ', 'و'), ('ئ', 'ي'), ('ى', 'ي'), ('ة', 'ه')]:
@@ -194,7 +202,7 @@ def lesson_page(d, prev, nxt):
       </header>
       <div class="vnav">{prev_html}<a href="/sharh-al-durar-al-lawami/">↑ الفهرس</a>{next_html}</div>
       <article>
-        <div class="matn">{H.escape(d["verse"])}</div>
+        <div class="matn">{H.escape(strip_tashkeel(d["verse"]))}</div>
         <div class="sharh">{sharh_html(d)}</div>
       </article>
       <div class="vnav" style="position:static;">{prev_html}<a href="/sharh-al-durar-al-lawami/">↑ الفهرس</a>{next_html}</div>

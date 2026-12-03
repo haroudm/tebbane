@@ -32,6 +32,14 @@ def _norm(s):
     return re.sub(r'\s+', ' ', s).strip()
 
 
+# diacritiques (harakat/tachkeel) à retirer de l'affichage du matn
+DIACRITICS = re.compile(r'[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\u0610-\u061A]')
+
+
+def strip_tashkeel(s):
+    return DIACRITICS.sub('', s)
+
+
 def clean_heading(s):
     s = s.strip()
     s = re.sub(r'^#{1,4}\s*', '', s)
@@ -382,6 +390,8 @@ def paras(block, cls):
         s = s.strip('`').strip()  # retirer les balises HTML résiduelles et les ```
         if not s or s == '---':
             continue
+        if cls == 'matn':
+            s = strip_tashkeel(s)
         buf.append(s)
         if s.endswith(('.', '؟', '!')):
             out.append(' '.join(buf))

@@ -4,6 +4,13 @@ import re
 import html as H
 from pathlib import Path
 
+# diacritiques (harakat/tachkeel) à retirer de l'affichage du matn
+DIACRITICS = re.compile(r'[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\u0610-\u061A]')
+
+
+def strip_tashkeel(s):
+    return DIACRITICS.sub('', s)
+
 SRC = Path('/media/malek/DONNEES/pydev/ocr/data_out/akhadari_matn.txt')
 ROOT = Path('/media/malek/DONNEES/pydev/tebbane')
 OUT = ROOT / 'akhdari'
@@ -96,7 +103,7 @@ CSS = """
 def lesson_page(d, prev, nxt):
     prev_html = f'<a href="{prev["num"]}.html">← السابق</a>' if prev else '<a class="disabled">← السابق</a>'
     next_html = f'<a href="{nxt["num"]}.html">التالي →</a>' if nxt else '<a class="disabled">التالي →</a>'
-    matn = '\n'.join(f'<p>{H.escape(p)}</p>' for p in d['body'])
+    matn = '\n'.join(f'<p>{H.escape(strip_tashkeel(p))}</p>' for p in d['body'])
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
   <head>

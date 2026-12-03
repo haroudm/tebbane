@@ -67,6 +67,7 @@ js = f'''/* Bande défilante — générée par scripts/build_ticker.py (ne pas 
 (function () {{
   'use strict';
   var DATA = {data_js};
+  var BASE = 170; // durée de base (s) pour un tour complet, vitesse 1x
   function esc(s) {{
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }}
@@ -78,6 +79,15 @@ js = f'''/* Bande défilante — générée par scripts/build_ticker.py (ne pas 
     }}).join('<span class="tick-sep">•</span>');
     // dupliqué pour une boucle continue
     track.innerHTML = seg + '<span class="tick-sep">•</span>' + seg;
+    // contrôle de vitesse : facteur 4 (1/4) à 16 (1/16) de la vitesse de base
+    var slider = document.getElementById('ticker-speed');
+    if (slider) {{
+      var apply = function () {{
+        track.style.animationDuration = (BASE * (+slider.value)) + 's';
+      }};
+      apply();
+      slider.addEventListener('input', apply);
+    }}
   }}
   if (document.readyState === 'loading') {{
     document.addEventListener('DOMContentLoaded', build);

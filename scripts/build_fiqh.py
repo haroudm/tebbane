@@ -322,6 +322,16 @@ for sec in sections:
             p = norm_full.find('(ردا')
             if p >= 0:
                 b = p
+        # reculer l'ancre au début de sa ligne si elle suit « بقوله »
+        # (pour inclure la phrase d'intro « والثامنة عشرة ... بقوله: »)
+        if b >= 0:
+            raw_pos = raw_map[b] if b < len(raw_map) else len(raw_full)
+            line_start = raw_full.rfind('\n', 0, raw_pos) + 1
+            if 'بقوله' in raw_full[line_start:raw_pos]:
+                j = b
+                while j > 0 and raw_map[j - 1] >= line_start:
+                    j -= 1
+                b = j
         bounds.append(b)
     n = len(verses)
     for i, v in enumerate(verses):
@@ -337,6 +347,43 @@ for sec in sections:
             re_ = raw_map[end - 1] + 1 if end - 1 < len(raw_map) else len(raw_full)
             seg_lines = [ln for ln in raw_full[rs:re_].split('\n') if ln.strip()]
         lessons.append({'title': sec['title'], 'verse': v, 'sharh': seg_lines})
+
+
+# ─── réassocier les notes de bas de page à la leçon de leur appel ─────────
+# Dans l'OCR, les notes « (N) » sont souvent rejetées au bas de la page
+# SUIVANTE, donc après le texte du verset suivant. On les rattache à la leçon
+# qui contient l'appel « (N) » dans le texte principal (le matn).
+_foot_def_re = re.compile(r'^\(([0-9]+)\)')
+
+# 1) repérer les appels « (N) » du texte principal (hors notes elles-mêmes)
+_marker_to_lesson = {}
+for _li, _d in enumerate(lessons):
+    for _line in _d['sharh']:
+        if _foot_def_re.match(_line.strip()):
+            continue
+        for _m in re.finditer(r'\(([0-9]+)\)', _line):
+            _marker_to_lesson[int(_m.group(1))] = _li
+
+# 2) extraire les notes et les redistribuer dans leur leçon d'origine,
+#    en dédoublonnant (les bornes peuvent se chevaucher sur une note).
+_foots = []  # (numéro, ligne, leçon d'origine)
+_seen_foots = set()
+for _d in lessons:
+    _kept = []
+    for _line in _d['sharh']:
+        _m = _foot_def_re.match(_line.strip())
+        if _m:
+            _key = (_m.group(1), _line.strip())
+            if _key not in _seen_foots:
+                _seen_foots.add(_key)
+                _foots.append((int(_m.group(1)), _line, _d))
+        else:
+            _kept.append(_line)
+    _d['sharh'] = _kept
+
+for _num, _line, _orig in _foots:
+    _target = lessons[_marker_to_lesson[_num]] if _num in _marker_to_lesson else _orig
+    _target['sharh'].append(_line)
 
 
 # ─── HTML ──────────────────────────────────────────────────────────────────

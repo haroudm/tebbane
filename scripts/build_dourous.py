@@ -206,12 +206,24 @@ for L in lectures:
 
 # ─── Leçon bonus : خطبة كتاب براءة الأشعريين ────────────────────────────
 BONUS_SRC = Path('/media/malek/DONNEES/pydev/ocr/data_out/tebbane1_ocr_deepseek.md')
+
+# phrases percutantes à mettre en évidence
+KEY_PHRASES = [
+    'فجاءت بحمد الله حصناً منيعاً لا يرام',
+    'ولا تفيد هذه الخلاصة مَنْ مرق الى الجهة الاخرى',
+    'وتنحصر أمهات عقائد محمد بن عبد الوهاب ومقلديه في أربع',
+    'ولا شك ان التكفير سِمَةَ الخوارج',
+    'براءة الأشعريين من عقائد المخالفين',
+    'إن يد الله على الجماعة',
+]
+
+
 def bonus_body():
     lines = BONUS_SRC.read_text(encoding='utf-8').splitlines()
     clean = []
     for ln in lines:
         s = ln.strip()
-        if not s or s in ('```markdown', '```'):
+        if s in ('```markdown', '```'):
             continue
         if re.match(r'^[—–-]+\s*\d+\s*[—–-]+$', s):  # numéro de page
             continue
@@ -219,9 +231,51 @@ def bonus_body():
             continue
         if s in ('بسم الله الرحمن الرحيم', '* * *', '***'):  # basmala + séparateur
             continue
-        clean.append(s)
-    clean.append('**المصدر** خطبة كتاب براءة الأشعريين')
-    return body_to_html(clean)
+        clean.append(s)  # garder les lignes vides pour séparer les paragraphes
+
+    # regrouper en blocs (paragraphes + titres ##)
+    blocks = []
+    buf = []
+    for s in clean:
+        if not s:
+            if buf:
+                blocks.append(' '.join(buf))
+                buf = []
+        elif s.startswith('#'):
+            if buf:
+                blocks.append(' '.join(buf))
+                buf = []
+            blocks.append(s)
+        else:
+            buf.append(s)
+    if buf:
+        blocks.append(' '.join(buf))
+
+    # fusionner les paragraphes coupés par un saut de page (fin sans ponctuation)
+    merged = []
+    for b in blocks:
+        if (merged and not b.startswith('#') and not merged[-1].startswith('#')
+                and not re.search(r'[٠.؟!،»]\s*$', merged[-1])):
+            merged[-1] = merged[-1] + ' ' + b
+        else:
+            merged.append(b)
+    blocks = merged
+
+    def inline(txt):
+        txt = H.escape(txt)
+        txt = re.sub(r'«([^»]+)»', r'<span class="hadith">«\1»</span>', txt)
+        for k in KEY_PHRASES:
+            txt = txt.replace(k, f'<span class="key">{k}</span>')
+        return txt
+
+    out = []
+    for b in blocks:
+        if b.startswith('#'):
+            out.append(f'<h2>{H.escape(b.lstrip("#").strip())}</h2>')
+        else:
+            out.append(f'<p>{inline(b)}</p>')
+    out.append('<p class="note">المصدر: خطبة كتاب براءة الأشعريين</p>')
+    return '\n'.join(out)
 
 data.append({
     'num': 100,
@@ -283,6 +337,8 @@ CSS = """
       article h3 { color:var(--green-dark); font-size:1.15rem; margin:1.2rem 0 .4rem; }
       article p { margin:.5rem 0; }
       article .note { color:#57534e; font-size:0.95em; margin-top:1.4rem; }
+      article .hadith { color:var(--green); font-weight:600; }
+      article .key { color:var(--gold); font-weight:700; }
       article ul { margin:.5rem 0; padding-inline-start:1.4rem; }
       article li { margin:.3rem 0; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }

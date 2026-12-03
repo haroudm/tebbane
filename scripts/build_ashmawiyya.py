@@ -134,6 +134,20 @@ def flush_sharh():
 NOISE_REF = re.compile(r'^[0-9٠-٩/ ٠-٩]+$')
 
 
+def _is_matn_noise(inner):
+    """Références (page, verset, année) à ne pas traiter comme matn."""
+    if NOISE_REF.match(inner):
+        return True
+    n = _norm(inner)
+    if re.fullmatch(r'ص/\d+', n):  # page (ص/٣٢٠)
+        return True
+    if 'الايه' in n:  # référence coranique (الشورى الآية ٣٠)
+        return True
+    if re.fullmatch(r'\d+ه', n):  # année hégirienne (١١٦١ه)
+        return True
+    return False
+
+
 def clean_sharh(s):
     s = re.sub(r'<[^>]+>', ' ', s)
     s = s.replace('**', '').replace('*', '')
@@ -161,6 +175,7 @@ for ln in lines:
         continue
 
     pos = 0
+    skip_next_matn = False
     for m in re.finditer(r'\(([^()]*)\)', s):
         before = s[pos:m.start()]
         if before.strip():
@@ -168,8 +183,14 @@ for ln in lines:
         inner = m.group(1).strip()
         inner = inner.replace('**', '').replace('*', '').strip()
         pos = m.end()
-        if not inner or NOISE_REF.match(inner):
+        if not inner or _is_matn_noise(inner):
             continue
+        if inner == 'باب':
+            skip_next_matn = True  # sauter « باب » et le nom du chapitre qui suit
+            continue
+        if skip_next_matn:
+            skip_next_matn = False
+            continue  # sauter le nom du chapitre (redondant avec le titre)
         flush_sharh()
         tokens.append(('matn', inner))
     tail = s[pos:]

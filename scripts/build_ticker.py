@@ -21,6 +21,7 @@ CATEGORIES = [
         ('sirat/index.html', '/sirat/', 'sirat'),
         ('itiqad/index.html', '/itiqad/', 'itiqad'),
         ('tahawiyya/index.html', '/tahawiyya/', 'tahawiyya'),
+        ('sanusiyya/index.html', '/sanusiyya/', 'sanusiyya'),
     ]),
     ('التجويد', [
         ('tajweed.html', '/tajweed', None),

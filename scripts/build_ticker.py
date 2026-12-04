@@ -52,10 +52,11 @@ CATEGORIES = [
     ('التراجم', [
         ('tarajim/index.html', '/tarajim/', 'tarajim'),
     ]),
-    ('شروح السنة', [
+    ('شروح و متون السنة', [
         ('shuruh-assunnah/index.html', '/shuruh-assunnah/', None),
         ('shuruh-assunnah/arbaoun-nawawiyya/index.html', '/shuruh-assunnah/arbaoun-nawawiyya/', None),
         ('shuruh-assunnah/arbaoun-nawawiyya/sharh-tariq/index.html', '/shuruh-assunnah/arbaoun-nawawiyya/sharh-tariq/', 'shuruh-assunnah/arbaoun-nawawiyya/sharh-tariq'),
+        ('muwatta/index.html', '/muwatta/', 'muwatta'),
     ]),
     ('الفقه المالكي', [
         ('fiqh-maliki/index.html', '/fiqh-maliki/', None),
@@ -109,6 +110,13 @@ for ci, (_name, books) in enumerate(CATEGORIES):
                     lt = h1_of(d / f'{n}.html')
                     if lt:
                         items.append({'t': lt, 'u': f'/{dirname}/{n}', 'c': color})
+                # index des sous-dossiers (livres imbriqués, ex. muwatta/book-1/)
+                for sub in sorted(p for p in d.iterdir() if p.is_dir()):
+                    idx = sub / 'index.html'
+                    if idx.exists():
+                        lt = h1_of(idx)
+                        if lt:
+                            items.append({'t': lt, 'u': f'/{dirname}/{sub.name}/', 'c': color})
 
 data_js = json.dumps(items, ensure_ascii=False)
 

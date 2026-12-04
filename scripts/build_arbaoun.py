@@ -24,7 +24,7 @@ SHURUH_DIR.mkdir(parents=True, exist_ok=True)
 
 # Auteur du شرح (d'autres chouyoukh pourront être ajoutés plus tard)
 SHEIKH = 'الشيخ طارق'
-CATEGORY_TITLE = 'شروح السنة'
+CATEGORY_TITLE = 'شروح و متون السنة'
 BOOK_TITLE = 'شروح الأربعين النووية'
 SHARH_TITLE = 'شرح الشيخ طارق'
 CATEGORY_URL = '/shuruh-assunnah/'

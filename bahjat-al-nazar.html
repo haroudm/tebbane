@@ -13,6 +13,7 @@
         --green: #1e6b52; --green-dark: #15533f; --gold: #b48a3f; --border: #e7dcc3;
       }
       * { box-sizing: border-box; }
+      html { overflow-x: hidden; }
       body {
         margin: 0; min-height: 100vh;
         background: radial-gradient(circle at 50% 0%, #f3ead5 0%, var(--cream) 46%);
@@ -21,7 +22,7 @@
       }
       .frame { max-width: 780px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
       nav.top {
-        display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+        display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
         padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); margin-bottom: 1.4rem;
       }
       nav.top a { color: var(--green-dark); text-decoration: none; font-weight: 600; }

@@ -29,6 +29,7 @@ CATEGORIES = [
         ('jazariyya/index.html', '/jazariyya/', 'jazariyya'),
         ('al-durar-al-lawami.html', '/al-durar-al-lawami', None),
         ('sharh-al-durar-al-lawami/index.html', '/sharh-al-durar-al-lawami/', 'sharh-al-durar-al-lawami'),
+        ('shatibiyya/index.html', '/shatibiyya/', 'shatibiyya'),
     ]),
     ('علم الدين الضروري', [
         ('ilm-addin-addaruri.html', '/ilm-addin-addaruri', None),

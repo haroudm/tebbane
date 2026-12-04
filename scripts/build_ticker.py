@@ -44,6 +44,7 @@ CATEGORIES = [
     ]),
     ('الدروس', [
         ('dourous/index.html', '/dourous/', 'dourous'),
+        ('shuab/index.html', '/shuab/', 'shuab'),
     ]),
     ('التفاسير', [
         ('tafaaseer/index.html', '/tafaaseer/', 'tafaaseer'),

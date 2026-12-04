@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Génère « أم البراهين (العقيدة الصغرى) » — الإمام السنوسي — le matn entier
-en un seul bloc, sans tachkeel, sans découpage."""
+en paragraphes logiques, colorés par type (واجب/مستحيل/جائز/برهان/رسل), sans tachkeel."""
 import re
 import html as H
 import sys
@@ -23,10 +23,40 @@ def strip_tashkeel(s):
     return DIAC.sub('', s)
 
 
-def full_matn():
+# ─── découpage en paragraphes logiques : (marqueur de début, type) ────────
+PARAGRAPHS = [
+    ('الحمد لله', 'intro'),
+    ('اعلم أن الحكم العقلي', 'intro'),
+    ('ويجب على كل مكلف', 'intro'),
+    ('فمما يجب لمولانا', 'wajib'),
+    ('ثم يجب له تعالى', 'wajib'),
+    ('ثم سبع صفات', 'wajib'),
+    ('ومما يستحيل في حقه تعالى', 'mustahil'),
+    ('وأما الجائز في حقه تعالى', 'jaiz'),
+    ('أما برهان وجوده تعالى', 'burhan'),
+    ('وأما برهان وجوب القدم', 'burhan'),
+    ('وأما برهان وجوب البقاء', 'burhan'),
+    ('وأما برهان وجوب مخالفته', 'burhan'),
+    ('وأما برهان وجوب قيامه', 'burhan'),
+    ('وأما برهان وجوب الوحدانية', 'burhan'),
+    ('وأما برهان وجوب اتصافه', 'burhan'),
+    ('وأما برهان وجوب السمع', 'burhan'),
+    ('وأما برهان كون فعل الممكنات', 'burhan'),
+    ('وأما الرسل عليهم الصلاة والسلام', 'rasul'),
+    ('أما برهان وجوب صدقهم', 'rasul'),
+    ('وأما برهان وجوب الأمانة', 'rasul'),
+    ('وأما دليل جواز الأعراض', 'rasul'),
+    ('ويجمع معاني هذه العقائد', 'shahada'),
+    ('أما استغناؤه جل وعز', 'shahada'),
+    ('وأما افتقار كل ما عداه', 'shahada'),
+    ('وأما قولنا محمد رسول الله', 'shahada'),
+    ('فقد بان لك تضمن كلمتي الشهادة', 'shahada'),
+    ('نسأله سبحانه وتعالى', 'khatima'),
+]
+
+
+def full_text():
     lines = SRC.read_text(encoding='utf-8').splitlines()
-    # tout le matn (lignes 4-165) en UN seul bloc continu — les lignes vides
-    # (sauts de page du scan) ne créent pas de paragraphe.
     text = []
     for ln in lines[3:165]:
         s = ln.strip()
@@ -39,12 +69,31 @@ def full_matn():
         s = re.sub(r'\s+', ' ', s).strip()
         if s:
             text.append(s)
-    return [' '.join(text)]
+    return ' '.join(text)
+
+
+def split_paras():
+    text = full_text()
+    positions = []
+    for marker, typ in PARAGRAPHS:
+        idx = text.find(marker)
+        if idx >= 0:
+            positions.append((idx, typ))
+    positions.sort(key=lambda x: x[0])
+    # garder la première position triée ; découper
+    paras = []
+    for i, (pos, typ) in enumerate(positions):
+        end = positions[i + 1][0] if i + 1 < len(positions) else len(text)
+        seg = text[pos:end].strip()
+        if seg:
+            paras.append((typ, seg))
+    return paras
 
 
 CSS = """
       :root { --cream:#faf6ee; --card:#fff; --ink:#3a3528; --green:#1e6b52;
-        --green-dark:#15533f; --gold:#b48a3f; --border:#e7dcc3; }
+        --green-dark:#15533f; --gold:#b48a3f; --border:#e7dcc3; --blue:#1e40af;
+        --red:#b3261e; --teal:#0f766e; }
       * { box-sizing:border-box; }
       body { margin:0; min-height:100vh; background:radial-gradient(circle at 50% 0%,#f3ead5 0%,var(--cream) 46%);
         color:var(--ink); font-family:'Noto Naskh Arabic','Amiri',serif; line-height:2; }
@@ -59,14 +108,22 @@ CSS = """
       .sub { margin-top:.4rem; color:#7a6f58; font-size:1rem; }
       article { background:var(--card); border:1px solid var(--border); border-radius:14px;
         padding:1.6rem 1.5rem; text-align:justify; }
-      article p { margin:.5rem 0; }
+      article p { margin:.6rem 0; padding:.3rem .55rem; border-radius:6px; border-inline-start:3px solid transparent; }
+      p.wajib { border-inline-start-color:var(--green); color:#22463a; }
+      p.mustahil { border-inline-start-color:var(--red); color:#6b1f1a; }
+      p.jaiz { border-inline-start-color:var(--gold); color:#6d571d; }
+      p.burhan { border-inline-start-color:var(--blue); color:#1c2f66; }
+      p.rasul { border-inline-start-color:var(--teal); color:#0e4f49; }
+      p.shahada { border-inline-start-color:var(--green-dark); }
+      p.intro, p.khatima { color:var(--ink); }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
 """
 
 
 def page():
-    paras = full_matn()
-    body = '      <article>\n' + '\n'.join(f'<p>{H.escape(p)}</p>' for p in paras) + '\n      </article>'
+    paras = split_paras()
+    body = '      <article>\n' + '\n'.join(
+        f'<p class="{typ}">{H.escape(txt)}</p>' for typ, txt in paras) + '\n      </article>'
     return ('<!doctype html>\n'
             '<html lang="ar" dir="rtl">\n'
             '  <head>\n'
@@ -95,11 +152,12 @@ def page():
 
 if __name__ == '__main__':
     if '--dry-run' in sys.argv:
-        paras = full_matn()
-        print(f'{len(paras)} paragraphes, {sum(len(p) for p in paras)} chars')
+        paras = split_paras()
+        print(f'{len(paras)} paragraphes')
+        for typ, txt in paras:
+            print(f'  [{typ:8s}] {txt[:60]}')
         sys.exit(0)
-    # supprimer les anciennes leçons
     for f in _glob.glob(str(OUT / '[0-9]*.html')):
         Path(f).unlink()
     (OUT / 'index.html').write_text(page(), encoding='utf-8')
-    print(f'matn entier écrit dans {OUT}/index.html')
+    print(f'matn (paragraphes colorés) écrit dans {OUT}/index.html')

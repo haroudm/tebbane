@@ -344,7 +344,7 @@ def main_index_page(books_counts):
         f'<span class="label">{H.escape(b)}</span></a>'
         for i, (b, c) in enumerate(books_counts, 1))
     nav = f'<a href="/">→ الرئيسية</a>'
-    notice = '<div class="notice">صفحة مراجعة غير مرتبطة بالموقع — الموطأ برواية يحيى بن يحيى الليثي.</div>'
+    notice = ''
     body = notice + f'      <div class="topics">\n{cards}\n      </div>'
     return _shell('الموطأ', f'{H.escape(AUTHOR)} — {ar(len(books_counts))} كتابًا', nav, body)
 

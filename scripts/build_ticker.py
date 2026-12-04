@@ -59,6 +59,7 @@ CATEGORIES = [
     ('الفقه المالكي', [
         ('fiqh-maliki/index.html', '/fiqh-maliki/', None),
         ('fiqh-maliki/al-misk-al-atir/index.html', '/fiqh-maliki/al-misk-al-atir/', 'fiqh-maliki/al-misk-al-atir'),
+        ('fayd/index.html', '/fayd/', 'fayd'),
         ('fiqh-maliki/ad-durar-as-saniyya/index.html', '/fiqh-maliki/ad-durar-as-saniyya/', 'fiqh-maliki/ad-durar-as-saniyya'),
         ('fiqh-maliki/masail-as-siyam/index.html', '/fiqh-maliki/masail-as-siyam/', 'fiqh-maliki/masail-as-siyam'),
     ]),

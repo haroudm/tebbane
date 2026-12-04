@@ -64,6 +64,11 @@
       footer { margin-top: 2.5rem; text-align: center; font-size: 0.85rem; color: #a89a7d; }
       .tafseer-mark { color: #b3261e; font-weight: 700; }
       .tafseer { color: #6e6e6e; }
+      @media print {
+        nav.top, .secnav, footer { display: none; }
+        body { background: #fff; }
+        .frame { max-width: none; padding: 0; }
+      }
     </style>
   </head>
   <body>

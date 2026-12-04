@@ -25,15 +25,12 @@ def strip_tashkeel(s):
 
 def full_matn():
     lines = SRC.read_text(encoding='utf-8').splitlines()
-    # contenu : lignes 4 à 165 (tout le matn)
-    paras = []
-    buf = []
+    # tout le matn (lignes 4-165) en UN seul bloc continu — les lignes vides
+    # (sauts de page du scan) ne créent pas de paragraphe.
+    text = []
     for ln in lines[3:165]:
         s = ln.strip()
         if not s:
-            if buf:
-                paras.append(' '.join(buf))
-                buf = []
             continue
         if 'Scanned with CamScanner' in s:
             continue
@@ -41,10 +38,8 @@ def full_matn():
         s = strip_tashkeel(s)
         s = re.sub(r'\s+', ' ', s).strip()
         if s:
-            buf.append(s)
-    if buf:
-        paras.append(' '.join(buf))
-    return [p for p in paras if p]
+            text.append(s)
+    return [' '.join(text)]
 
 
 CSS = """

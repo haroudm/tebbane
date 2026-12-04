@@ -14,8 +14,8 @@ SRC = [p for p in Path('/media/malek/DONNEES/pydev/ocr/data_out').iterdir()
 OUT = ROOT / 'sirat'
 OUT.mkdir(parents=True, exist_ok=True)
 
-BOOK_TITLE = 'الصراط المستقيم'
-AUTHOR = 'الشيخ عبد الله الهرري (المعروف بالحبشي)'
+BOOK_TITLE = 'أساس التوحيد'
+AUTHOR = 'الشيخ بن يوسف'
 
 DIACRITICS = re.compile(r'[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\u0610-\u061A]')
 
@@ -26,9 +26,7 @@ def strip_tashkeel(s):
 
 # ─── 49 leçons : (ligne de départ 1-indexée, titre sans tachkeel) ─────────
 LESSONS = [
-    (23, 'المقدمة'),
-    (46, 'نبذة في ترجمة المؤلف'),
-    (77, 'الصراط المستقيم وأعظم حقوق الله على عباده'),
+    (77, 'أساس التوحيد وأعظم حقوق الله على عباده'),
     (103, 'معنى الشهادتين'),
     (138, 'الفرض على كل مكلف'),
     (147, 'لا دين صحيح إلا الإسلام'),

@@ -19,6 +19,17 @@ AUTHOR = 'الإمام محمد بن يوسف السنوسي'
 DIAC = re.compile(r'[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\u0610-\u061A]')
 
 
+# ─── biographie de l'auteur ───────────────────────────────────────────────
+BIO_SECTIONS = [
+    ('', 'الإمام أبو عبد الله السنوسي هو محمد بن يوسف بن عمر بن شعيب السنوسي ويلقب أيضا بالحسني نسبة للحسن بن علي بن أبي طالب من جهة أم أبيه، وهو تلمساني أيضا نسبة إلى بلدة تلمسان. وهو عالم تلمسان وصالحها وزاهدها وكبير علمائها ومن كبار المشهورين فيها، حتى قيل فيه «إن سمعته تغني عن التعريف به».'),
+    ('مولده', 'لم يحدد تاريخ ولادته بشكل دقيق إلا أنه من المتفق عليه بين أغلب المؤرخين أنه ولد بعد سنة 830 للهجرة.'),
+    ('مشايخه ودراسته', 'نشأ الإمام السنوسي خيرا مباركا فاضلا أخذ العلم عن جماعة منهم والده المذكور والشيخ العلامة نصر الزواوي والعلامة محمد بن توزت والسيد الشريف أو الحجاج يوسف بن أبي العباس بن محمد بن شريف الحسني، وقد أخذ عنه القراءات، وأخذ عن الإمام محمد بن العباس الأصول والمنطق، وعن الفقيه الجلاب الفقه، وعن غيرهم من أئمة وعلماء عصره، وكان آية في علمه وهديه وصلاحه وسيرته وتوقيه.'),
+    ('مكانته العلمية وسيرته', 'له في العلوم الظاهرة أوفر نصيب، جمع من فروعها وأصولها السهم والتعصيب، كان لا يتحدث في فن إلا ظن سامعه أنه لا يحسن غيره سيما في علوم التوحيد والعلوم العقلية، كان لا يقرأ في علوم الظاهر إلا خرج منه لعلوم الآخرة سيما التفسير والحديث وذلك لكثرة مراقبته لله تعالى كأنه يشاهد الآخرة. قال تلميذه الملالي: «سمعته يقول ليس من علوم الظاهر يورث معرفته تعالى ومراقبته إلا علم التوحيد وبه يفتح في فهم العلوم كلها وعلى قدر معرفته يزداد خوفه». وكان حليما كثير الصبر ربما يسمع ما يكره فيتعامى عنه ولا يؤثر فيه، بل يبتسم، وكان هذا شأنه في كل ما يغضبه. وقال الملالي: سمعته يقول: «ينبغي للإنسان أن يمشي برفق وينظر أمامه لئلا يقتل دابة في الأرض».'),
+    ('وفاته', 'لما أحس السنوسي بمرض الموت انقطع عن المسجد ولازم فراشه حتى مات، ومرض عشرة أيام ولما احتضر لقنه ابن أخيه مرة بعد مرة فالتفت إليه وقال: «وهل ثم غيرها». وتوفي يوم الأحد 18 جمادى الآخرة سنة 895 للهجرة.'),
+]
+
+
+
 def strip_tashkeel(s):
     return DIAC.sub('', s)
 
@@ -141,7 +152,42 @@ def page():
             '      <header>\n'
             '        <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>\n'
             '        <h1>' + H.escape(BOOK_TITLE) + '</h1>\n'
-            '        <p class="sub">' + H.escape(AUTHOR) + '</p>\n'
+            '        <p class="sub">' + H.escape(AUTHOR) + ' — <a href="tarjama.html">ترجمة المؤلف ←</a></p>\n'
+            '      </header>\n'
+            + body + '\n'
+            '      <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>\n'
+            '    </div>\n'
+            '  </body>\n'
+            '</html>\n')
+
+
+
+
+def bio_page():
+    sections = []
+    for title, txt in BIO_SECTIONS:
+        if title:
+            sections.append(f'<h2>{H.escape(title)}</h2>')
+        sections.append(f'<p>{H.escape(txt)}</p>')
+    body = '      <article>\n' + '\n'.join(sections) + '\n      </article>'
+    return ('<!doctype html>\n'
+            '<html lang="ar" dir="rtl">\n'
+            '  <head>\n'
+            '    <meta charset="utf-8" />\n'
+            '    <meta name="viewport" content="width=device-width, initial-scale=1" />\n'
+            '    <title>ترجمة الإمام السنوسي — ' + H.escape(BOOK_TITLE) + '</title>\n'
+            '    <link rel="preconnect" href="https://fonts.googleapis.com" />\n'
+            '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n'
+            '    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />\n'
+            '    <style>' + CSS + '\n    </style>\n'
+            '  </head>\n'
+            '  <body>\n'
+            '    <div class="frame">\n'
+            '      <nav class="top"><a href="/">→ الرئيسية</a><a href="index.html">↑ ' + H.escape(BOOK_TITLE) + '</a></nav>\n'
+            '      <header>\n'
+            '        <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>\n'
+            '        <h1>الإمام أبو عبد الله السنوسي</h1>\n'
+            '        <p class="sub">ترجمة المؤلف</p>\n'
             '      </header>\n'
             + body + '\n'
             '      <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>\n'
@@ -160,4 +206,5 @@ if __name__ == '__main__':
     for f in _glob.glob(str(OUT / '[0-9]*.html')):
         Path(f).unlink()
     (OUT / 'index.html').write_text(page(), encoding='utf-8')
-    print(f'matn (paragraphes colorés) écrit dans {OUT}/index.html')
+    (OUT / 'tarjama.html').write_text(bio_page(), encoding='utf-8')
+    print(f'matn + biographie écrits dans {OUT}')

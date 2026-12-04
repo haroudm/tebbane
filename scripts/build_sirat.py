@@ -258,7 +258,7 @@ def index_page(total):
         f'<span class="label">{H.escape(LESSONS[i-1][1])}</span></a>'
         for i in range(1, total + 1))
     nav = f'<a href="/">→ الرئيسية</a>'
-    notice = '<div class="notice">صفحات مراجعة غير مرتبطة بالموقع.</div>'
+    notice = ''
     body = notice + f'      <div class="topics">\n{cards}\n      </div>'
     return _shell(BOOK_TITLE, f'{H.escape(AUTHOR)} — {ar(total)} درسًا', nav, body)
 

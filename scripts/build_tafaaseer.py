@@ -27,7 +27,7 @@ def is_running(ln):
     n = normalize(ln.strip())
     if not n or len(n) > 60:
         return False
-    return any(k in n for k in RUNNING_KEYS)
+    return any(normalize(k) in n for k in RUNNING_KEYS)
 
 # ─── Sections (découpage par sourate) ─────────────────────────────────────
 SECTIONS = [
@@ -67,10 +67,16 @@ for i, ln in enumerate(lines[:end_marker]):
 def section_range(idx):
     start = starts[idx][0]
     end = starts[idx + 1][0] if idx + 1 < len(starts) else end_marker
+    # arrêter à la ligne « تم تفسير » de cette sourate (sinon la page de titre
+    # de la sourate suivante est absorbée)
+    for i in range(start, end):
+        if 'تم تفسير' in lines[i]:
+            end = i + 1
+            break
     return start, end
 
 # ─── Nettoyage + conversion ────────────────────────────────────────────────
-HEADING = re.compile(r'^(فصل|باب|مبحث|خاتمة|تفسير|وقت|فضل|خصائص|مقدمة|سورة\s+\S+\s*:)\b')
+HEADING = re.compile(r'^(فصل|باب|مبحث|خاتمة|تفسير|وقت|فضل|خصائص|مقدمة|مناسبة|مسألة|فائدة|لطيفة|سورة\s+\S+\s*:)\b')
 def inline(s):
     s = H.escape(s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
@@ -91,35 +97,31 @@ def clean_and_convert(raw_lines):
             continue
         if is_basmala(s):
             continue
-        if re.match(r'^تم تفسير', s):
-            # marqueur de fin de sourate → conservé comme conclusion
-            clean.append(s)
-            continue
         clean.append(s)
-    # 2) regrouper en paragraphes
-    paras = []
+    # 2) regrouper en paragraphes, en séparant les titres (lignes courtes)
+    blocks = []
     buf = []
     def flush():
         if buf:
-            paras.append(' '.join(buf))
+            blocks.append(('p', ' '.join(buf)))
             buf.clear()
     for ln in clean:
         if not ln:
             flush()
+        elif len(ln) <= 70 and HEADING.match(ln.translate(DIAC)):
+            flush()
+            blocks.append(('h3', ln))
         else:
             buf.append(ln)
     flush()
     # 3) convertir
-    blocks = []
-    for p in paras:
-        s = p.strip()
-        if not s:
-            continue
-        if len(s) <= 70 and HEADING.match(s):
-            blocks.append(f'<h3>{inline(s)}</h3>')
+    out = []
+    for kind, txt in blocks:
+        if kind == 'h3':
+            out.append(f'<h3>{inline(txt)}</h3>')
         else:
-            blocks.append(f'<p>{inline(s)}</p>')
-    return '\n'.join(blocks)
+            out.append(f'<p>{inline(txt)}</p>')
+    return '\n'.join(out)
 
 # ─── CSS (commun) ─────────────────────────────────────────────────────────
 CSS = """

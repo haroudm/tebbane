@@ -59,6 +59,7 @@ CATEGORIES = [
         ('shuruh-assunnah/arbaoun-nawawiyya/index.html', '/shuruh-assunnah/arbaoun-nawawiyya/', None),
         ('shuruh-assunnah/arbaoun-nawawiyya/sharh-tariq/index.html', '/shuruh-assunnah/arbaoun-nawawiyya/sharh-tariq/', 'shuruh-assunnah/arbaoun-nawawiyya/sharh-tariq'),
         ('muwatta/index.html', '/muwatta/', 'muwatta'),
+        ('adab/index.html', '/adab/', 'adab'),
     ]),
     ('الفقه المالكي', [
         ('fiqh-maliki/index.html', '/fiqh-maliki/', None),

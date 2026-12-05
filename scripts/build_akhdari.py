@@ -104,10 +104,14 @@ CSS = """
 """
 
 
-def lesson_page(d, prev, nxt):
+def lesson_page(d, prev, nxt, audio=False):
     prev_html = f'<a href="{prev["num"]}.html">← السابق</a>' if prev else '<a class="disabled">← السابق</a>'
     next_html = f'<a href="{nxt["num"]}.html">التالي →</a>' if nxt else '<a class="disabled">التالي →</a>'
     matn = '\n'.join(f'<p>{H.escape(strip_tashkeel(p))}</p>' for p in d['body'])
+    audio_html = ('      <div class="audio">\n'
+                  '        <div class="alabel">🎧 تلاوة المتن</div>\n'
+                  '        <audio controls preload="none" src="/akhdari/audio/akhdari.mp3"></audio>\n'
+                  '      </div>\n') if audio else ''
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
   <head>
@@ -130,7 +134,7 @@ def lesson_page(d, prev, nxt):
         <h1>{H.escape(d["title"])}</h1>
         <p class="sub">{SHEIKH}</p>
       </header>
-      <div class="vnav">{prev_html}<a href="/akhdari/">↑ مختصر الأخضري</a>{next_html}</div>
+{audio_html}      <div class="vnav">{prev_html}<a href="/akhdari/">↑ مختصر الأخضري</a>{next_html}</div>
       <article>
         <div class="matn">{matn}</div>
       </article>
@@ -187,6 +191,6 @@ for _f in _glob.glob(str(OUT / '[0-9]*.html')):
 for i, d in enumerate(lessons):
     prev = lessons[i - 1] if i > 0 else None
     nxt = lessons[i + 1] if i < len(lessons) - 1 else None
-    (OUT / f'{d["num"]}.html').write_text(lesson_page(d, prev, nxt), encoding='utf-8')
+    (OUT / f'{d["num"]}.html').write_text(lesson_page(d, prev, nxt, audio=(d['num'] == 1)), encoding='utf-8')
 (OUT / 'index.html').write_text(category_page(lessons), encoding='utf-8')
 print(f'{len(lessons)} leçons écrites dans {OUT}')

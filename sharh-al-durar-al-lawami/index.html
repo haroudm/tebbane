@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>شرح الدرر اللوامع في أصل مقرأ الإمام نافع — الإمام ابن بَرِّي</title>
+    <title>شرح متن الدرر اللوامع</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -19,48 +19,50 @@
       .basmala { font-size:1.25rem; font-weight:600; color:var(--green); }
       h1 { margin:.6rem 0 0; font-size:clamp(1.3rem,4vw,1.8rem); font-weight:700; color:var(--green-dark); line-height:1.9; }
       .sub { margin-top:.4rem; color:#7a6f58; font-size:1rem; }
-      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; }
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid var(--border); border-radius:10px; background:var(--card); }
       .vnav a { font-family:inherit; font-size:1rem; padding:.3rem .9rem; text-decoration:none; background:var(--green); color:#fff; border-radius:8px; }
       .vnav a.disabled { opacity:.4; pointer-events:none; }
-      article { font-size:1.08rem; text-align:justify; }
-      .matn { margin:1rem 0; padding:1.2rem 1.2rem; background:#eef3fd; border:1px solid #c6d5f0; border-radius:10px; font-weight:600; color:#1d4ed8; font-size:1.3rem; text-align:center; line-height:2.1; }
-      .sharh { color:#44403c; }
-      .sharh p { margin:.6rem 0; }
-      .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold); }
-      .topics { display:grid; grid-template-columns:1fr; gap:.5rem; }
+      article { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.4rem 1.3rem; font-size:1.08rem; text-align:justify; }
+      .matn { margin:0 0 1.2rem; padding:1.1rem 1.1rem; background:#eef3fd; border:1px solid #c6d5f0; border-radius:10px; }
+      .matn .verse { font-weight:600; color:#1d4ed8; font-size:1.28rem; text-align:center; line-height:2.1; margin:.15rem 0; }
+      .matn .vnum { color:var(--gold); font-weight:700; margin-inline-end:.4rem; font-size:1rem; }
+      .sharh p { margin:.6rem 0; color:#44403c; }
+      .sharh ul { margin:.5rem 0 .8rem; padding-inline-start:1.4rem; color:#44403c; }
+      .sharh li { margin:.25rem 0; }
+      .sharh strong { color:#14532d; font-weight:700; }
+      .sharh .sec { color:var(--green-dark); font-weight:700; margin:1rem 0 .4rem; }
+      .sharh .q { color:#166534; font-weight:600; }
+      .sharh .r { color:#b91c1c; font-weight:600; }
+      .sharh .note { color:#14532d; }
+      .topics { display:grid; gap:.5rem; }
       .card { display:flex; gap:.7rem; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.6rem .9rem; text-decoration:none; color:var(--ink); }
       .card:hover { transform:translateY(-2px); border-color:var(--gold); }
-      .dot { flex:0 0 auto; width:1.8rem; height:1.8rem; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--green); color:#fff; font-size:.75rem; }
+      .dot { flex:0 0 auto; width:1.9rem; height:1.9rem; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--green); color:#fff; font-size:.8rem; }
       .card .label { font-weight:600; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
-</style>
-  <link rel="icon" href="/favicon.png" type="image/png">
-  </head>
+
+    </style>
+  <link rel="icon" href="/favicon.png" type="image/png"></head>
   <body>
     <div class="frame">
       <nav class="top"><a href="/">→ الرئيسية</a></nav>
-      <header>
-        <img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
+      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
-        <h1>شرح الدرر اللوامع في أصل مقرأ الإمام نافع</h1>
-        <p class="sub">المجلس (٩) — أحكام الهمز — الإمام ابن بَرِّي</p>
+        <h1>شرح متن الدرر اللوامع</h1>
+        <p class="sub">الإمام أبو الحسن علي بن محمد الرباطي (ابن بَرِّي) — ١٠ دروس</p>
       </header>
-      <div class="section-title">أحكام الهمز (3)</div>
-<div class="topics">
-<a class="card" href="1.html"><span class="dot">١</span><span class="label">الْقَوْلُ فِي التَّحْقِيقِ وَالتَّسْهِيلِ • لِلْهَمْزِ وَالْإِسْقَاطِ وَالتَّبْدِيلِ</span></a>
-<a class="card" href="2.html"><span class="dot">٢</span><span class="label">وَالْهَمْزُ فِي النُّطْقِ بِهِ تَكَلُّفُ • فَسَهِّلُوهُ تَارَةً وَحَذْفُوا</span></a>
-<a class="card" href="3.html"><span class="dot">٣</span><span class="label">وَأَبْدَلُوهُ حَرْفَ مَدٍّ مَحْضَا • وَتَقْلُبُوهُ لِلسُّكُونِ رَفْضَا</span></a>
-</div>
-<div class="section-title">أحكام الهمز المزدوج (3)</div>
-<div class="topics">
-<a class="card" href="4.html"><span class="dot">٤</span><span class="label">فَنَافِعٌ سَهَّلَ أُخْرَى الْهَمْزَتَيْنِ • بِحِكْمَةٍ فَهِيَ بِذَاكَ بَيْنَ بَيْنَ</span></a>
-<a class="card" href="5.html"><span class="dot">٥</span><span class="label">لَكِنَّ فِي الْمَفْتُوحَتَيْنِ أُبْدِلَتْ • عَنْ أَهْلِ مِصْرَ أَلِفًا وَمُكِّنَتْ</span></a>
-<a class="card" href="6.html"><span class="dot">٦</span><span class="label">وَمَدَّ قَالُوْنَ لِنَا تَسْهَلَا • وَالْخُلْفُ فِي أُشْهِدُوا لِيَفْصِلَا</span></a>
-</div>
-<div class="section-title">الحكم عند التقاء ثلاث همزات (1)</div>
-<div class="topics">
-<a class="card" href="7.html"><span class="dot">٧</span><span class="label">وَحَيْثُ تَلْتَقِي ثَلَاثُ هَمَزَاتٍ • وَفِي أَئِمَّةٍ لِنَقْلِ الحَرَكَةِ</span></a>
-</div>
+      <div class="topics">
+<a class="card" href="1.html"><span class="dot">١</span><span class="label">افتتاح النظم — البسملة والحمدلة</span></a>
+<a class="card" href="2.html"><span class="dot">٢</span><span class="label">الصلاة على النبي وآله وصحبه</span></a>
+<a class="card" href="3.html"><span class="dot">٣</span><span class="label">فضل علم القرآن وحملته</span></a>
+<a class="card" href="4.html"><span class="dot">٤</span><span class="label">الإمام نافع وسبب اختيار مقرئه</span></a>
+<a class="card" href="5.html"><span class="dot">٥</span><span class="label">منهج النظم وأقسامه وتسميته</span></a>
+<a class="card" href="6.html"><span class="dot">٦</span><span class="label">راويا نافع — ترجمة ورش</span></a>
+<a class="card" href="7.html"><span class="dot">٧</span><span class="label">ترجمة قالون وسلسلة الإسناد</span></a>
+<a class="card" href="8.html"><span class="dot">٨</span><span class="label">اصطلاح الناظم وطريق الداني</span></a>
+<a class="card" href="9.html"><span class="dot">٩</span><span class="label">مقدمات علم القراءات</span></a>
+<a class="card" href="10.html"><span class="dot">١٠</span><span class="label">باب الاستعاذة</span></a>
+      </div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
     </div>
   </body>

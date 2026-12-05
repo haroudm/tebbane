@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>وَحَيْثُ تَلْتَقِي ثَلَاثُ هَمَزَاتٍ • وَفِي أَئِم — شرح الدرر اللوامع في أصل مقرأ الإمام نافع — الإمام ابن بَرِّي</title>
+    <title>ترجمة قالون وسلسلة الإسناد — شرح متن الدرر اللوامع</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -19,50 +19,53 @@
       .basmala { font-size:1.25rem; font-weight:600; color:var(--green); }
       h1 { margin:.6rem 0 0; font-size:clamp(1.3rem,4vw,1.8rem); font-weight:700; color:var(--green-dark); line-height:1.9; }
       .sub { margin-top:.4rem; color:#7a6f58; font-size:1rem; }
-      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; }
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid var(--border); border-radius:10px; background:var(--card); }
       .vnav a { font-family:inherit; font-size:1rem; padding:.3rem .9rem; text-decoration:none; background:var(--green); color:#fff; border-radius:8px; }
       .vnav a.disabled { opacity:.4; pointer-events:none; }
-      article { font-size:1.08rem; text-align:justify; }
-      .matn { margin:1rem 0; padding:1.2rem 1.2rem; background:#eef3fd; border:1px solid #c6d5f0; border-radius:10px; font-weight:600; color:#1d4ed8; font-size:1.3rem; text-align:center; line-height:2.1; }
-      .sharh { color:#44403c; }
-      .sharh p { margin:.6rem 0; }
-      .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold); }
-      .topics { display:grid; grid-template-columns:1fr; gap:.5rem; }
+      article { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.4rem 1.3rem; font-size:1.08rem; text-align:justify; }
+      .matn { margin:0 0 1.2rem; padding:1.1rem 1.1rem; background:#eef3fd; border:1px solid #c6d5f0; border-radius:10px; }
+      .matn .verse { font-weight:600; color:#1d4ed8; font-size:1.28rem; text-align:center; line-height:2.1; margin:.15rem 0; }
+      .matn .vnum { color:var(--gold); font-weight:700; margin-inline-end:.4rem; font-size:1rem; }
+      .sharh p { margin:.6rem 0; color:#44403c; }
+      .sharh ul { margin:.5rem 0 .8rem; padding-inline-start:1.4rem; color:#44403c; }
+      .sharh li { margin:.25rem 0; }
+      .sharh strong { color:#14532d; font-weight:700; }
+      .sharh .sec { color:var(--green-dark); font-weight:700; margin:1rem 0 .4rem; }
+      .sharh .q { color:#166534; font-weight:600; }
+      .sharh .r { color:#b91c1c; font-weight:600; }
+      .sharh .note { color:#14532d; }
+      .topics { display:grid; gap:.5rem; }
       .card { display:flex; gap:.7rem; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.6rem .9rem; text-decoration:none; color:var(--ink); }
       .card:hover { transform:translateY(-2px); border-color:var(--gold); }
-      .dot { flex:0 0 auto; width:1.8rem; height:1.8rem; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--green); color:#fff; font-size:.75rem; }
+      .dot { flex:0 0 auto; width:1.9rem; height:1.9rem; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--green); color:#fff; font-size:.8rem; }
       .card .label { font-weight:600; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
-</style>
-  <link rel="icon" href="/favicon.png" type="image/png">
-  </head>
+
+    </style>
+  <link rel="icon" href="/favicon.png" type="image/png"></head>
   <body>
     <div class="frame">
-      <nav class="top">
-        <a href="/">→ الرئيسية</a>
-        <a href="/sharh-al-durar-al-lawami/">↑ شرح الدرر اللوامع</a>
-      </nav>
-      <header>
-        <img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
+      <nav class="top"><a href="/">→ الرئيسية</a><a href="/sharh-al-durar-al-lawami/">↑ شرح متن الدرر اللوامع</a></nav>
+      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
-        <h1>وَحَيْثُ تَلْتَقِي ثَلَاثُ هَمَزَاتٍ • وَفِي أَئِمَّةٍ لِنَقْلِ الحَرَكَةِ</h1>
-        <p class="sub">الحكم عند التقاء ثلاث همزات — الإمام ابن بَرِّي</p>
+        <h1>ترجمة قالون وسلسلة الإسناد</h1>
+        <p class="sub">شرح متن الدرر اللوامع — الإمام أبو الحسن علي بن محمد الرباطي (ابن بَرِّي)</p>
       </header>
-      <div class="vnav"><a href="6.html">← السابق</a><a href="/sharh-al-durar-al-lawami/">↑ الفهرس</a><a class="disabled">التالي →</a></div>
+      <div class="vnav"><a href="6.html">← السابق</a><a href="/sharh-al-durar-al-lawami/">↑ الفهرس</a><a href="8.html">التالي →</a></div>
       <article>
-        <div class="matn">وحيث تلتقي ثلاث همزات • وفي أئمة لنقل الحركة</div>
-        <div class="sharh"><p>(وَحَيْثُ تَلْتَقِي ثَلَاثُ) أي ثلاث همزات، فإنه يترك إدخال الألف؛ لأن إدخال الألف يزيد الثقل ثقلا)، (وَحَيْثُ تَلْتَقِي ثَلَاثُ هَمَزَاتٍ)، تَرَكَهُ الإمام قالون رَحِمَهُ اللَّهُ، وهذا في المواضع الأربعة التي ذكرناها: ﴿آمَنتُمْ﴾ - ثلاث -، ﴿وَآيَاتُنَا﴾، قد تقول: توجد فقط همزتان، لا، هي الثلاثة؛ لأن أصل آمن أَأْمَن، كما في آدم أَأْدَم، فأصل ﴿آمَنتُمْ﴾، قبل دخول همزة الاستفهام أصلها: أَأْمَنتُم، فهي ثلاث: الهمزة الأولى هي همزة الاستفهام، الهمزة الثانية همزة القطع، والهمزة الثالثة هي أصل في الكلمة، ﴿وَآيَاتُنَا﴾ نفس الشيء (آلهة) أصلها: (أَأْلِهَة)، أصلها:</p>
-<p>أَأْلِهَة، تكون توالت ثلاث همزات، ولذلك لم يأت الإمام قالون رَحِمَهُ اللَّهُ تعالى فيها بألف الإدخال، لأن الألف ستزيد الثقل ثقلا.</p>
-<p>[ التعليل في لفظة ﴿ أَئِمَّةً ﴾ ] وكذلك في الموضع الآخر: ﴿ أَئِمَّةً ﴾، وإن علله بتعليل آخر، لكن نفس الشيء: فيه ما فيه من الثقل، ﴿ أَئِمَّةً ﴾، قالوا: أصلها: (أَأْمِمَة)، ثم نقلت حركة الميم إلى الساكن قبلها، وبقيت ساكنة فأدغمت فيما بعدها، أصلها: (أَأْمِمَة) الميم المكسورة انتقلت حركتها إلى الهمزة فصارت (أَإِ)، وبقيت الميم ساكنة فأدغمت الميم الساكنة في الميم التي تليها، فصارت (أَئِمَّة).</p>
-<p>هذه ﴿ أَئِمَّةً ﴾ كذلك، لم يدخل الإمام قالون رَحِمَهُ اللَّهُ تعالى عليها ألف الإدخال، لما في ذلك من الثقل، وذكروا وجوهًا في التعليل، ومن ذلك ما ذكره الإمام أي لنقل الحركة، وقيل لعلل أخرى، والوجه المقروء به للنافع في ﴿ أَئِمَّةً ﴾ هو التسهيل ﴿ أَيِئْمَّةً ﴾، هذا هو الوجه المقروء به للنافع من طريق &quot;الدرر اللوامع&quot;، ومن طريق &quot;التيسير&quot; لأبي عمر، و&quot;الحرز&quot; وغير ذلك من كتبه.</p>
-<p>أما إبدال الهمزة ياء خالصة فقد روي من طريق &quot;طيبة النشر&quot; للإمام ابن الجزري رَحِمَهُ اللَّهُ تعالى رحمة واسعة لكن للمغاربة خصائصهم التي بها يقرأون ويقرئون، ومعروف الخلاف بين المدرستين، بين المدرسة المشرقية والمدرسة المغربية، صحيح الإمام ابن الجزري رَحِمَهُ اللَّهُ انتهت إليه رئاسة الإقراء، لكنه ليس معصومًا، فهناك بعض الاختيارات ناقشه فيها غيره من أئمة القراءة.</p>
-<p>فلفظة ﴿ أَئِمَّةً ﴾ كان القياس فيها أن تبدل ياءً، وهذا طريق مروي عن الإمام نافع رَحِمَهُ اللَّهُ تعالى، جاءت به &quot;الطيبة&quot;، لكنه ليس من طريق &quot;الدرر اللوامع&quot; و&quot;التيسير&quot; لأبي عمر الداني و&quot;الشاطبية&quot; وما إلى ذلك، وهذه فيها إشارة إلى أن الطرق قد تختلف، وأنها موزعة مفرقة في تصانيف وتفاريق المؤلفات في علم القراءات، ولا يصح الإنكار في مثل هذا، بعض المشتغلين بالقراءات قد يتعصبون لمدرسة على حساب مدرسة أخرى، يقول لك: هذا غلطه ابن الجزري في &quot;النشر&quot;، أو اختار غيره، صحيح هو اختيار، وكثير من المسائل يدخلها الاجتهاد، ومتى ما صح النقل وثبت الطريق، فليس طريقٌ أولى بالأخذ من طريق آخر، فالإمام ابن الجزري له جلالته ومكانته العظيمة، وانتهت إليه رئاسة الإقراء، وكان شيخ القراء بلا نزاع في زمانه رَحِمَهُ اللهُ تعالى على ما ذاع واشتهر، لكن هذا لا يلغي المدارس الأخرى.</p>
-<p>المدرسة المغربية لها مؤلفاتها ومصنفاتها ومراجعها المعتمدة كذلك، ولها أسانيدها ووجوهها، إلى عهد قريب كان بعض المشتغلين بالقراءات ينكر &quot;العشر النافية&quot;، ويقول لك: لا وجود لها أصلاً، ويراها ادعاءً لا، شيء بالأسانيد مروية، بما يشبه التواتر، أخذها عدد كبير من القراء عن أشياخهم، وهكذا تسلسلت هذه الكثرة، فالمدار على صحة الأسانيد وصحة هذه الروايات، وكونها موافقة لشرط القرآنية. فهنا في هذا المثال المقروء به للنافع -وهو المعتمد- هو بالتسهيل، النطق بالهمزة مسهلة بين بين، ويوجد وجه بإبدالها ياءً من طريق الطَّيِّبَةِ كما ذكرنا.</p>
-<p>قال [السائل] هنا: لماذا لم يذكر الناظم الطويل في البدل؟ ذكر التوسط، والطويل ثابت ومعتمد، تكلمنا عنه، الطول ثابت وله قوته، بل هو الذي صدر به الشاطبي رَحِمَهُ اللهُ تعالى، لكن ابن بري كأنه كان معنيًا ببيان التوسط وأنه ثابت للإمام ورش، ورش توسط ثابت، لكنه لم ينف الطول، الطول مقروء به (قد يروى لورش مطولا) -قال الشاطبي- وبدأ به، ذكر القصر والطول.</p>
-<p>وبعد همزِ ثابتٍ أو مغيّر  فقصرُ وقد يروى لورش مطولا قل [السائل] عند الوصل في قوله: ﴿ إيتِ ﴾ ليس فيها البدل، وجهًا واحدًا عندنا، لكن هو لماذا قال لك: &quot;ايت&quot; في النظم، لأن الوهم يحصل عند الابتداء بها، فأنت حين تبتدئ بها تبدأ بهمزة القطع، وظاهره أنه مد بدل، فقال لك: هذا من الوجوه المستثناة لورش، وأما إذا وصلت فلا همزة، فليس فيه مد البدل، لكن هو ذكر لك وجه الهمز لأنه الذي يتوهم من خلاله أو معه وجود مد البدل، والحال أنه من الصور المستثناة.</p>
-<p>والحمد لله رب العالمين.</p></div>
+<div class="matn">
+<div class="verse"><span class="vnum">٢٣</span>والعالم الصدر المعلم العلم • عيسى بن مينا وهو قالون الأصم</div>
+<div class="verse"><span class="vnum">٢٤</span>أثبت من قرأ بالمدينة • ودان بالتقوى فزان دينه</div>
+</div>
+        <div class="sharh">
+<p><strong>هذه صفة الراوي الثاني</strong></p>
+<p><strong>ترجمة قالون:</strong> هو العَالِمُ الصدر المقدم على غيره المُعَلِّمُ للقرآن والعربية العِلْمُ الشهير اسمه عِيسَى وهو ابْنُ مِينَا (اسم أبيه) وجده وَرْدَانُ بن عيسى بن عبد الصمد بن عمر بن عبد الله المدني مولى الزُّهْرِيّين وقيل مولى الأنصار وكنيته أبو موسى قرأ على نافع سنة خمسين ومئة واختص به كثيرا ويقال إنه كان رَبِيبَهُ وَلَقَبُهُ قالون قيل إن شيخه نافع هو الذي لَقَبَهُ لجودة قراءته فقالون بُلُغَةِ الروم جيد وقيل لقبه به إمام مالك</p>
+<p>وقيل إن عبد الله بن عمر رضي الله عنهما كانت له جارية رومية تقول له أنت قالون أي رجل صالح وكانت مدة قراءته على نافع خمسين سنة قال بعضهم قيل لقا لون كم قرأت على نافع قال ما لا أُحْصِيهِ كثرة غير أني جَالسته بعد الفراغ عشرين سنة وقال لي كم تقرأ علي اجلس إلى أسطوانة حتى أرسل لك من يقرأ عليك وكان قارئ المدينة وَنَحْوِيَّهَا أصسم لا يسمع البوق فإذا قرئ عليه القرآن سمعه وقيل أصسم مطلقا ولكن كان يفهم خطأ القارين وللحنهم يتحرك الشفة وقيل أصابه الصمم في آخر عمره بعد أن أخذت القراءة عنه وقيل كان ثقيل السمع ولد سنة عشرين ومئة وتوفي سنه عشرين ومئتين وهو زائد على غيره ممن قرأ على نافع في التثبت والتحقيق دَانَ بِالتَّقْوَى إعتادها وأخذ بها فَزَانَ دِينُهُ وحسُن إسلامه.</p>
+<p>لقد أخذ ورش وقالون عن نافع مشافهة وقرأ نافع على سبعين من التابعين مثل أبي جعفر يزيد بن القعقاع وأبو داوود عبد الرحمان بن هرمز الأعرج وأبو رَوح يزيد بن رُؤمان وأخذ هؤلاء عن ثلاثة من الصحابة أبو هريرة وبن عباس وعبد الله بن عياش بن أبي ربيعة وقرأ هؤلاء على أُبَيّ بن كعب وقرأ أَبَيّ على رسول الله صلى الله عليه وسلم وأخذ رسول الله صلى الله عليه وسلم عن جبريل عن رب العالمين جل جلاله.</p>
+<p class="note"><strong>كان الأولى للناظم أن يقدم قالونا على ورش كما فعل الداني في التيسير وتبعه الشاطبي وغيره.</strong></p>
+        </div>
       </article>
-      <div class="vnav" style="position:static;"><a href="6.html">← السابق</a><a href="/sharh-al-durar-al-lawami/">↑ الفهرس</a><a class="disabled">التالي →</a></div>
+      <div class="vnav" style="position:static;"><a href="6.html">← السابق</a><a href="/sharh-al-durar-al-lawami/">↑ الفهرس</a><a href="8.html">التالي →</a></div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
     </div>
   </body>

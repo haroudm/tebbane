@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>وَأَبْدَلُوهُ حَرْفَ مَدٍّ مَحْضَا • وَتَقْلُبُوهُ — شرح الدرر اللوامع في أصل مقرأ الإمام نافع — الإمام ابن بَرِّي</title>
+    <title>فضل علم القرآن وحملته — شرح متن الدرر اللوامع</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -19,41 +19,70 @@
       .basmala { font-size:1.25rem; font-weight:600; color:var(--green); }
       h1 { margin:.6rem 0 0; font-size:clamp(1.3rem,4vw,1.8rem); font-weight:700; color:var(--green-dark); line-height:1.9; }
       .sub { margin-top:.4rem; color:#7a6f58; font-size:1rem; }
-      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; }
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid var(--border); border-radius:10px; background:var(--card); }
       .vnav a { font-family:inherit; font-size:1rem; padding:.3rem .9rem; text-decoration:none; background:var(--green); color:#fff; border-radius:8px; }
       .vnav a.disabled { opacity:.4; pointer-events:none; }
-      article { font-size:1.08rem; text-align:justify; }
-      .matn { margin:1rem 0; padding:1.2rem 1.2rem; background:#eef3fd; border:1px solid #c6d5f0; border-radius:10px; font-weight:600; color:#1d4ed8; font-size:1.3rem; text-align:center; line-height:2.1; }
-      .sharh { color:#44403c; }
-      .sharh p { margin:.6rem 0; }
-      .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold); }
-      .topics { display:grid; grid-template-columns:1fr; gap:.5rem; }
+      article { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.4rem 1.3rem; font-size:1.08rem; text-align:justify; }
+      .matn { margin:0 0 1.2rem; padding:1.1rem 1.1rem; background:#eef3fd; border:1px solid #c6d5f0; border-radius:10px; }
+      .matn .verse { font-weight:600; color:#1d4ed8; font-size:1.28rem; text-align:center; line-height:2.1; margin:.15rem 0; }
+      .matn .vnum { color:var(--gold); font-weight:700; margin-inline-end:.4rem; font-size:1rem; }
+      .sharh p { margin:.6rem 0; color:#44403c; }
+      .sharh ul { margin:.5rem 0 .8rem; padding-inline-start:1.4rem; color:#44403c; }
+      .sharh li { margin:.25rem 0; }
+      .sharh strong { color:#14532d; font-weight:700; }
+      .sharh .sec { color:var(--green-dark); font-weight:700; margin:1rem 0 .4rem; }
+      .sharh .q { color:#166534; font-weight:600; }
+      .sharh .r { color:#b91c1c; font-weight:600; }
+      .sharh .note { color:#14532d; }
+      .topics { display:grid; gap:.5rem; }
       .card { display:flex; gap:.7rem; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.6rem .9rem; text-decoration:none; color:var(--ink); }
       .card:hover { transform:translateY(-2px); border-color:var(--gold); }
-      .dot { flex:0 0 auto; width:1.8rem; height:1.8rem; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--green); color:#fff; font-size:.75rem; }
+      .dot { flex:0 0 auto; width:1.9rem; height:1.9rem; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--green); color:#fff; font-size:.8rem; }
       .card .label { font-weight:600; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
-</style>
-  <link rel="icon" href="/favicon.png" type="image/png">
-  </head>
+
+    </style>
+  <link rel="icon" href="/favicon.png" type="image/png"></head>
   <body>
     <div class="frame">
-      <nav class="top">
-        <a href="/">→ الرئيسية</a>
-        <a href="/sharh-al-durar-al-lawami/">↑ شرح الدرر اللوامع</a>
-      </nav>
-      <header>
-        <img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
+      <nav class="top"><a href="/">→ الرئيسية</a><a href="/sharh-al-durar-al-lawami/">↑ شرح متن الدرر اللوامع</a></nav>
+      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
-        <h1>وَأَبْدَلُوهُ حَرْفَ مَدٍّ مَحْضَا • وَتَقْلُبُوهُ لِلسُّكُونِ رَفْضَا</h1>
-        <p class="sub">أحكام الهمز — الإمام ابن بَرِّي</p>
+        <h1>فضل علم القرآن وحملته</h1>
+        <p class="sub">شرح متن الدرر اللوامع — الإمام أبو الحسن علي بن محمد الرباطي (ابن بَرِّي)</p>
       </header>
       <div class="vnav"><a href="2.html">← السابق</a><a href="/sharh-al-durar-al-lawami/">↑ الفهرس</a><a href="4.html">التالي →</a></div>
       <article>
-        <div class="matn">وأبدلوه حرف مد محضا • وتقلبوه للسكون رفضا</div>
-        <div class="sharh"><p>(وَأَبْدَلُوهُ حَرْفَ مَدٍّ مَحْضَا)، كما مر معنا ﴿ آمَنَ ﴾ ﴿ وَآتَيْنَاهُم ﴾ أصلها (أَأْمَنْتَهُم)، هنا أبدلت الهمزة ألفا، أو ﴿ يُؤْمِنُ ﴾ أبدلت الهمزة واوا، أو ﴿ بِئْسَ ﴾ أبدلت الهمزة ياء.</p>
-<p>(وَتَقْلُبُوهُ لِلسُّكُونِ رَفْضَا) نقلوا ذلك الهمز رفضا له، ﴿ مِنْ أُوْلَائِكَ ﴾ نقلوا حركته إلى الساكن قبله رفضا له، رفضوا الهمز وحذفوه، ونقلوا حركته إلى الساكن قبله، ﴿ وَلَلْآخِرَةُ ﴾ أصلها &quot;وَلَأْخِرَةُ&quot; حذفوا الهمزة ونقلوا حركتها إلى الساكن قبلها رفضا لها، هذا من تصرفاتهم.</p>
-<p>وقلت لكم القراءات جارية على سَنَنِ العرب في الكلام، هذه كلها لغات عند العرب وتصرفات منهم، وجاءت القراءات وفق هذا السَّنَنِ، لكن لما كانت بعض الأوجه لا سبيل إلى ضبطها إلا الرواية، كان علم القراءات هو الذي حفظ لنا كثيرا من تلك الأوجه، إذ الكتابة والحفظ لا يكفيان في تأدية الوجوه الممكنة، فكان علم القراءات مما حُفظت به تلك اللغات الكثيرة، وبعض الأوجه بقيت مروية في شعر العرب.</p></div>
+<div class="matn">
+<div class="verse"><span class="vnum">٦</span>وبعد فاعلم أن علم القرآن • أجمل ما به تحلى الإنسان</div>
+<div class="verse"><span class="vnum">٧</span>وخير ما علمه، وعلمه • واستعمل الفكر له، وفهمه</div>
+<div class="verse"><span class="vnum">٨</span>وجاء في الحديث أن المهرة • في علمه مع الكرام البررة</div>
+<div class="verse"><span class="vnum">٩</span>وجاء عن نبينا الأواه • حملة القرآن أهل الله</div>
+<div class="verse"><span class="vnum">١٠</span>لأنه، كلامه المرفع • وجاء فيه شافع مشفع</div>
+<div class="verse"><span class="vnum">١١</span>وقد أتت في فضله آثار • ليست تفي بحملها أسفار</div>
+</div>
+        <div class="sharh">
+<p><strong>بَعْدُ:</strong> تستعمل ظرف زمان وقد تستعمل ظرف مكان مبنيه على الضم على نية معنى المضاف إليه يأتي بها للإنتقال من أسلوب لآخر أي من البسملة وما بعدها إلى ما بعد كلمة ( بعدُ ) والواو فيها قائمة مقام مهما يكن من شيء والسُّنَّةُ أما بعد.</p>
+<p><strong>فَاعْلَمْ أَنَّ عِلْمَ الْقُرْآن:</strong> أي إجزم أن كل علم متعلق بالقرآن.</p>
+<p><strong>أَجْمَلُ مَا بِه تَحَلَّى الإِنْسَان:</strong> أي أحسن ما اتصف به الإنسان والقرآن يطلق على اللفظ المقروء المُتَعَبَّد بتلاوته وهو الأكثر ويطلق على كلامه تعالى في كتابه المنزل على محمد وكلام الله صفة من صفاته.</p>
+<p><strong>وَخَيْرُ مَا عَلَّمَهُ وَعَلَمَهُ:</strong> معطوف على أجمل.</p>
+<p><strong>وَاسْتَعْمَلَ الْفِكْرَ لَهُ وَفَهْمَهُ:</strong> الفكر هنا التأمل وله بمعنى فيه والمقصود أن علم القرآن خير وأفضل ما اتصف الإنسان بعلمه وتعليمه وخيرُ ما أَعْمَلَ الفِكْرَ والتأمل فيه ففهمه وشرف كل علم بشرف متعلقّه ومتعلق هذا العلم هوالقرآن ولا يخفى شرفه.</p>
+<p>قال النبي صلى الله عليه وسلم {الماهر بالقرآن مع السفرة الكرام البرره} .</p>
+<p>الْمَهَرَةُ: جمع ماهر من المهارة وهي الحِذْقُ في الشيء ويقال مَهَرَ الشيء وفيه وبه.</p>
+<p>الْكِرَامُ: جمع كريم بمعنى مكرم.</p>
+<p>الْبَرَرَةُ: الأتقياء.</p>
+<p>السفرة: في قوله تعالى {بأيدي سفرة} اختلف في معناه فقيل الكتبة من الملائكة ينسخون الكتب من اللوح جمع سافر أي كاتب وقيل أصحاب محمد صلى الله عليه وسلم وقيل الرسل من الملائكة (جمع سافر: بمعنى سفير أي رسول وواسط).</p>
+<p>مع الكرام: أي مستقرون مع الكرام والتقدير جاء في الحديث {استقرار المهرة في علم القرآن مع الكرام البرره} .</p>
+<p class="note">ذكر هنا فضل حملة القرآن ثم فضل القرآن.</p>
+<p>الْأَوَّْاهِ: كثير التأوه من شدة الخوف والتأوه قول آه ونحوه مما يقوله الحزين ونبينا صلى الله عليه وسلم أخوف خلق الله من الله فلذا وصفه بالأواه.</p>
+<p>الْحَمَلَةُ: الحافظون له العاملون بما فيه قال صلى الله عليه وسلم {إن الله أهلين من الناس قيل ومن هم يا رسول الله صلى الله عليه وسلم قال أهل القرآن هم أهل الله وخاصته} .</p>
+<p>لِأَنَّهُ كَلَامُهُ الْمُرْفَّعْ: أي المعظم المشرف على جميع الكلام فعظمهم الله بسببه وقربهم من رحمته حتى صاروا بمنزلة الأهل وإلا فالله تعالى منزه عن الأهل والصاحبة والولد.</p>
+<p>وَجَاءَ فِيهِ شَافِعٌ مُشَفَّعْ: مشفع أي مقبول الشفاعة فلا ترد بخلاف شفاعة غيره فإنها قد لا تقبل قال صلى الله عليه وسلم {القرآن شافع مشفع وماحل مصدق} وماحل من مَحَلَ به إذا سعى به إلى السلطان وبلغه أفعاله القبيحة.</p>
+<p>حَمَلَةُ الْقُرْآنِ أَهْلُ اللَّهِ: جملة مقصود لفظها.</p>
+<p>الآثَارُ: جمع أثر وهو في الاصطلاح المحدثين ما أضيف للنبي صلى الله عليه وسلم أو إلى من دونه قولا أو فعلا أو تقريرا أو صفة ويرادفه الخبر وكذا الحديث.</p>
+<p>تَفِي: من وَفَيْتُ بالشيء إذا قمتُ به.</p>
+<p>الأسْفَارُ: الكتب العظام واحدها سفر أي وردت في فضل القرآن أخبارلا تقوم بجمعها الكتب العظام لكثرتها وهذا على</p>
+        </div>
       </article>
       <div class="vnav" style="position:static;"><a href="2.html">← السابق</a><a href="/sharh-al-durar-al-lawami/">↑ الفهرس</a><a href="4.html">التالي →</a></div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>

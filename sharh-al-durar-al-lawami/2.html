@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>وَالْهَمْزُ فِي النُّطْقِ بِهِ تَكَلُّفُ • فَسَهِّ — شرح الدرر اللوامع في أصل مقرأ الإمام نافع — الإمام ابن بَرِّي</title>
+    <title>الصلاة على النبي وآله وصحبه — شرح متن الدرر اللوامع</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -19,40 +19,63 @@
       .basmala { font-size:1.25rem; font-weight:600; color:var(--green); }
       h1 { margin:.6rem 0 0; font-size:clamp(1.3rem,4vw,1.8rem); font-weight:700; color:var(--green-dark); line-height:1.9; }
       .sub { margin-top:.4rem; color:#7a6f58; font-size:1rem; }
-      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; }
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid var(--border); border-radius:10px; background:var(--card); }
       .vnav a { font-family:inherit; font-size:1rem; padding:.3rem .9rem; text-decoration:none; background:var(--green); color:#fff; border-radius:8px; }
       .vnav a.disabled { opacity:.4; pointer-events:none; }
-      article { font-size:1.08rem; text-align:justify; }
-      .matn { margin:1rem 0; padding:1.2rem 1.2rem; background:#eef3fd; border:1px solid #c6d5f0; border-radius:10px; font-weight:600; color:#1d4ed8; font-size:1.3rem; text-align:center; line-height:2.1; }
-      .sharh { color:#44403c; }
-      .sharh p { margin:.6rem 0; }
-      .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold); }
-      .topics { display:grid; grid-template-columns:1fr; gap:.5rem; }
+      article { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.4rem 1.3rem; font-size:1.08rem; text-align:justify; }
+      .matn { margin:0 0 1.2rem; padding:1.1rem 1.1rem; background:#eef3fd; border:1px solid #c6d5f0; border-radius:10px; }
+      .matn .verse { font-weight:600; color:#1d4ed8; font-size:1.28rem; text-align:center; line-height:2.1; margin:.15rem 0; }
+      .matn .vnum { color:var(--gold); font-weight:700; margin-inline-end:.4rem; font-size:1rem; }
+      .sharh p { margin:.6rem 0; color:#44403c; }
+      .sharh ul { margin:.5rem 0 .8rem; padding-inline-start:1.4rem; color:#44403c; }
+      .sharh li { margin:.25rem 0; }
+      .sharh strong { color:#14532d; font-weight:700; }
+      .sharh .sec { color:var(--green-dark); font-weight:700; margin:1rem 0 .4rem; }
+      .sharh .q { color:#166534; font-weight:600; }
+      .sharh .r { color:#b91c1c; font-weight:600; }
+      .sharh .note { color:#14532d; }
+      .topics { display:grid; gap:.5rem; }
       .card { display:flex; gap:.7rem; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.6rem .9rem; text-decoration:none; color:var(--ink); }
       .card:hover { transform:translateY(-2px); border-color:var(--gold); }
-      .dot { flex:0 0 auto; width:1.8rem; height:1.8rem; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--green); color:#fff; font-size:.75rem; }
+      .dot { flex:0 0 auto; width:1.9rem; height:1.9rem; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--green); color:#fff; font-size:.8rem; }
       .card .label { font-weight:600; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
-</style>
-  <link rel="icon" href="/favicon.png" type="image/png">
-  </head>
+
+    </style>
+  <link rel="icon" href="/favicon.png" type="image/png"></head>
   <body>
     <div class="frame">
-      <nav class="top">
-        <a href="/">→ الرئيسية</a>
-        <a href="/sharh-al-durar-al-lawami/">↑ شرح الدرر اللوامع</a>
-      </nav>
-      <header>
-        <img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
+      <nav class="top"><a href="/">→ الرئيسية</a><a href="/sharh-al-durar-al-lawami/">↑ شرح متن الدرر اللوامع</a></nav>
+      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
-        <h1>وَالْهَمْزُ فِي النُّطْقِ بِهِ تَكَلُّفُ • فَسَهِّلُوهُ تَارَةً وَحَذْفُوا</h1>
-        <p class="sub">أحكام الهمز — الإمام ابن بَرِّي</p>
+        <h1>الصلاة على النبي وآله وصحبه</h1>
+        <p class="sub">شرح متن الدرر اللوامع — الإمام أبو الحسن علي بن محمد الرباطي (ابن بَرِّي)</p>
       </header>
       <div class="vnav"><a href="1.html">← السابق</a><a href="/sharh-al-durar-al-lawami/">↑ الفهرس</a><a href="3.html">التالي →</a></div>
       <article>
-        <div class="matn">والهمز في النطق به تكلف • فسهلوه تارة وحذفوا</div>
-        <div class="sharh"><p>(وَالْهَمْزُ فِي النُّطْقِ بِهِ تَكَلُّفُ) عند نطق به تكلف، لثقله في نفسه، ولبعد مخرجه، فإن الناطق به كالمتهوع.</p>
-<p>(فَسَهِّلُوهُ تَارَةً وَحَذْفُوا) فتارة يسهلونه - كما سيأتي - يخففونه بأن ينطقوا بالهمز بين بين، بين الهمزة وبين الحرف المجانس للحركة، والمقصود بالحذف هنا هو الإسقاط، كما قالون &quot;جا أمرنا&quot; أن تحذف الهمزة.</p></div>
+<div class="matn">
+<div class="verse"><span class="vnum">٢</span>حمدا يدوم بدوام الأبد • ثم صلاته، على محمد</div>
+<div class="verse"><span class="vnum">٣</span>أكرم من بعث للأنام • وخير من قد قام بالمقام</div>
+<div class="verse"><span class="vnum">٤</span>جاء بختم الوحي والنبوة • لخير أمة من البرية</div>
+<div class="verse"><span class="vnum">٥</span>صلى عليه ربنا وسلما • وآله وصحبه تكرما</div>
+</div>
+        <div class="sharh">
+<p><strong>حَمْدًا:</strong> مصدر مؤكد للحمد لقوله الحمد لله مبين.</p>
+<p><strong>يَدُومُ:</strong> يبقى.</p>
+<p><strong>الأَبَدِ:</strong> الزمان المستقبل الذي لا نهاية له (والمقصود أحمده حمدا دائما لا انقطاع له).</p>
+<p><strong>ثُمَّ صَلَاتُهُ عَلَى مُحَمَّدِ:</strong> الضمير عائد على الله ومعنى صلاته تعالى عليه صلى الله عليه وسلم رحمته المقرونة بالتعظيم، ومحمد أشرف أسمائه صلى الله عليه وسلم والذي سماه به جده عبد المطلب بإلهام من الله رجاء أن يُحمد في السماء والأرض وقد حقق الله رجاءه.</p>
+<p><strong>أَكْرَمِ مَنْ بُعِثَ لِلْأَنَامِ:</strong> أي أشرف المرسلين {قال صلى الله عليه وسلم أنا سيد ولد آدم ولا فَخْرُ}.</p>
+<p><strong>وَخَيْرِ مَنْ قَدْ قَامَ بِالْمَقَامِ:</strong> أي أشرف كل من قدم في المقام مصليا وهو مقام سيدنا إبراهيم الخليل وهو الحجر الذي قام عليه لرفع بناء الكعبة أو لدعاء الناس إلى الحج (وقيل المراد بالمقام: الحرم كله).</p>
+<p><strong>وقوله أكرم:</strong> بالخفض على أنه نعت تابع لمحمد وبالرفع على القطع أي هو أكرم ويجوز نصبه على المدح (أي أمدح أكرم).</p>
+<p><strong>جَاءَ:</strong> أي محمد صلى الله عليه وسلم.</p>
+<p><strong>الخَتْم:</strong> مصدر ختم بمعنى الإتمام والفراغ كما تقول ختمت القرآن أي أتممته وبمعنى الطبع ختمت الكتاب بمعنى طبعته أي جعلت عليه الطابعة لئلا يفتح ويطلع على ما فيه.</p>
+<p><strong>الوَحْي:</strong> المراد به البعث والإرسال هنا.</p>
+<p><strong>النُّبُوءَة:</strong> على وزن فُعُوله بالهمز من النبأ وهو الخبر، وبترك الهمز مع تشديد الواو إما من النبأ فأبدلت همزتها واوا وأدغمت الواو في الواو أو من النُّبُوّة بفتح النون وهي الرفعة.</p>
+<p><strong>لِخَيْرِ أُمَّةٍ مِنَ الْبَرِيَّة:</strong> أي لأفضل جماعة من الخلق والبريئة بالهمز من برأ على وزن فُعيلة بمعنى مفعوله <strong>(وَبَرأَ خَلْقَ)</strong> وبترك الهمز مع تشديد الياء إما من برأ أيضا فأبدلت الهمزَة ياء وأدغمت الياء في الياء أو من بَرِيئُثُ القلم إذا سويته على صورة لم يكن عليها قبل. وخير أُمّة من البريئة هي أُمّة محمد صلى الله عليه وسلم قال تعالى <strong>{كُنْتُمْ خَيْرَ أُمَّةٍ أُخْرِجَتْ لِلنَّاسِ}</strong> والنبي صلى الله عليه وسلم مرسل لكافة الثَّقَلينْ وإنما خُصَّ لأمة هنا لأنها التي صَدَّقتهُ وظهرت عليها بركاته.</p>
+<p><strong>صَلَّى عَلَيْهِ رَبُّنَا وَسَلَّمَا:</strong> أي صلي يارب عليه وسلم</p>
+<p><strong>وَآلِهِ وَصَحْبِهِ:</strong> فيه الصلاة على أتباعه وعلى أهل بيته وصحابته وقد خصهم بالذكر وإن كانوا قد دخلوا في الآل لأنّ الآل أتباع كل نبي لمزيد الاهتمام.</p>
+<p><strong>تَكَرُّمَا:</strong> أي متفضلا عليهم بذلك.</p>
+        </div>
       </article>
       <div class="vnav" style="position:static;"><a href="1.html">← السابق</a><a href="/sharh-al-durar-al-lawami/">↑ الفهرس</a><a href="3.html">التالي →</a></div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>

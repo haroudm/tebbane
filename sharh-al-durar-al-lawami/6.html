@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>وَمَدَّ قَالُوْنَ لِنَا تَسْهَلَا • وَالْخُلْفُ فِ — شرح الدرر اللوامع في أصل مقرأ الإمام نافع — الإمام ابن بَرِّي</title>
+    <title>راويا نافع — ترجمة ورش — شرح متن الدرر اللوامع</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -19,42 +19,50 @@
       .basmala { font-size:1.25rem; font-weight:600; color:var(--green); }
       h1 { margin:.6rem 0 0; font-size:clamp(1.3rem,4vw,1.8rem); font-weight:700; color:var(--green-dark); line-height:1.9; }
       .sub { margin-top:.4rem; color:#7a6f58; font-size:1rem; }
-      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid #e5e0d4; border-radius:10px; background:#fff; }
+      .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid var(--border); border-radius:10px; background:var(--card); }
       .vnav a { font-family:inherit; font-size:1rem; padding:.3rem .9rem; text-decoration:none; background:var(--green); color:#fff; border-radius:8px; }
       .vnav a.disabled { opacity:.4; pointer-events:none; }
-      article { font-size:1.08rem; text-align:justify; }
-      .matn { margin:1rem 0; padding:1.2rem 1.2rem; background:#eef3fd; border:1px solid #c6d5f0; border-radius:10px; font-weight:600; color:#1d4ed8; font-size:1.3rem; text-align:center; line-height:2.1; }
-      .sharh { color:#44403c; }
-      .sharh p { margin:.6rem 0; }
-      .section-title { margin:1.6rem 0 .8rem; font-size:1.15rem; font-weight:600; color:var(--gold); }
-      .topics { display:grid; grid-template-columns:1fr; gap:.5rem; }
+      article { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.4rem 1.3rem; font-size:1.08rem; text-align:justify; }
+      .matn { margin:0 0 1.2rem; padding:1.1rem 1.1rem; background:#eef3fd; border:1px solid #c6d5f0; border-radius:10px; }
+      .matn .verse { font-weight:600; color:#1d4ed8; font-size:1.28rem; text-align:center; line-height:2.1; margin:.15rem 0; }
+      .matn .vnum { color:var(--gold); font-weight:700; margin-inline-end:.4rem; font-size:1rem; }
+      .sharh p { margin:.6rem 0; color:#44403c; }
+      .sharh ul { margin:.5rem 0 .8rem; padding-inline-start:1.4rem; color:#44403c; }
+      .sharh li { margin:.25rem 0; }
+      .sharh strong { color:#14532d; font-weight:700; }
+      .sharh .sec { color:var(--green-dark); font-weight:700; margin:1rem 0 .4rem; }
+      .sharh .q { color:#166534; font-weight:600; }
+      .sharh .r { color:#b91c1c; font-weight:600; }
+      .sharh .note { color:#14532d; }
+      .topics { display:grid; gap:.5rem; }
       .card { display:flex; gap:.7rem; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.6rem .9rem; text-decoration:none; color:var(--ink); }
       .card:hover { transform:translateY(-2px); border-color:var(--gold); }
-      .dot { flex:0 0 auto; width:1.8rem; height:1.8rem; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--green); color:#fff; font-size:.75rem; }
+      .dot { flex:0 0 auto; width:1.9rem; height:1.9rem; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--green); color:#fff; font-size:.8rem; }
       .card .label { font-weight:600; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
-</style>
-  <link rel="icon" href="/favicon.png" type="image/png">
-  </head>
+
+    </style>
+  <link rel="icon" href="/favicon.png" type="image/png"></head>
   <body>
     <div class="frame">
-      <nav class="top">
-        <a href="/">→ الرئيسية</a>
-        <a href="/sharh-al-durar-al-lawami/">↑ شرح الدرر اللوامع</a>
-      </nav>
-      <header>
-        <img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
+      <nav class="top"><a href="/">→ الرئيسية</a><a href="/sharh-al-durar-al-lawami/">↑ شرح متن الدرر اللوامع</a></nav>
+      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
-        <h1>وَمَدَّ قَالُوْنَ لِنَا تَسْهَلَا • وَالْخُلْفُ فِي أُشْهِدُوا لِيَفْصِلَا</h1>
-        <p class="sub">أحكام الهمز المزدوج — الإمام ابن بَرِّي</p>
+        <h1>راويا نافع — ترجمة ورش</h1>
+        <p class="sub">شرح متن الدرر اللوامع — الإمام أبو الحسن علي بن محمد الرباطي (ابن بَرِّي)</p>
       </header>
       <div class="vnav"><a href="5.html">← السابق</a><a href="/sharh-al-durar-al-lawami/">↑ الفهرس</a><a href="7.html">التالي →</a></div>
       <article>
-        <div class="matn">ومد قالون لنا تسهلا • والخلف في أشهدوا ليفصلا</div>
-        <div class="sharh"><p>(وَمَدَّ قَالُوْنَ لِنَا تَسْهَلَا) أَمَّا الْإِمَامُ قَالُونُ رَحِمَهُ اللَّهُ تَعَالَى فَيَنْفَرِدُ بِمَدِّ الْإِدْخَالِ (وَمَدَّ قَالُوْنَ لِنَا تَسْهَلَا) فَلَهُ مَعَ التَّسْهِيلِ وَجْهٌ آخَرُ وَهُوَ إِدْخَالُ الْمَدِّ بَيْنَ الْهَمْزَتَيْنِ، وَالْعِلَّةُ كَمَا ذَكَرَ لَكَ النَّاظِمُ رَحِمَهُ اللَّهُ تَعَالَى هُوَ الْفَصْلُ، قَالَ لَكَ: لِمَا كَانَ فِي الْهَمْزِ مَا فِيهِ مِنَ الثِّقَلِ، وَقَدِ اجْتَمَعَتْ هَمْزَتَانِ، أَرَادَ أَنْ يُخَفِّفَ ذَلِكَ الثِّقَلَ بِإِدْخَالِ مَدٍّ بَيْنَهُمَا، هَذَا تَعْلِيلٌ وَتَوْجِيهٌ، وَإِلَّا فَالْعُمْدَةُ فِي الْقِرَاءَةِ هُوَ الرِّوَايَةُ، لَكِنْ هَذَا كَالتَّوْجِيهِ، فَقَالُونُ رَحِمَهُ اللَّهُ تَعَالَى يُدْخِلُ الْمَدَّ بَيْنَ الْهَمْزَتَيْنِ تَخْفِيفًا.</p>
-<p>(وَالْأَلِفُ فِي أَشْهَدُوا لِيُفْصَلَ) هذا تعليل للجميع وليس تعليلا للآخر، فمثلا:</p>
-<p>﴿أَنْذَرْتَهُمْ﴾ هذا لورش، وقالون في حال التسهيل: ﴿أَأَنْذَرْتَهُمْ﴾، ويزيد قالون على ورش بألف الإدخال، فيقول مثلا: ﴿آأَنْذَرْتَهُمْ﴾، هذا عند الإمام قالون، ورش رَحِمَهُ اللَّهُ تعالى رأى بأن التسهيل كافٍ في دفع الثقل، فلا يحتاج معه إلى إدخال مد - إلى ألف مدية زائدة - .</p>
-<p>(وَالْأَلِفُ فِي أَشْهَدُوا) هل يدخل هذه الألف في هذا الموضع كذلك أم أنه لا يدخلها، هل يقول: (أَأَشْهَدُوا)، أو يقول (آأشهدوا) هذا فيه خلاف، والمد وجهه مقدم كذلك، حتى في هذا الموضع، أنه يمد فيها، لكن المد معروف لقالون عندما نقول المد ليس بالإشباع، إشباعه هو أقل الإشباع، لأنه من أصحاب الرتبة الصغرى، يمدها ثلاث حركات: ألف ونصف.</p></div>
+<div class="matn">
+<div class="verse"><span class="vnum">٢١</span>على الذي روى أبو سعيد • عثمان ورش عالم التجويد</div>
+<div class="verse"><span class="vnum">٢٢</span>رئيس أهل مصر في الدراية • والضبط والإتقان في الرواية</div>
+</div>
+        <div class="sharh">
+<p class="note">لنافع رواة كثيرون لذلك بين أن نظمه على رواية ورش وقالون عن نافع لا على رواية غيرهما عنه.</p>
+<p>ترجمة ورش :هو أبو سعيد وقيل أبو عمر وقيل أبو القاسم إمسه عثمان ونسبه عثمان بن سعيد بن عدي بن غزوان بن داوود بن سابق المصري مولى الزبير بن العوام لَقَبُهُ ورش لشدة بياضه والورش شيء يصنع من اللبن يقال له الأقُطُ فشَبَّة به وقيل لقلة أكله يقال ورَشْتُ شيئاً من الطعام إذا تناولت منه شيئا قليلا، رحل ورش الى المدينة ليقرأ على نافع فقراً عليه ختمات في سنة خمس وخمسين ومئة ورجع الى مصر فانتهت إليه رياسة للإقراء بها فلم ينازعه فيها منازع مع براعته في العربية ومعرفته بالتجويد كان جيد القراءة حسن الصوت يهمز و يشدد ويبين الإعراب لا يَمَلُّهُ سامعه قيل كان إذا قرأ على نافع عُشّيَ على كثير من الجلساء مولده سنة عشر ومئة توفي بمصر سنة سبع وتسعين ومئة ودفن بالقرافة.</p>
+<ul><li>التجويد لغة: التحسين.</li><li>اصطلاحا: إخراج كل حرف من مخرجه وإعطائه صفاته وما ينشأ عنها من غير تكلف ولا إفراط.</li></ul>
+<p class="note">لما تعمق ورش في النحو إتخذ لنفسه مقرءا يسمى مقرأ ورش.</p>
+        </div>
       </article>
       <div class="vnav" style="position:static;"><a href="5.html">← السابق</a><a href="/sharh-al-durar-al-lawami/">↑ الفهرس</a><a href="7.html">التالي →</a></div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>

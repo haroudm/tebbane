@@ -130,7 +130,7 @@ js = f'''/* Bande défilante — générée par scripts/build_ticker.py (ne pas 
 (function () {{
   'use strict';
   var DATA = {data_js};
-  var BASE = 170; // durée de base (s) pour un tour complet, vitesse 1x
+  var BASE = 340; // durée de base (s) pour un tour complet, vitesse 1x (ralentie 2x)
   function esc(s) {{
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }}

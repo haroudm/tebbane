@@ -151,6 +151,17 @@ js = f'''/* Bande défilante — générée par scripts/build_ticker.py (ne pas 
       apply();
       slider.addEventListener('input', apply);
     }}
+    // pause au pointeur (souris ou tactile) pour rendre les liens cliquables
+    var ticker = track.parentElement;
+    if (ticker) {{
+      var pause = function () {{ track.style.animationPlayState = 'paused'; }};
+      var resume = function () {{
+        if (!ticker.matches(':hover')) track.style.animationPlayState = '';
+      }};
+      ticker.addEventListener('pointerdown', pause);
+      ticker.addEventListener('pointerup', function () {{ setTimeout(resume, 2500); }});
+      ticker.addEventListener('pointercancel', resume);
+    }}
   }}
   if (document.readyState === 'loading') {{
     document.addEventListener('DOMContentLoaded', build);

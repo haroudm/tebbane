@@ -17,8 +17,6 @@ OUT = ROOT / 'akhdari'
 OUT.mkdir(parents=True, exist_ok=True)
 
 SHEIKH = 'الإمام أبو عبد الرحمن الأخضري'
-BIO_URL = '/tarajim/26.html'
-BIO_LABEL = 'ترجمة المؤلف'
 TITLE = 'متن مختصر الأخضري في فقه مالك'
 
 # ─── leçons : (titre, ligne de début 1-indexée) ────────────────────────────

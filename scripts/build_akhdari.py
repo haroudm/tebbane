@@ -128,17 +128,13 @@ def lesson_page(d, prev, nxt):
       <header><img src="/logo2.jpg" alt="الشعار" style="display:block;margin:0 auto .8rem;width:100%;max-width:640px;height:auto;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{H.escape(d["title"])}</h1>
-        <p class="sub"><a href="{BIO_URL}">{SHEIKH}</a></p>
+        <p class="sub">{SHEIKH}</p>
       </header>
       <div class="vnav">{prev_html}<a href="/akhdari/">↑ مختصر الأخضري</a>{next_html}</div>
       <article>
         <div class="matn">{matn}</div>
       </article>
       <div class="vnav" style="position:static;">{prev_html}<a href="/akhdari/">↑ مختصر الأخضري</a>{next_html}</div>
-      <div class="related">
-        <div class="rt">عن المؤلف</div>
-        <a href="{BIO_URL}">{BIO_LABEL}</a>
-      </div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
     </div>
   </body>
@@ -168,7 +164,7 @@ def category_page(all_lessons):
       <header><img src="/logo2.jpg" alt="الشعار" style="display:block;margin:0 auto .8rem;width:100%;max-width:640px;height:auto;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{TITLE}</h1>
-        <p class="sub"><a href="{BIO_URL}">{SHEIKH}</a></p>
+        <p class="sub">{SHEIKH}</p>
       </header>
       <div class="audio">
         <div class="alabel">🎧 تلاوة المتن</div>
@@ -177,10 +173,6 @@ def category_page(all_lessons):
       <div class="section-title">الفصول ({len(all_lessons)})</div>
       <div class="topics">
 {cards}
-      </div>
-      <div class="related">
-        <div class="rt">عن المؤلف</div>
-        <a href="{BIO_URL}">{BIO_LABEL}</a>
       </div>
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
     </div>

@@ -23,7 +23,8 @@ def strip_tashkeel(s):
 lines = SRC.read_text(encoding='utf-8').splitlines()
 
 # ─── parsing ───────────────────────────────────────────────────────────────
-SECTION_RE = re.compile(r'^#{1,4}\s*\[?(باب|فصل|المقدمة|الخاتمة)[^\]]*\]?')
+SECTION_RE = re.compile(r'^#{0,4}\s*\[?(باب|فصل|المقدمة|الخاتمة)[^\]]*\]?')
+MAKHARIJ_RE = re.compile(r'^#{0,4}\s*ذكر مخارج الحروف')
 VERSE_RE = re.compile(r'^([0-9]{1,3}|[٠-٩]{1,3})\s*[.\-ـ]?\s*[-ـ]?\s*(.+)$')
 
 def parse_verse(s):
@@ -49,9 +50,9 @@ for i, ln in enumerate(lines):
         continue
     if re.fullmatch(r'[٠-٩0-9]{1,3}', s):
         continue
-    m = SECTION_RE.match(s)
+    m = SECTION_RE.match(s) or MAKHARIJ_RE.match(s)
     if m:
-        title = re.sub(r'^#{1,4}\s*\[?', '', s).rstrip(']').strip()
+        title = re.sub(r'^#{0,4}\s*\[?', '', s).rstrip(']').strip()
         cur_section = title
         sections.append((i, title))
         continue
@@ -69,6 +70,35 @@ toc = []
 for i, title in sections:
     tid = 'sec-' + str(i)
     toc.append((tid, title))
+
+# ─── audio : section → numéro de piste (playlist) ─────────────────────────
+AUDIO = {
+    'المقدمة': 1,
+    'باب الاستعاذة': 2,
+    'باب البسملة': 3,
+    'باب ميم الجمع': 4,
+    'باب هاء الضمير': 5,
+    'باب المد والقصر': 6,
+    'باب الهمز': 7,
+    'فصل في الهمزتين من كلمتين': 8,
+    'فصل في همز الوصل': 9,
+    'فصل في الاستفهام المكرر': 10,
+    'باب الهمز المفرد': 11,
+    # 12 « باب نقل الحركة » : absent du matn source
+    'باب الإظهار والإدغام': 13,
+    'فصل في حروف قربت مخارجها': 14,
+    'فصل في أحكام النون الساكنة والتنوين': 15,
+    'باب الفتح والإمالة': 16,
+    'فصل': 17,
+    'باب الراءات': 18,
+    'باب اللامات': 19,
+    'باب الوقف بالروم والإشمام ومرسوم الخط': 20,
+    'فصل في اتباع مرسوم الخط': 21,
+    'باب ياءات الإضافة': 22,
+    # 23 « باب ياءات الزوائد » : absent du matn source
+    'باب فرش الحروف': 24,
+    'ذكر مخارج الحروف وصفاتها': 25,
+}
 
 CSS = """      :root { --cream:#faf6ee; --card:#ffffff; --ink:#3a3528;
         --green:#1e6b52; --green-dark:#15533f; --gold:#b48a3f; --border:#e7dcc3; }
@@ -98,6 +128,8 @@ CSS = """      :root { --cream:#faf6ee; --card:#ffffff; --ink:#3a3528;
         font-size:1.18rem; }
       .vnum { color:var(--gold); font-size:.8em; margin-inline-end:.5rem; font-weight:700; }
       .verse .hemi { display:block; line-height:1.9; }
+      .audio { margin:.3rem 0 .6rem; }
+      .audio audio { width:100%; max-width:520px; display:block; margin:0 auto; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
 """
 
@@ -108,6 +140,11 @@ article_parts = []
 for i, title in sections:
     tid = 'sec-' + str(i)
     article_parts.append(f'<h2 id="{tid}">{H.escape(title)}</h2>')
+    track = AUDIO.get(title)
+    if track:
+        article_parts.append(
+            f'<div class="audio"><audio controls preload="none" '
+            f'src="/al-durar-al-lawami/audio/{track:02d}.mp3"></audio></div>')
     for vi, num, text, sec in verses:
         if sec == title:
             vtxt = H.escape(strip_tashkeel(text))

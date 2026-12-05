@@ -539,6 +539,13 @@ def category_page(all_lessons):
         '<a class="card" href="/tark-al-amal-yawm-al-jumua"><span class="dot">١</span>'
         '<span class="label">تحرير مذهب السادة المالكية في ترك العمل يوم الجمعة</span></a>\n'
         '</div>')
+    # recueil externe : الدّروس العامّة (سحنون)
+    sections.append(
+        '<div class="section-title">الدّروس العامّة — موقع سحنون (496)</div>\n'
+        '<div class="topics">\n'
+        '<a class="card" href="/souhnoun/"><span class="dot">٤٩٦</span>'
+        '<span class="label">الدّروس العامّة<span class="sub">498 مقالاً من موقع سحنون</span></span></a>\n'
+        '</div>')
     sections_html = '\n'.join(sections)
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">

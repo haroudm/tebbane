@@ -49,6 +49,7 @@ CATEGORIES = [
         ('shuab/index.html', '/shuab/', 'shuab'),
         ('tark-al-amal-yawm-al-jumua.html', '/tark-al-amal-yawm-al-jumua', None),
         ('sharh-bad-ibarat-al-tahawiyya.html', '/sharh-bad-ibarat-al-tahawiyya', None),
+        ('souhnoun/index.html', '/souhnoun/', 'souhnoun'),
     ]),
     ('التفاسير', [
         ('tafaaseer/index.html', '/tafaaseer/', 'tafaaseer'),

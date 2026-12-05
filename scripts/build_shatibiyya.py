@@ -180,6 +180,10 @@ CSS = """
       .bait { margin:.35rem 0; padding:.3rem .4rem; border-bottom:1px dashed var(--border); text-align:justify; }
       .bait:last-child { border-bottom:none; }
       .bait .n { color:var(--gold); font-weight:700; margin-inline-end:.4rem; }
+      .audio { margin:0 auto 1.4rem; max-width:620px; background:var(--card);
+        border:1px solid var(--border); border-radius:12px; padding:1rem 1.1rem; text-align:center; }
+      .audio .alabel { font-size:.95rem; color:var(--green-dark); font-weight:700; margin-bottom:.5rem; }
+      .audio audio { width:100%; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
       .topics { display:grid; gap:.7rem; }
       .card { display:flex; align-items:center; gap:.8rem; padding:.8rem 1rem; background:var(--card);
@@ -191,7 +195,7 @@ CSS = """
 """
 
 
-def _shell(title, sub_html, nav_html, body_html):
+def _shell(title, sub_html, nav_html, body_html, audio_html=''):
     return ('<!doctype html>\n'
             '<html lang="ar" dir="rtl">\n'
             '  <head>\n'
@@ -211,15 +215,22 @@ def _shell(title, sub_html, nav_html, body_html):
             '        <h1>' + H.escape(title) + '</h1>\n'
             '        <p class="sub">' + sub_html + '</p>\n'
             '      </header>\n'
-            + body_html + '\n'
+            + audio_html + body_html + '\n'
             '      <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>\n'
             '    </div>\n'
             '  </body>\n'
             '</html>\n')
 
 
+AUDIO_1 = ('      <div class="audio">\n'
+           '        <div class="alabel">🎧 تلاوة الخطبة — الشيخ عبد الرشيد علي صوفي</div>\n'
+           '        <audio controls preload="none" src="/shatibiyya/audio/shatibiyya-1.mp3"></audio>\n'
+           '      </div>')
+
+
 def lesson_page(idx, title, start, end, prev_num, nxt_num):
     verses = extract_verses(start, end)
+    audio = AUDIO_1 if idx == 0 else ''
     phtml = f'<a href="{prev_num}.html">← السابق</a>' if prev_num else '<a class="disabled">← السابق</a>'
     nhtml = f'<a href="{nxt_num}.html">التالي →</a>' if nxt_num else '<a class="disabled">التالي →</a>'
     nav = (f'<a href="/">→ الرئيسية</a>'
@@ -231,7 +242,7 @@ def lesson_page(idx, title, start, end, prev_num, nxt_num):
             f'        <a href="/shatibiyya/">↑ {H.escape(BOOK_TITLE)}</a>\n'
             f'        {nhtml}\n      </div>')
     body = '      <article>\n' + baits + '\n      </article>'
-    return _shell(title, f'{H.escape(BOOK_TITLE)} — {H.escape(AUTHOR)}', nav, vnav + '\n' + body)
+    return _shell(title, f'{H.escape(BOOK_TITLE)} — {H.escape(AUTHOR)}', nav, vnav + '\n' + audio + body)
 
 
 def index_page(lessons):

@@ -92,6 +92,10 @@ CSS = """
       .card:hover { transform:translateY(-2px); border-color:var(--gold); }
       .dot { flex:0 0 auto; width:1.8rem; height:1.8rem; display:flex; align-items:center; justify-content:center; border-radius:50%; background:var(--green); color:#fff; font-size:.75rem; }
       .card .label { font-weight:600; }
+      .audio { margin:0 auto 1.4rem; max-width:620px; background:var(--card);
+        border:1px solid var(--border); border-radius:12px; padding:1rem 1.1rem; text-align:center; }
+      .audio .alabel { font-size:.95rem; color:var(--green-dark); font-weight:700; margin-bottom:.5rem; }
+      .audio audio { width:100%; }
       .related { margin-top:2rem; padding:1rem 1.2rem; border-top:2px solid var(--border); text-align:center; }
       .related .rt { font-weight:700; color:var(--gold); margin-bottom:.6rem; }
       .related a { display:inline-block; margin:.2rem .4rem; padding:.3rem .9rem; background:var(--card); border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--green-dark); }
@@ -157,15 +161,19 @@ def category_page(all_lessons):
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
     <style>{CSS}</style>
-  </head>
+  <link rel="icon" href="/favicon.png" type="image/png"></head>
   <body>
     <div class="frame">
       <nav class="top"><a href="/">→ الرئيسية</a><a href="/ilm-addin-addaruri">↑ علم الدين الضروري</a></nav>
-      <header>
+      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{TITLE}</h1>
         <p class="sub"><a href="{BIO_URL}">{SHEIKH}</a></p>
       </header>
+      <div class="audio">
+        <div class="alabel">🎧 تلاوة المتن</div>
+        <audio controls preload="none" src="/akhdari/audio/akhdari.mp3"></audio>
+      </div>
       <div class="section-title">الفصول ({len(all_lessons)})</div>
       <div class="topics">
 {cards}

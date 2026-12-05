@@ -14,7 +14,7 @@ SOURCES = [
 OUT = ROOT / 'uns-al-majalis'
 OUT.mkdir(parents=True, exist_ok=True)
 
-BOOK_TITLE = 'التَّفَائِسُ فِي أُنْسِ المَجَالِسِ'
+BOOK_TITLE = 'أنس المجالس'
 AUTHOR = 'عبد الرزاق بن محمد الشريف'
 
 DIAC = str.maketrans({c: None for c in 'ًٌٍَُِّْٰ'})
@@ -60,6 +60,11 @@ def detect_dars(s):
     if not m:
         return None
     return match_ordinal(m.group(1))
+
+
+def strip_title(t):
+    """Titre sans tachkeel (les titres ne portent pas de tachkeel)."""
+    return strip(t).strip()
 
 
 def ar(n):
@@ -167,8 +172,9 @@ def parse_part(src, part_label):
                             and not re.match(r'^#{1,3}\s+', bl.strip()))
         if content_count < 2:
             continue  # titre « parent » sans contenu propre
+        clean_t = strip_title(title)
         sections.append({
-            'type': 'theme', 'title': title, 'label': title,
+            'type': 'theme', 'title': clean_t, 'label': clean_t,
             'part': part_label, 'body': body_lines,
         })
 
@@ -205,6 +211,11 @@ CSS = """
       article { font-size:1.1rem; text-align:justify; }
       article p { margin:.55rem 0; }
       article h3 { color:var(--green-dark); margin:1.2rem 0 .4rem; font-size:1.1rem; }
+      .notes { margin-top:1.8rem; padding:1rem 1.2rem; background:#eef6ef;
+        border:1px solid #bcd9c6; border-radius:10px; }
+      .notes-title { font-weight:700; color:#14532d; margin-bottom:.5rem; }
+      .note-ref { font-weight:600; color:#14532d; margin-top:.6rem; }
+      .note-entry { color:#1a5c3a; font-size:.92rem; margin:.25rem 0; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
       .topics { display:grid; gap:.7rem; }
       .card { display:flex; align-items:center; gap:.8rem; padding:.8rem 1rem; background:var(--card);
@@ -218,24 +229,97 @@ CSS = """
 
 
 def render_body(body_lines):
-    out = []
+    """Rend le corps d'une leçon : paragraphes, titres h3, et notes de bas de
+    page en vert foncé. Recolle les phrases coupées en bas de page."""
+    SENT_END = ('.', '۔', '؟', '!', '»', ')', 'ـ')
+    UNDER = re.compile(r'^_+\s*$')
+    FOOT = re.compile(r'^\([٠-٩0-9]+\)\s*')
+
+    content = []       # lignes de contenu ; '' = séparateur ; '\x01'+titre = h3
+    footnotes = []     # {'ref': str|None, 'entries': [str]}
+    cur_foot = None
+    in_foot = False
+    last_was_break = True
+
     for raw in body_lines:
         s = raw.strip()
-        if is_noise_line(s):
+        if not s:
             continue
-        # en-tête markdown (garder le titre, sans les #)
+        if UNDER.match(s):
+            in_foot = True
+            cur_foot = {'ref': None, 'entries': []}
+            footnotes.append(cur_foot)
+            last_was_break = True
+            continue
+        if is_noise_line(s) or detect_dars(s):
+            in_foot = False
+            last_was_break = True
+            continue
         m = re.match(r'^(#{1,3})\s+(.+)$', s)
         if m:
+            in_foot = False
+            last_was_break = True
             title = m.group(2).strip()
             if re.match(r'^[-–0-9]+$', norm(title)):
                 continue
-            out.append(f'<h3>{H.escape(title)}</h3>')
+            content.append('\x01' + title)
             continue
-        # en-tête de درس (dans le corps, ex. répété) — ne pas l'afficher
-        if detect_dars(s):
+        if in_foot:
+            if FOOT.match(s):
+                cur_foot['entries'].append(s)
+            elif cur_foot['ref'] is None:
+                cur_foot['ref'] = s
+            else:
+                cur_foot['ref'] = cur_foot['ref'] + ' ' + s
             continue
-        out.append(f'<p>{H.escape(s)}</p>')
-    return '\n'.join(out)
+        # ligne de contenu
+        if FOOT.match(s):
+            continue  # note isolée hors bloc (rare)
+        if last_was_break and content and content[-1] \
+                and not content[-1].startswith('\x01') \
+                and not content[-1].rstrip().endswith(SENT_END):
+            content[-1] = content[-1].rstrip() + ' ' + s
+        else:
+            content.append(s)
+        last_was_break = False
+
+    # rendu du contenu (paragraphes coupés aux changements de sujet)
+    TOPIC = ('قال ', 'وقال ', 'فقال ', 'اما ', 'فاما ', 'واما ', 'ثم ', 'وليعل', 'فليعل',
+             'فتلخص', 'وتلخص', 'ومما', 'فمما', 'الحمد', 'والحمد', 'الله ')
+    html = []
+    buf = []
+
+    def flush():
+        if buf:
+            html.append('<p>' + ' '.join(H.escape(x) for x in buf) + '</p>')
+            buf.clear()
+
+    for c in content:
+        if c == '':
+            flush()
+        elif c.startswith('\x01'):
+            flush()
+            html.append('<h3>' + H.escape(c[1:]) + '</h3>')
+        else:
+            t = norm(c).strip()
+            if buf and any(t.startswith(m) for m in TOPIC):
+                flush()
+            buf.append(c)
+    flush()
+
+    # notes de bas de page en vert foncé
+    non_empty_foot = [fn for fn in footnotes if fn['entries'] or fn['ref']]
+    if non_empty_foot:
+        parts = ['<div class="notes"><div class="notes-title">الحواشي</div>']
+        for fn in non_empty_foot:
+            if fn['ref']:
+                parts.append('<div class="note-ref">' + H.escape(fn['ref']) + '</div>')
+            for e in fn['entries']:
+                parts.append('<div class="note-entry">' + H.escape(e) + '</div>')
+        parts.append('</div>')
+        html.append('\n'.join(parts))
+
+    return '\n'.join(html)
 
 
 def shell(title, sub, body, nav_html, up_href):

@@ -486,7 +486,7 @@ def lesson_page(d, prev, nxt, all_lessons):
         <a href="/">→ الرئيسية</a>
         <a href="/fiqh-maliki/">↑ الفقه المالكي</a>
       </nav>
-      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
+      <header><img src="/logo2.jpg" alt="الشعار" style="display:block;margin:0 auto .8rem;width:100%;max-width:640px;height:auto;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{H.escape(verse_clean)}</h1>
         <p class="sub">{H.escape(d["title"])} — شرح {SHEIKH} — متن ابن عاشر</p>

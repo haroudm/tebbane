@@ -251,7 +251,7 @@ def lesson_html(d, prev, nxt):
         <a href="/">→ الرئيسية</a>
         <a href="{CATEGORY_URL}">↑ {CATEGORY_LABEL}</a>
       </nav>
-      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
+      <header><img src="/logo2.jpg" alt="الشعار" style="display:block;margin:0 auto .8rem;width:100%;max-width:640px;height:auto;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{H.escape(d["title"])}</h1>
         <p class="sub"><a href="{BIO_URL}">{SHEIKH}</a></p>

@@ -140,7 +140,7 @@ html = f'''<!doctype html>
         <a href="./">→ الرئيسية</a>
         <a href="tajweed">→ التجويد</a>
       </nav>
-      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
+      <header><img src="/logo2.jpg" alt="الشعار" style="display:block;margin:0 auto .8rem;width:100%;max-width:640px;height:auto;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{TITLE}</h1>
         <p class="subtitle">{AUTHOR}</p>

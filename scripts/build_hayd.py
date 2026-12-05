@@ -166,7 +166,7 @@ def page():
   <link rel="icon" href="/favicon.png" type="image/png"></head>
   <body>
     <div class="frame">
-      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
+      <header><img src="/logo2.jpg" alt="الشعار" style="display:block;margin:0 auto .8rem;width:100%;max-width:640px;height:auto;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{H.escape(BOOK_TITLE)}</h1>
         <p class="sub">{H.escape(AUTHOR)} — {H.escape(CATEGORY)}</p>

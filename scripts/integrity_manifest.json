@@ -1,0 +1,15 @@
+{
+  "critical_pages": [
+    {"path": "sanusiyya/tarjama.html", "title_contains": "السنوسي", "honorific": "رحمه الله"},
+    {"path": "tarajim/1.html", "title_contains": "النووي", "honorific": "رحمه الله"},
+    {"path": "tarajim/27.html", "title_contains": "البيهقي", "honorific": "رحمه الله"},
+    {"path": "tarajim/28.html", "title_contains": "الأخضري", "honorific": "رحمه الله"}
+  ],
+  "required_links": [
+    {"from": "tarajim/index.html", "to": "/sanusiyya/tarjama"},
+    {"from": "tarajim/index.html", "to": "27.html"},
+    {"from": "tarajim/index.html", "to": "28.html"},
+    {"from": "akhdari/index.html", "to": "/tarajim/28.html"},
+    {"from": "sanusiyya/index.html", "to": "tarjama.html"}
+  ]
+}

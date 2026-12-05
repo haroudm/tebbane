@@ -17,6 +17,7 @@ OUT = ROOT / 'akhdari'
 OUT.mkdir(parents=True, exist_ok=True)
 
 SHEIKH = 'الإمام أبو عبد الرحمن الأخضري'
+BIO_URL = '/tarajim/28.html'
 TITLE = 'متن مختصر الأخضري في فقه مالك'
 
 # ─── leçons : (titre, ligne de début 1-indexée) ────────────────────────────
@@ -130,7 +131,7 @@ def lesson_page(d, prev, nxt, audio=False):
       <header><img src="/logo2.jpg" alt="الشعار" style="display:block;margin:0 auto .8rem;width:100%;max-width:640px;height:auto;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{H.escape(d["title"])}</h1>
-        <p class="sub">{SHEIKH}</p>
+        <p class="sub"><a href="{BIO_URL}">{SHEIKH}</a></p>
       </header>
 {audio_html}      <div class="vnav">{prev_html}<a href="/akhdari/">↑ مختصر الأخضري</a>{next_html}</div>
       <article>
@@ -166,7 +167,7 @@ def category_page(all_lessons):
       <header><img src="/logo2.jpg" alt="الشعار" style="display:block;margin:0 auto .8rem;width:100%;max-width:640px;height:auto;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{TITLE}</h1>
-        <p class="sub">{SHEIKH}</p>
+        <p class="sub"><a href="{BIO_URL}">{SHEIKH}</a></p>
       </header>
       <div class="audio">
         <div class="alabel">🎧 تلاوة المتن</div>

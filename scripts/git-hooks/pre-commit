@@ -1,0 +1,6 @@
+#!/bin/sh
+# Non-régression : vérifier l'intégrité du contenu avant de committer/pousser.
+# Installé en symlink dans .git/hooks/pre-commit et .git/hooks/pre-push.
+set -e
+ROOT="$(git rev-parse --show-toplevel)"
+exec python3 "$ROOT/scripts/check_integrity.py"

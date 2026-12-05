@@ -464,6 +464,13 @@ def category_page(all_lessons):
             break
     if not inserted:
         sections.append(mawlid_html)
+    # leçon externe : مذهب السادة المالكية (souhnoun.com)
+    sections.append(
+        '<div class="section-title">مذهب السادة المالكية (1)</div>\n'
+        '<div class="topics">\n'
+        '<a class="card" href="/tark-al-amal-yawm-al-jumua"><span class="dot">١</span>'
+        '<span class="label">تحرير مذهب السادة المالكية في ترك العمل يوم الجمعة</span></a>\n'
+        '</div>')
     sections_html = '\n'.join(sections)
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">

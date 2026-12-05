@@ -149,7 +149,7 @@ def page():
             '  <body>\n'
             '    <div class="frame">\n'
             '      <nav class="top"><a href="/">→ الرئيسية</a></nav>\n'
-            '      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:72px;width:auto;border-radius:50%;">\n'
+            '      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">\n'
             '        <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>\n'
             '        <h1>' + H.escape(BOOK_TITLE) + '</h1>\n'
             '        <p class="sub">' + H.escape(AUTHOR) + ' — <a href="tarjama.html">ترجمة المؤلف ←</a></p>\n'

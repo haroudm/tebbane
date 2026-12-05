@@ -76,7 +76,7 @@ def build():
         <a href="/">→ الرئيسية</a>
         <a href="/dourous/">→ دروس</a>
       </nav>
-      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:72px;width:auto;border-radius:50%;">
+      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{H.escape(TITLE)}</h1>
         <p class="subtitle">{H.escape(SUBTITLE)}</p>

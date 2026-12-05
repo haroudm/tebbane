@@ -195,7 +195,7 @@ def lesson_page(d, prev, nxt):
         <a href="/">→ الرئيسية</a>
         <a href="/sharh-al-durar-al-lawami/">↑ شرح الدرر اللوامع</a>
       </nav>
-      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:72px;width:auto;border-radius:50%;">
+      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{H.escape(d["verse"])}</h1>
         <p class="sub">{H.escape(d["bab"])} — {SHEIKH}</p>

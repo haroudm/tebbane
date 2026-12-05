@@ -338,7 +338,7 @@ def shell(title, sub, body, nav_html, up_href):
   <body>
     <div class="frame">
       <nav class="top">{nav_html}</nav>
-      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:72px;width:auto;border-radius:50%;">
+      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{H.escape(title)}</h1>
         <p class="sub">{sub}</p>

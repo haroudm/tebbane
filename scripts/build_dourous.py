@@ -434,14 +434,14 @@ def lesson_page(d, prev, nxt, all_lessons):
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
     <style>{CSS}
     </style>
-  </head>
+  <link rel="icon" href="/favicon.png" type="image/png"></head>
   <body>
     <div class="frame">
       <nav class="top">
         <a href="../">→ الرئيسية</a>
         <a href="./">↑ دروس</a>
       </nav>
-      <header>
+      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:72px;width:auto;border-radius:50%;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{H.escape(title)}</h1>
         <p class="sub">{label} · {d['category']}</p>

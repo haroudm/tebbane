@@ -65,14 +65,14 @@ def build():
       .note-entry {{ color:#1a5c3a; font-size:.92rem; margin:.25rem 0; }}
       footer {{ margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }}
     </style>
-  </head>
+  <link rel="icon" href="/favicon.png" type="image/png"></head>
   <body>
     <div class="frame">
       <nav class="top">
         <a href="/">→ الرئيسية</a>
         <a href="/dourous/">→ دروس</a>
       </nav>
-      <header>
+      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:72px;width:auto;border-radius:50%;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{H.escape(TITLE)}</h1>
         <p class="sub">{H.escape(AUTHOR)}</p>

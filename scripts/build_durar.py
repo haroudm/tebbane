@@ -94,9 +94,10 @@ CSS = """      :root { --cream:#faf6ee; --card:#ffffff; --ink:#3a3528;
       article h2 { margin:1.8rem 0 .7rem; padding-inline-start:.6rem; border-inline-start:4px solid var(--gold);
         font-size:1.3rem; font-weight:700; color:var(--green-dark); }
       article h2:first-child { margin-top:0; }
-      .verse { text-align:center; font-weight:600; color:var(--green-dark); margin:.4rem 0 .9rem;
-        line-height:2.2; font-size:1.1rem; }
-      .vnum { color:var(--gold); font-size:.85em; margin-inline-end:.35rem; }
+      .verse { text-align:center; font-weight:600; color:var(--green-dark); margin:.55rem 0 1rem;
+        font-size:1.18rem; }
+      .vnum { color:var(--gold); font-size:.8em; margin-inline-end:.5rem; font-weight:700; }
+      .verse .hemi { display:block; line-height:1.9; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
 """
 
@@ -109,8 +110,17 @@ for i, title in sections:
     article_parts.append(f'<h2 id="{tid}">{H.escape(title)}</h2>')
     for vi, num, text, sec in verses:
         if sec == title:
-            # afficher le numéro + le texte du بيت
-            article_parts.append(f'<div class="verse"><span class="vnum">{num}</span>{H.escape(strip_tashkeel(text))}</div>')
+            vtxt = H.escape(strip_tashkeel(text))
+            parts = re.split(r'\s*[*❖✽]\s*', vtxt, maxsplit=1)
+            if len(parts) == 2:
+                # le 2e hémistiche peut encore contenir un séparateur (versets fusionnés OCR)
+                second = re.sub(r'\s*[*❖✽]\s*', ' — ', parts[1]).strip()
+                article_parts.append(
+                    f'<div class="verse"><span class="vnum">{num}</span>'
+                    f'<span class="hemi">{parts[0]}</span>'
+                    f'<span class="hemi">{second}</span></div>')
+            else:
+                article_parts.append(f'<div class="verse"><span class="vnum">{num}</span>{vtxt}</div>')
 article_html = '\n'.join(article_parts)
 
 html = f'''<!doctype html>

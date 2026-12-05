@@ -514,6 +514,24 @@ def category_page(all_lessons):
             break
     if not inserted:
         sections.append(mawlid_html)
+    # leçons externes à injecter dans les sections existantes
+    EXTERNAL = {
+        'التوحيد والعقيدة': [
+            ('/sharh-bad-ibarat-al-tahawiyya', 'شرح بعض عبارات العقيده الطحاويه', 'الشيخ عبد الرزاق'),
+        ],
+    }
+    for _i, _sec in enumerate(sections):
+        for cat, cards in EXTERNAL.items():
+            if _sec.startswith(f'<div class="section-title">{cat}'):
+                _sec = re.sub(r'\((\d+)\)</div>',
+                              lambda m: f'({int(m.group(1)) + len(cards)})</div>', _sec, count=1)
+                extra = '\n'.join(
+                    f'<a class="card" href="{href}"><span class="dot">◦</span>'
+                    f'<span class="label">{H.escape(label)}<span class="sub">{H.escape(sub)}</span></span></a>'
+                    for href, label, sub in cards)
+                idx = _sec.rfind('</div>')
+                _sec = _sec[:idx] + extra + '\n' + _sec[idx:]
+                sections[_i] = _sec
     # leçon externe : مذهب السادة المالكية (souhnoun.com)
     sections.append(
         '<div class="section-title">مذهب السادة المالكية (1)</div>\n'

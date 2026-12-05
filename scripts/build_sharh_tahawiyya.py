@@ -14,7 +14,7 @@ ROOT = Path('/media/malek/DONNEES/pydev/tebbane')
 OUT = ROOT / 'sharh-bad-ibarat-al-tahawiyya.html'
 
 TITLE = 'شرح بعض عبارات العقيده الطحاويه'
-AUTHOR = 'الشيخ عبد الرزاق بن محمد الشريف'
+AUTHOR = 'الشيخ عبد الرزاق'
 
 
 def find_section():

@@ -123,3 +123,18 @@ wrangler pages deploy /media/malek/DONNEES/pydev/tebbane --project-name tebbane
   - **citations multi-versets** (ex. النجم 3-4, القلم 11, الأنعام 76, الأنبياء 63) ;
   - **tafseer absent de la source MTN** (ex. الزخرف 15, إبراهيم 10, الأنبياء 18,
     الحج 7, النساء 164, التوبة 100, النجم 27).
+
+---
+
+## 8. Pages non liées au site (validation en cours)
+
+Pages **déployées** sur `tebbane.pages.dev` mais **non liées** depuis l'accueil,
+les catégories ni la barre de défilement — accessibles uniquement par URL directe.
+
+| Lien direct | Contenu |
+|---|---|
+| <https://tebbane.pages.dev/uns-al-majalis/> | **أنس المجالس** — 74 leçons (المقدمة + الدروس + الفوائد والمسائل, الجزءان). En attente de validation. |
+| <https://tebbane.pages.dev/aqwal-al-malikiyya/> | **أقوال السادة المالكية في تنزيه رب البرية عن الجهة والمكان والجسمية** — 68 leçons. Retiré de « العقيدة » en attendant révision. |
+
+> À maintenir à jour : quand une page est intégrée à une catégorie, la retirer
+> de cette liste ; quand une nouvelle page est générée « non liée », l'ajouter.

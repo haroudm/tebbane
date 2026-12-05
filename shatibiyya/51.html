@@ -34,6 +34,10 @@
       .bait { margin:.35rem 0; padding:.3rem .4rem; border-bottom:1px dashed var(--border); text-align:justify; }
       .bait:last-child { border-bottom:none; }
       .bait .n { color:var(--gold); font-weight:700; margin-inline-end:.4rem; }
+      .audio { margin:0 auto 1.4rem; max-width:620px; background:var(--card);
+        border:1px solid var(--border); border-radius:12px; padding:1rem 1.1rem; text-align:center; }
+      .audio .alabel { font-size:.95rem; color:var(--green-dark); font-weight:700; margin-bottom:.5rem; }
+      .audio audio { width:100%; }
       footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; }
       .topics { display:grid; gap:.7rem; }
       .card { display:flex; align-items:center; gap:.8rem; padding:.8rem 1rem; background:var(--card);
@@ -44,15 +48,13 @@
       .card .label { font-size:1rem; font-weight:600; }
 
     </style>
-  <link rel="icon" href="/favicon.png" type="image/png">
-  </head>
+  <link rel="icon" href="/favicon.png" type="image/png"></head>
   <body>
     <div class="frame">
       <nav class="top">
         <a href="/">→ الرئيسية</a><a href="/shatibiyya/">↑ متن الشاطبية — حرز الأماني</a>
       </nav>
-      <header>
-        <img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
+      <header><img src="/logo.png" alt="الشعار" style="display:block;margin:0 auto .5rem;height:90px;width:auto;border-radius:50%;">
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>سورة النمل</h1>
         <p class="sub">متن الشاطبية — حرز الأماني — الإمام الشاطبي (القاسم بن فيره)</p>
@@ -62,7 +64,10 @@
         <a href="/shatibiyya/">↑ متن الشاطبية — حرز الأماني</a>
         <a href="52.html">التالي →</a>
       </div>
-      <article>
+      <div class="audio">
+        <div class="alabel">🎧 تلاوة</div>
+        <audio controls preload="none" src="/shatibiyya/audio/51.mp3"></audio>
+      </div>      <article>
 <div class="bait"><span class="n">٩٣٢ - </span>شهاب بنون ثق وقل يأتينني دنا مكث افتح ضمة الكاف نوفلا</div>
 <div class="bait"><span class="n">٩٣٣ - </span>معاسبا افتح دون نون حمى هدى وسكنه وانو الوقف زهرا ومبدلا</div>
 <div class="bait"><span class="n">٩٣٤ - </span>ألا يسجدوا راو وقف مبتلى ألا ويا واسجد وا وابدأ بالضم موصلا</div>

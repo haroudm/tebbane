@@ -222,15 +222,33 @@ def _shell(title, sub_html, nav_html, body_html, audio_html=''):
             '</html>\n')
 
 
-AUDIO_1 = ('      <div class="audio">\n'
-           '        <div class="alabel">🎧 تلاوة الخطبة</div>\n'
-           '        <audio controls preload="none" src="/shatibiyya/audio/shatibiyya-1.mp3"></audio>\n'
-           '      </div>')
+AUDIO_SUBS = {
+    15: [('ذكر ذال إذ', '15-1'),
+         ('ذكر دال قد', '15-2'),
+         ('ذكر تاء التأنيث', '15-3'),
+         ('ذكر لام هل وبل', '15-4'),
+         ('اتفاقهم في إدغام إذ وقد وتاء التأنيث وهل وبل', '15-5')],
+    73: [('باب مخارج الحروف وصفاتها', '73-1'),
+         ('خاتمة النظم', '73-2')],
+}
+
+
+def audio_blocks(idx):
+    """idx = index 0-based de la leçon ; HTML des lecteurs audio (0, 1 ou plusieurs)."""
+    page = idx + 1
+    tracks = AUDIO_SUBS.get(page, [('تلاوة', str(page))])
+    out = []
+    for label, fn in tracks:
+        out.append('      <div class="audio">\n'
+                   f'        <div class="alabel">🎧 {label}</div>\n'
+                   f'        <audio controls preload="none" src="/shatibiyya/audio/{fn}.mp3"></audio>\n'
+                   '      </div>')
+    return '\n'.join(out)
 
 
 def lesson_page(idx, title, start, end, prev_num, nxt_num):
     verses = extract_verses(start, end)
-    audio = AUDIO_1 if idx == 0 else ''
+    audio = audio_blocks(idx)
     phtml = f'<a href="{prev_num}.html">← السابق</a>' if prev_num else '<a class="disabled">← السابق</a>'
     nhtml = f'<a href="{nxt_num}.html">التالي →</a>' if nxt_num else '<a class="disabled">التالي →</a>'
     nav = (f'<a href="/">→ الرئيسية</a>'

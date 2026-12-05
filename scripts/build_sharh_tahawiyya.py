@@ -27,7 +27,9 @@ def find_section():
 
 def build():
     sec = find_section()
-    body = bua.render_body(sec['body'])
+    # retirer le tachkeel du texte de la leçon
+    body_lines = [bua.strip(ln) for ln in sec['body']]
+    body = bua.render_body(body_lines)
 
     html = f'''<!doctype html>
 <html lang="ar" dir="rtl">

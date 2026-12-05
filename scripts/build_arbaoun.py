@@ -422,6 +422,8 @@ def paragraphs(block, cls=None):
         s = apply_corrections(s)
         s = H.escape(s)
         s = s.replace('\x01', '<b class="corr">').replace('\x02', '</b>')
+        # gras markdown **...** → <b>...</b>
+        s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
         if s.startswith('•') or s.startswith('◦'):
             out.append(f'<p class="bullet">{s}</p>')
         elif cls:

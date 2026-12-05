@@ -595,6 +595,8 @@ def category_page(all_lessons):
     # retirer les compteurs de cours des titres de section : « اسم (7) » → « اسم »
     sections_html = re.sub(r'(<div class="section-title">[^<]*?)\s*\(\d+\)</div>',
                            r'\1</div>', sections_html)
+    # compteur réel : nombre de liens (cartes) référencés sur la page
+    total_cards = sections_html.count('class="card"')
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
   <head>
@@ -616,7 +618,7 @@ def category_page(all_lessons):
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>دروس</h1>
-        <p class="sub">{len(all_lessons)} درسًا</p>
+        <p class="sub">{ar(total_cards)} درسًا</p>
       </header>
       {sections_html}
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>

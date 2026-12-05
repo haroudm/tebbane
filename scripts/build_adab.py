@@ -47,7 +47,7 @@ def clean_title(t):
     t = t.strip().rstrip(':،. ')
     t = re.sub(r'\(\s*[0-9٠-٩۰-۹]{1,3}\s*\)', '', t)  # marqueurs de note (N)
     t = t.strip()
-    return t or '(العنوان غير واضح في المخطوطة)'
+    return t
 
 
 def parse_fihris(lines):
@@ -317,14 +317,14 @@ def lesson_page(ch, idx, total, prev_num, nxt_num):
             f'        <a href="/adab/">↑ {H.escape(BOOK_TITLE)}</a>\n'
             f'        {nhtml}\n      </div>')
     body = '      <article>\n' + '\n'.join(blocks) + '\n      </article>'
-    title = f'باب {ch["title"]}'
+    title = ('باب ' + ch['title']) if ch['title'] else 'باب'
     return _shell(title, f'{H.escape(BOOK_TITLE)} — {H.escape(AUTHOR)}', nav, vnav + '\n' + body)
 
 
 def index_page(chapters):
     cards = '\n'.join(
         f'<a class="card" href="{i}.html"><span class="dot">{ar(c["num"])}</span>'
-        f'<span class="label">باب {H.escape(c["title"])}</span></a>'
+        f'<span class="label">{"باب " + H.escape(c["title"]) if c["title"] else "باب"}</span></a>'
         for i, c in enumerate(chapters, 1))
     nav = f'<a href="/">→ الرئيسية</a>'
     body = f'      <div class="topics">\n{cards}\n      </div>'

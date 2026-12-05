@@ -64,6 +64,9 @@ def extract(content_html):
     """Extrait (paragraphes, notes) depuis le HTML de l'article.
     Retourne (body: list[str], notes: list[str])."""
     paras = re.findall(r'<p[^>]*>(.*?)</p>', content_html, re.S)
+    if not paras:
+        # certains articles utilisent des <div> au lieu de <p>
+        paras = re.findall(r'<div[^>]*>(.*?)</div>', content_html, re.S)
     body = []
     notes = []
     in_notes = False

@@ -66,8 +66,8 @@ for idx, (start, ordinal) in enumerate(lecture_starts):
     lectures.append({'num': num, 'ordinal': ordinal, 'start': start, 'end': end, 'lines': lines[start:end]})
 
 # ─── Nettoyage et extraction titre/corps ───────────────────────────────────
-RUNNING = re.compile(r'^[*#]*\s*(?:نفائس|نقائص|نقاش|تناقض)\s*المحاضرات\s*[*#]*$')
-RUNNING_TEXT = re.compile(r'(?:نفائس|نقائص|نقاش|تناقض)\s*المحاضرات')
+RUNNING = re.compile(r'^[*#]*\s*(?:نفائس|نقائض|نقائص|نقاش|تناقض)\s*المحاضرات\s*[*#]*$')
+RUNNING_TEXT = re.compile(r'(?:نفائس|نقائض|نقائص|نقاش|تناقض)\s*المحاضرات')
 PAGE = re.compile(r'^\s*[٠-٩0-9]{1,3}\s*$')
 SEP = re.compile(r'^\s*-{3,}\s*$')
 AST = re.compile(r'^\s*\*{2,}\s*$')
@@ -87,26 +87,66 @@ def clean_and_split(body_lines):
     if bism is None:
         bism = 1
     body = body_lines[bism:]
-    # nettoyage du corps
-    out = []
+
+    # nettoyage du corps — gère les coupures de page (notes de bas de page qui
+    # interrompent une phrase) en recollant la suite au texte précédent.
+    SENT_END = ('۔', '.', '؟', '!')
+
+    # Première passe : classer chaque ligne (contenu / blanc / note / bruit)
+    tagged = []  # (kind, text) : kind ∈ content, blank, foot, noise
+    in_foot = False
     for ln in body:
-        ln2 = RUNNING_TEXT.sub('', ln)  # retirer le running header où qu'il soit
-        ln2 = re.sub(r'<br\s*/?>', ' ', ln2)  # <br> → espace
-        ln2 = re.sub(r'<[^>]+>', '', ln2)      # retirer les balises HTML résiduelles
-        plain = ln2.strip()
-        if not plain:
+        raw = re.sub(r'<[^>]+>', '', ln).strip()
+        if RUNNING.match(raw) or PAGE.match(raw):
+            in_foot = False
+            tagged.append(('noise', ''))
+        elif SEP.match(raw) or AST.match(raw):
+            tagged.append(('noise', ''))
+        elif FOOT.match(raw):
+            in_foot = True
+            tagged.append(('foot', ''))
+        elif not raw:
+            tagged.append(('blank', ''))
+        elif in_foot:
+            tagged.append(('foot', ''))  # suite de note de bas de page
+        else:
+            ln2 = RUNNING_TEXT.sub('', ln)
+            ln2 = re.sub(r'<br\s*/?>', ' ', ln2)
+            ln2 = re.sub(r'<[^>]+>', '', ln2)
+            tagged.append(('content', ln2.strip()))
+
+    # Deuxième passe : construire la sortie (blancs conservés uniquement comme
+    # vrais séparateurs de paragraphe ; notes et coupures de page supprimées).
+    out = []
+    join_next = False
+    n = len(tagged)
+    for i, (kind, text) in enumerate(tagged):
+        if kind == 'noise':
             continue
-        if RUNNING.match(plain):
+        if kind == 'foot':
+            if out and out[-1] != '' and not out[-1].rstrip().endswith(SENT_END):
+                join_next = True
             continue
-        if PAGE.match(plain):
+        if kind == 'blank':
+            # blanc = séparateur authentique seulement si les deux lignes
+            # utiles voisines sont du contenu (sinon c'est une coupure de page)
+            p = i - 1
+            while p >= 0 and tagged[p][0] == 'blank':
+                p -= 1
+            prev_kind = tagged[p][0] if p >= 0 else None
+            j = i + 1
+            while j < n and tagged[j][0] == 'blank':
+                j += 1
+            next_kind = tagged[j][0] if j < n else None
+            if prev_kind == 'content' and next_kind == 'content' and out and out[-1] != '':
+                out.append('')
             continue
-        if SEP.match(plain):
-            continue
-        if AST.match(plain):
-            continue
-        if FOOT.match(plain):
-            continue
-        out.append(ln2)
+        # contenu
+        if join_next:
+            out[-1] = out[-1].rstrip() + ' ' + text
+            join_next = False
+        else:
+            out.append(text)
     return title, out
 
 # ─── Conversion markdown → HTML (corps) ────────────────────────────────────
@@ -147,9 +187,15 @@ def body_to_html(clean_lines):
             if cells:
                 poem.append('  •  '.join(cells))
             continue
-        if s.startswith('- '):
+        if s.startswith('- ') or s.startswith('•') or s.startswith('\\-') or s.startswith('◦'):
             flush(); flush_poem()
-            bullets.append(inline(s[2:]))
+            txt = s
+            for prefix in ('- ', '•', '\\-', '◦'):
+                if txt.startswith(prefix):
+                    txt = txt[len(prefix):].strip()
+                    break
+            if txt:
+                bullets.append(inline(txt))
         elif s.startswith('#'):
             flush_bullets(); flush(); flush_poem()
             level = len(s) - len(s.lstrip('#'))
@@ -157,8 +203,12 @@ def body_to_html(clean_lines):
             tag = 'h3' if level >= 3 else 'h2'
             blocks.append(f'<{tag}>{txt}</{tag}>')
         else:
-            flush_bullets(); flush_poem()
-            buf.append(inline(s))
+            flush_poem()
+            if bullets:
+                # suite d'une puce (l'indentation a été perdue par l'OCR)
+                bullets[-1] = bullets[-1] + ' ' + inline(s)
+            else:
+                buf.append(inline(s))
     flush_bullets(); flush(); flush_poem()
     return '\n'.join(blocks)
 

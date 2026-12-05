@@ -543,7 +543,7 @@ for d in tj_lessons:
 for d in sh_lessons:
     prev = sh_lessons[d['num'] - 2] if d['num'] > 1 else None
     nxt = sh_lessons[d['num']] if d['num'] < len(sh_lessons) else None
-    crumbs = '<a href="/">→ الرئيسية</a><a href="{CATEGORY_URL}">↑ {CATEGORY_TITLE}</a>'
+    crumbs = f'<a href="/">→ الرئيسية</a><a href="{CATEGORY_URL}">↑ {CATEGORY_TITLE}</a>'
     rel = []
     if 'hadith' in d:
         for key in SHARH_TO_TARAJIM.get(d['hadith'], []):

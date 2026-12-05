@@ -564,6 +564,9 @@ def category_page(all_lessons):
             sections.append(f'<div class="section-title">{_name} ({len(_lessons)})</div>\n'
                             f'<div class="topics">\n{_cards}\n</div>')
     sections_html = '\n'.join(sections)
+    # retirer les compteurs de cours des titres de section : « اسم (7) » → « اسم »
+    sections_html = re.sub(r'(<div class="section-title">[^<]*?)\s*\(\d+\)</div>',
+                           r'\1</div>', sections_html)
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
   <head>

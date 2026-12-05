@@ -149,7 +149,7 @@ def shell(title, sub, body, nav_html):
       <header>
         <div class="basmala">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
         <h1>{H.escape(title)}</h1>
-        <p class="sub">{sub}</p>
+        {('<p class="sub">' + sub + '</p>') if sub else ''}
       </header>
       {body}
       <footer>﴿ رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ ﴾</footer>
@@ -188,7 +188,7 @@ def build():
                           + '\n'.join(f'<div class="note-entry">{H.escape(n)}</div>' for n in d['notes'])
                           + '</div>')
         (OUT / f'{i}.html').write_text(
-            shell(d['title'], H.escape(SOURCE_SITE), vnav + body_html, nav), encoding='utf-8')
+            shell(d['title'], '', vnav + body_html, nav), encoding='utf-8')
 
     # index
     cards = '\n'.join(
@@ -197,7 +197,7 @@ def build():
         for i, d in enumerate(data, 1))
     idx_body = f'<div class="topics">\n{cards}\n</div>'
     (OUT / 'index.html').write_text(
-        shell(CATEGORY_TITLE, f'{H.escape(SOURCE_SITE)} — {ar(len(data))} درسًا',
+        shell(CATEGORY_TITLE, f'{ar(len(data))} درسًا',
               idx_body, '<a href="/">→ الرئيسية</a>'), encoding='utf-8')
 
     print(f'{len(data)} leçons écrites dans {OUT}')

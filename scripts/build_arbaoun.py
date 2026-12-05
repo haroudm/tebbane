@@ -14,6 +14,7 @@ ROOT = Path('/media/malek/DONNEES/pydev/tebbane')
 SOURCES = [
     Path('/media/malek/DONNEES/pydev/ocr/data_out/الأربعون النووية 1.docx.txt'),
     Path('/media/malek/DONNEES/pydev/ocr/data_out/الأربعون النووية 2.docx.txt'),
+    Path('/media/malek/DONNEES/pydev/ocr/data_out/nawai 42 Tarek déc 2026 yasmin.docx.md'),
 ]
 TARAJIM_DIR = ROOT / 'tarajim'
 CATEGORY_DIR = ROOT / 'shuruh-assunnah'
@@ -130,6 +131,17 @@ SHARH_SUB = {
     29: '«أخبرني بعمل يدخلني الجنة» — عن معاذ',
     30: '«إن الله فرض فرائض فلا تضيعوها» — عن أبي ثعلبة',
     31: '«ازهد في الدنيا يحبك الله» — عن سهل بن سعد',
+    32: '«لا ضرر ولا ضرار» — عن أبي سعيد الخدري',
+    33: '«البينة على المدعي واليمين على من أنكر» — عن ابن عباس',
+    34: '«من رأى منكم منكرًا فليغيره» — عن أبي سعيد الخدري',
+    35: '«لا تحاسدوا ولا تباغضوا» — عن أبي هريرة',
+    36: '«من نفس عن مؤمن كربة» — عن أبي هريرة',
+    37: '«إن الله كتب الحسنات والسيئات» — حديث قدسي عن ابن عباس',
+    38: '«من عادى لي وليًا فقد آذنته بالحرب» — حديث قدسي عن أبي هريرة',
+    39: '«إن الله تجاوز عن أمتي الخطأ والنسيان» — عن ابن عباس',
+    40: '«كن في الدنيا كأنك غريب» — عن ابن عمر',
+    41: '«لا يؤمن أحدكم حتى يكون هواه تبعًا لما جئت به» — عن عبد الله بن عمرو',
+    42: '«يا ابن آدم إنك ما دعوتني ورجوتني» — حديث قدسي عن أنس',
 }
 
 # ─── تراجم : clé → libellé + ordre d'affichage ────────────────────────────
@@ -159,6 +171,7 @@ TARAJIM_LABEL = {
     'irbad-ibn-sariya': 'العرباض بن سارية',
     'abu-thalaba': 'أبو ثعلبة',
     'sahl-ibn-sad': 'سهل بن سعد',
+    'abu-said-al-khudri': 'أبو سعيد الخدري',
 }
 
 # ordre d'affichage des تراجم (ordre du livre)
@@ -170,7 +183,7 @@ TARAJIM_ORDER = [
     'abu-dharr', 'muadh-ibn-jabal', 'abdullah-ibn-abbas', 'abu-masud',
     'sufyan-al-thaqafi', 'jabir-ibn-abdullah', 'harith',
     'nawwas-ibn-saman', 'wabisa-ibn-mabad', 'irbad-ibn-sariya',
-    'abu-thalaba', 'sahl-ibn-sad',
+    'abu-thalaba', 'sahl-ibn-sad', 'abu-said-al-khudri',
 ]
 
 
@@ -225,6 +238,8 @@ def tarjama_key(heading):
         return 'abu-thalaba'
     if 'سهل' in heading:
         return 'sahl-ibn-sad'
+    if 'الخدري' in heading:
+        return 'abu-said-al-khudri'
     return None
 
 
@@ -261,6 +276,17 @@ SHARH_TO_TARAJIM = {
     29: ['muadh-ibn-jabal'],
     30: ['abu-thalaba'],
     31: ['sahl-ibn-sad'],
+    32: ['abu-said-al-khudri'],
+    33: ['abdullah-ibn-abbas'],
+    34: ['abu-said-al-khudri'],
+    35: ['abu-hurayra'],
+    36: ['abu-hurayra'],
+    37: ['abdullah-ibn-abbas'],
+    38: ['abu-hurayra'],
+    39: ['abdullah-ibn-abbas'],
+    40: ['abdullah-ibn-omar'],
+    41: [],
+    42: ['anas-ibn-malik'],
 }
 
 # ─── Lecture et découpage en sections ──────────────────────────────────────
@@ -276,12 +302,16 @@ def classify(s):
     m = re.match(r'^الحديث (.+)$', s)
     if m:
         return ('hadith', m.group(1).strip())
+    # ordinal seul (matn des hadiths dont l'en-tête « الحديث » a été perdu)
+    if norm_ord(s) in ORD:
+        return ('hadith', s)
     return (None, s)
 
 
 def norm_ord(w):
-    """Normalise l'ordinal : « شرح الحديث العشرين » (génitif) → « العشرون »."""
-    return re.sub(r'ين$', 'ون', w.strip())
+    """Normalise l'ordinal : « شرح الحديث العشرين » (génitif) → « العشرون » ;
+    et retire le tachkeel (« العِشرون » → « العشرون »)."""
+    return re.sub(r'ين$', 'ون', _strip(w).strip())
 
 
 sections = []
@@ -315,14 +345,15 @@ for sec in sections:
         if key and key not in tarajim:  # garder la première occurrence
             tarajim[key] = {'heading': sec['payload'], 'body': sec['body']}
     elif t == 'intro':
-        intro = sec['body']
+        if intro is None:
+            intro = sec['body']
     elif t == 'hadith':
         num = ORD.get(norm_ord(sec['payload']))
-        if num:
+        if num and num not in hadiths:
             hadiths[num] = sec['body']
     elif t == 'sharh':
         num = ORD.get(norm_ord(sec['payload']))
-        if num:
+        if num and num not in shuruh:
             shuruh[num] = sec['body']
 
 
@@ -563,10 +594,8 @@ _sublevel_index(BOOK_DIR, BOOK_TITLE, 'الشروح',
                 f'<a class="card" href="sharh-tariq/"><span class="dot">١</span><span class="label">{SHARH_TITLE}<span class="sub">{SHEIKH}</span></span></a>',
                 CATEGORY_URL, CATEGORY_TITLE)
 
-# Category index (شروح السنة) — liste le livre
-_sublevel_index(CATEGORY_DIR, CATEGORY_TITLE, 'الكتب',
-                f'<a class="card" href="arbaoun-nawawiyya/"><span class="dot">١</span><span class="label">{BOOK_TITLE}</span></a>',
-                '/', 'الرئيسية')
+# NB : l'index de catégorie (shuruh-assunnah/index.html) est maintenu à la main
+# (il liste aussi الموطأ et الأدب المفرد) — ne pas le régénérer ici.
 
 print(f'{len(tj_lessons)} ترجمة + index → {TARAJIM_DIR}')
 print(f'{len(sh_lessons)} شروح + index → {SHURUH_DIR}')

@@ -42,6 +42,17 @@ def ordinal_to_int(ordinal: str):
 def ar(n: int) -> str:
     return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 
+
+TITLE_CORRECTIONS = {
+    'الناس ثلاثة': 'الناس ثلاثة ومع شرح الحديث لا تشد الرحال إلا إلى ثلاثة مساجد',
+}
+
+
+def clean_title(t: str) -> str:
+    """Titre sans tachkeel + corrections manuelles."""
+    t = t.translate(DIAC).strip()
+    return TITLE_CORRECTIONS.get(t, t)
+
 # ─── Lecture et découpe ────────────────────────────────────────────────────
 lines = SRC.read_text(encoding='utf-8').splitlines()
 
@@ -501,7 +512,7 @@ def category_page(all_lessons):
         items = [x for x in all_lessons if x['category'] == cat]
         cards = '\n'.join(
             f'<a class="card" href="{x["num"]}"><span class="dot">{ar(x["num"])}</span>'
-            f'<span class="label">{H.escape(x["title"])}<span class="sub">{x["label"]}</span></span></a>'
+            f'<span class="label">{H.escape(clean_title(x["title"]))}<span class="sub">{x["label"]}</span></span></a>'
             for x in items)
         sections.append(f'<div class="section-title">{cat} ({len(items)})</div>\n<div class="topics">\n{cards}\n</div>')
     # insérer les sous-catégories mawlid juste après « التوحيد والعقيدة »
@@ -548,7 +559,7 @@ def category_page(all_lessons):
     for _name, _lessons in _by_section.items():
         _cards = '\n'.join(
             f'<a class="card" href="/souhnoun/{d["num"]}"><span class="dot">{ar(d["num"])}</span>'
-            f'<span class="label">{H.escape(d["title"])}</span></a>'
+            f'<span class="label">{H.escape(clean_title(d["title"]))}</span></a>'
             for d in _lessons)
         _found = False
         for _i, _sec in enumerate(sections):

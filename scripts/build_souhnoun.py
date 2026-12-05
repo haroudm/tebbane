@@ -91,6 +91,17 @@ def ar(n):
     return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 
 
+DIAC = str.maketrans({c: None for c in 'ًٌٍَُِّْٰ'})
+TITLE_CORRECTIONS = {
+    'الناس ثلاثة': 'الناس ثلاثة ومع شرح الحديث لا تشد الرحال إلا إلى ثلاثة مساجد',
+}
+
+
+def clean_title(t):
+    t = t.translate(DIAC).strip()
+    return TITLE_CORRECTIONS.get(t, t)
+
+
 CSS = """
       :root { --cream:#faf6ee; --card:#fff; --ink:#3a3528; --green:#1e6b52;
         --green-dark:#15533f; --gold:#b48a3f; --border:#e7dcc3; }
@@ -170,7 +181,7 @@ def build():
     for title, link in items:
         content = contents.get(link, '')
         body, notes = extract(content) if content else ([], [])
-        data.append({'title': title, 'link': link, 'body': body, 'notes': notes})
+        data.append({'title': clean_title(title), 'link': link, 'body': body, 'notes': notes})
 
     # pages
     for f in OUT.glob('[0-9]*.html'):

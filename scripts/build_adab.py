@@ -50,6 +50,28 @@ def clean_title(t):
     return t or '(العنوان غير واضح في المخطوطة)'
 
 
+def parse_fihris(lines):
+    """Extrait les titres de باب depuis le فهرس الموضوعات (source plus fiable que
+    les titres courants, souvent tronqués ou fautifs dans l'OCR)."""
+    fstart = next((i for i, ln in enumerate(lines) if 'فهرس الموضوعات' in ln), None)
+    if fstart is None:
+        return {}
+    fwd = re.compile(r'^[|#\s]*([0-9٠-٩۰-۹]{1,4})\s*(?:\([0-9٠-٩۰-۹]{1,3}\)\s*)?[-–]\s*باب\s*(.*)$')
+    rev = re.compile(r'^[|\s]*[0-9٠-٩۰-۹]{1,4}\s*\|\s*([0-9٠-٩۰-۹]{1,4})\s*[-–]\s*باب\s*(.*)$')
+    lookup = {}
+    for ln in lines[fstart:]:
+        s = strip_tashkeel(ln.strip())
+        m = fwd.match(s) or rev.match(s)
+        if not m:
+            continue
+        n = d2int(m.group(1))
+        t = m.group(2).split('|')[0].strip()
+        t = re.sub(r'\(\s*[0-9٠-٩۰-۹]{1,3}\s*\)', '', t).rstrip(':،. ').strip()
+        if n and t and n not in lookup:
+            lookup[n] = t
+    return lookup
+
+
 INLINE = re.compile(r'\(([0-9٠-٩۰-۹]{1,3})\)')
 
 
@@ -163,6 +185,8 @@ def parse():
         n['text'] = re.sub(r'\s+', ' ', n['text']).strip()
 
     # 4. rattacher hadiths et notes aux chapitres
+    fihris = parse_fihris(lines)
+
     def chapter_of(line_idx):
         if line_idx < chap_pos[0][0]:
             return -1  # avant le premier chapitre (introduction / éditeur)
@@ -174,7 +198,7 @@ def parse():
                 break
         return idx
 
-    chapters = [{'num': n, 'title': t, 'hadiths': [], 'notes': []}
+    chapters = [{'num': n, 'title': fihris.get(n) or t, 'hadiths': [], 'notes': []}
                 for (_li, n, t) in chap_pos]
     for h in hadiths:
         ci = chapter_of(h['line'])

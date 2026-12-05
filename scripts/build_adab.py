@@ -58,6 +58,7 @@ def parse():
 
     # 1. positions des chapitres (corps du livre : on s'arrête au فهرس où les numéros recommencent)
     chap_pos = []
+    line2chap = {}  # ligne du titre de chapitre -> index du chapitre
     prev_num = 0
     for i, ln in enumerate(lines):
         s = strip_tashkeel(ln.strip())
@@ -67,6 +68,7 @@ def parse():
             if num < prev_num:
                 break  # annexe / فهرس : les numéros de باب recommencent
             chap_pos.append((i, num, clean_title(m.group(2))))
+            line2chap[i] = len(chap_pos) - 1
             prev_num = num
 
     # 2. parse global (hadiths + notes) avec ligne de départ, pour gérer les
@@ -74,17 +76,25 @@ def parse():
     hadiths = []   # {'num','text','line'}
     notes = []     # {'n','text','line'}
     markers = []   # (note_num, hadith_idx) pour rattacher la note au hadith
+    chap_markers = []  # (note_num, chapitre_idx) : notes de titre de chapitre
     in_foot = False
     cur_note = None
 
     def push_note(n, text, j):
         owner = None
-        for (mn, mi) in markers:
+        chap_owner = None
+        for (mn, ci) in chap_markers:
             if mn == n:
-                owner = mi
-        if owner is None and hadiths:
+                chap_owner = ci
+                break
+        if chap_owner is None:
+            for (mn, mi) in markers:
+                if mn == n:
+                    owner = mi
+                    break
+        if owner is None and chap_owner is None and hadiths:
             owner = len(hadiths) - 1
-        d = {'n': n, 'text': text, 'line': j, 'owner': owner}
+        d = {'n': n, 'text': text, 'line': j, 'owner': owner, 'chap_owner': chap_owner}
         notes.append(d)
         return d
 
@@ -96,10 +106,20 @@ def parse():
             in_foot = False
             cur_note = None
             markers.clear()  # la numérotation des notes recommence à chaque page
+            chap_markers.clear()
             continue
         if s in ('---', '---|---|---'):
             in_foot = False
             cur_note = None
+            continue
+        # titre de chapitre : ne pas le mêler au texte du hadith précédent
+        cm = CHAPTER.match(strip_tashkeel(s))
+        if cm:
+            in_foot = False
+            cur_note = None
+            if j in line2chap:
+                for mm in INLINE.finditer(cm.group(2)):
+                    chap_markers.append((d2int(mm.group(1)), line2chap[j]))
             continue
         # suite inter-page d'une note (ligne commençant par '=')
         if s.startswith('=') and not s.startswith('=='):
@@ -107,10 +127,10 @@ def parse():
             if notes and re.search(r'[\u0621-\u064a]', body):
                 notes[-1]['text'] = (notes[-1]['text'] + ' ' + body).strip()
             continue
-        hm = HADITH.match(strip_tashkeel(s))
+        hm = HADITH.match(strip_tashkeel(s.replace('*', '')))
         if hm:
             hnum = d2int(hm.group(1))
-            body = re.sub(r'^[0-9٠-٩۰-۹]{1,4}\s*[-–]\s*', '', s)
+            body = re.sub(r'^\*{0,2}\s*[0-9٠-٩۰-۹]{1,4}\s*[-–]\s*\*{0,2}\s*', '', s)
             hadiths.append({'num': hnum, 'text': body, 'line': j})
             in_foot = False
             cur_note = None
@@ -161,7 +181,14 @@ def parse():
         if ci >= 0:
             chapters[ci]['hadiths'].append(h)
     for n in notes:
-        ci = chapter_of(n['line'])
+        # rattacher la note au chapitre du hadith qu'elle annote (et non à sa
+        # ligne physique, car les notes sont regroupées en bas de page)
+        if n.get('chap_owner') is not None:
+            ci = n['chap_owner']  # note de titre de chapitre
+        elif n.get('owner') is not None and 0 <= n['owner'] < len(hadiths):
+            ci = chapter_of(hadiths[n['owner']]['line'])
+        else:
+            ci = chapter_of(n['line'])
         if ci >= 0:
             chapters[ci]['notes'].append(n)
 

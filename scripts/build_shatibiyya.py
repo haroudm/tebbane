@@ -223,7 +223,7 @@ def _shell(title, sub_html, nav_html, body_html, audio_html=''):
 
 
 AUDIO_1 = ('      <div class="audio">\n'
-           '        <div class="alabel">🎧 تلاوة الخطبة — الشيخ عبد الرشيد علي صوفي</div>\n'
+           '        <div class="alabel">🎧 تلاوة الخطبة</div>\n'
            '        <audio controls preload="none" src="/shatibiyya/audio/shatibiyya-1.mp3"></audio>\n'
            '      </div>')
 

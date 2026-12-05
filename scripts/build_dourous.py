@@ -539,13 +539,30 @@ def category_page(all_lessons):
         '<a class="card" href="/tark-al-amal-yawm-al-jumua"><span class="dot">١</span>'
         '<span class="label">تحرير مذهب السادة المالكية في ترك العمل يوم الجمعة</span></a>\n'
         '</div>')
-    # recueil externe : الدّروس العامّة (سحنون)
-    sections.append(
-        '<div class="section-title">الدّروس العامّة — موقع سحنون (496)</div>\n'
-        '<div class="topics">\n'
-        '<a class="card" href="/souhnoun/"><span class="dot">٤٩٦</span>'
-        '<span class="label">الدّروس العامّة<span class="sub">498 مقالاً من موقع سحنون</span></span></a>\n'
-        '</div>')
+    # leçons souhnoun : injectées dans les sections par thème (ou section nouvelle)
+    import json as _json
+    _souhnoun = _json.loads((Path(__file__).parent / 'souhnoun_sections.json').read_text(encoding='utf-8'))
+    _by_section = {}
+    for d in _souhnoun:
+        _by_section.setdefault(d['section'], []).append(d)
+    for _name, _lessons in _by_section.items():
+        _cards = '\n'.join(
+            f'<a class="card" href="/souhnoun/{d["num"]}"><span class="dot">{ar(d["num"])}</span>'
+            f'<span class="label">{H.escape(d["title"])}</span></a>'
+            for d in _lessons)
+        _found = False
+        for _i, _sec in enumerate(sections):
+            if _sec.startswith(f'<div class="section-title">{_name}'):
+                _sec = re.sub(r'\((\d+)\)</div>',
+                              lambda m: f'({int(m.group(1)) + len(_lessons)})</div>', _sec, count=1)
+                _idx = _sec.rfind('</div>')
+                _sec = _sec[:_idx] + _cards + '\n' + _sec[_idx:]
+                sections[_i] = _sec
+                _found = True
+                break
+        if not _found:
+            sections.append(f'<div class="section-title">{_name} ({len(_lessons)})</div>\n'
+                            f'<div class="topics">\n{_cards}\n</div>')
     sections_html = '\n'.join(sections)
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">

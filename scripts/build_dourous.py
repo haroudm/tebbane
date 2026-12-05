@@ -574,7 +574,24 @@ def category_page(all_lessons):
         if not _found:
             sections.append(f'<div class="section-title">{_name} ({len(_lessons)})</div>\n'
                             f'<div class="topics">\n{_cards}\n</div>')
+    # renombrer les puces séquentiellement dans chaque section (uniformisation)
+    def renumber_all(html):
+        parts = re.split(r'(<div class="section-title">[^<]*</div>)', html)
+        out = []
+        counter = 0
+        for part in parts:
+            if part.startswith('<div class="section-title">'):
+                out.append(part)
+                counter = 0
+            else:
+                def repl(m):
+                    nonlocal counter
+                    counter += 1
+                    return f'<span class="dot">{ar(counter)}</span>'
+                out.append(re.sub(r'<span class="dot">[^<]*</span>', repl, part))
+        return ''.join(out)
     sections_html = '\n'.join(sections)
+    sections_html = renumber_all(sections_html)
     # retirer les compteurs de cours des titres de section : « اسم (7) » → « اسم »
     sections_html = re.sub(r'(<div class="section-title">[^<]*?)\s*\(\d+\)</div>',
                            r'\1</div>', sections_html)

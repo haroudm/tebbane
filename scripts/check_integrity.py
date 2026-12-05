@@ -82,6 +82,12 @@ idx = read('tarajim/index.html')
 for n in nums:
     check(f'href="{n}.html"' in idx, f'LIEN manquant: tarajim/index.html ne référence pas {n}.html')
 
+# ─── 5. étiquettes de l'index tarajim portent un honorifique ─────────────
+for m in re.finditer(r'<span class="label">([^<]+)</span>', idx):
+    label = m.group(1).strip()
+    if not re.search(r'رضي الله عنه|رضي الله عنها|رحمه الله', label):
+        check(False, f'HONORIFIQUE manquant dans l\'index: « {label} »')
+
 # ─── résultat ──────────────────────────────────────────────────────────────
 if errors:
     print('ÉCHEC de non-régression :')

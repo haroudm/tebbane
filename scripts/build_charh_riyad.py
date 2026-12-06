@@ -143,16 +143,16 @@ def render(blocks):
     for typ, txt in blocks:
         if typ == 'hadith':
             if buf:
-                html.append('<p>' + ' '.join(H.escape(strip_tashkeel(x)) for x in buf) + '</p>')
+                html.append('<p>' + ' '.join(H.escape(x) for x in buf) + '</p>')
                 buf = []
-            # surligner le verset coranique ﴿...﴾ en vert
-            h = H.escape(strip_tashkeel(txt))
+            # surligner le verset coranique ﴿...﴾ en vert (tachkeel conservé)
+            h = H.escape(txt)
             h = re.sub(r'﴿[^﴾]*﴾', lambda m: f'<span class="q">{m.group(0)}</span>', h)
             html.append('<div class="matn">' + h + '</div>')
         else:
             buf.append(txt)
     if buf:
-        html.append('<p>' + ' '.join(H.escape(strip_tashkeel(x)) for x in buf) + '</p>')
+        html.append('<p>' + ' '.join(H.escape(x) for x in buf) + '</p>')
     return '\n'.join(html)
 
 

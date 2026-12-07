@@ -81,7 +81,8 @@ son tafseer (interprétation mot-à-mot).
 - **Texte du tafseer** : `tafseer/<sourate>.html` (blocs mot-à-mot, 114 sourates).
   C'est la **seule source** du tafseer.
 - **Versets cités dans le livre** : en **Hafs**, alignés sur
-  `quran_hafs_alignedwithTafseer.json` (dépôt `geberlms`).
+  `quran_hafs_alignedwithTafseer.json` — source de vérité dans le dépôt `geberlms` :
+  `geberlms/input/forcastedcourses/qurandb/tafseerinput/quran_hafs_alignedwithTafseer.json`.
   **Pas de conversion vers Warsh** (décision annulée).
 
 ### Méthode d'extraction automatique (`_insert_tafseer.py`)

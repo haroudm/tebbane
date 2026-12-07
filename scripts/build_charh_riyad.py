@@ -92,67 +92,117 @@ LESSONS = [
 
 LINES = SRC.read_text(encoding='utf-8').splitlines()
 
-PAGE_MARK = re.compile(r'^[٠-٩0-9]{1,4}$')
-# lignes à ignorer (têtes de page, séparateurs, index)
-SKIP_FULL = re.compile(r'^(قطوف الرياحين|في شَرْحِ رِيَاضِ الصَّالِحِين|جمع|الدّكتور كمال|الجزء|شركة دار|ملتزم الطبع|الطبعة|بسم الله الرحمن الرحيم|# فهرس|فهرس المواضيع)$')
-BAB_HEADER = re.compile(r'^[# ]{0,4}[٠-٩0-9۰-۹]{1,2}\s*[-ـ–—]\s*باب')
+DIG = '٠-٩0-9۰-۹'
+PAGE_MARK = re.compile(rf'^[{DIG}]{{1,4}}$')
+FOOTNOTE = re.compile(rf'^\(\s*[{DIG}]+\s*\).*$')
+SKIP_FULL = re.compile(r'^(قطوف الرياحين|في شَرْحِ|جمع|الدّكتور|الجزء|شركة|ملتزم|الطبعة|بسم الله|فهرس).*')
+BAB_HEADER = re.compile(rf'^[# ]{{0,4}}[{DIG}]{{1,2}}\s*[-ـ–—]\s*باب')
+HADITH_START = re.compile(rf'^[{DIG}]{{1,3}}\s*[-ـ–—]\s+(?!باب)')
+STANDALONE_MATN = re.compile(rf'^[{DIG}]{{1,3}}\s*[-ـ–—]\s*(وَعَنْ|عَنْ|قَالَ|وَقَالَ)')
+VERSE_START = re.compile(r'^(قال الله تعالى|قال تعالى)')
 
 
-def is_toc_zone(i):
-    # zones des index (fins de partie)
-    return (10258 <= i + 1 <= 10334) or (i + 1 >= 21290)
+def clean(s):
+    s = s.strip()
+    if not s:
+        return None
+    if PAGE_MARK.match(s):
+        return None
+    if FOOTNOTE.match(s):
+        return None
+    if SKIP_FULL.match(s):
+        return None
+    if BAB_HEADER.match(s):
+        return None
+    s = re.sub(r'^#{1,6}\s*', '', s).replace('**', '').strip()
+    return s or None
 
 
-def hadith_line(s):
-    # ligne de matn de hadith : « N - وَعَنْ/عَنْ/قَالَ ... » (avec tachkeel)
-    if not re.match(r'^[٠-٩0-9]{1,3}\s*[-ـ–—]\s*(وَعَنْ|عَنْ|قَالَ|وَقَالَ)', s):
-        return False
-    return len(DIAC_RE.findall(s)) >= 5
+def split_hadith(text):
+    """Sépare le matn (fragments entre parenthèses + queue jusqu'à رواه/متفق) du شرح."""
+    matn, sharh, depth, buf = [], [], 0, ''
+    for ch in text:
+        if ch == '(':
+            if depth == 0:
+                if buf.strip():
+                    sharh.append(buf)
+                buf = ''
+            else:
+                buf += ch
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+            if depth == 0:
+                matn.append(buf)
+                buf = ''
+            else:
+                buf += ch
+        else:
+            buf += ch
+    if depth > 0:  # parenthèse non fermée : matn jusqu'à la source
+        m = re.search(r'(رواه|متفق عليه)', buf)
+        if m:
+            matn.append(buf[:m.start()].lstrip('(').strip())
+            matn.append(buf[m.start():].strip())
+        else:
+            matn.append(buf.lstrip('(').strip())
+    else:
+        if buf.strip():
+            sharh.append(buf)
+    matn_txt = ' '.join(p.strip() for p in matn if p.strip())
+    sharh_txt = ' '.join(p.strip() for p in sharh if p.strip())
+    return matn_txt, sharh_txt
 
 
 def extract(start_1, end_1):
-    out = []  # (type, texte)
-    for i in range(start_1 - 1, end_1 - 1):
-        s = LINES[i].strip()
-        if not s:
+    cl = [c for c in (clean(LINES[i]) for i in range(start_1 - 1, end_1 - 1)) if c]
+    blocks = []
+    buf = []
+
+    def flush():
+        if buf:
+            blocks.append(('txt', ' '.join(buf)))
+            buf.clear()
+
+    i = 0
+    while i < len(cl):
+        s = cl[i]
+        if HADITH_START.match(s):
+            flush()
+            if STANDALONE_MATN.match(s) and len(DIAC_RE.findall(s)) >= 5:
+                # matn autonome (vocalisé) : redondant avec les fragments parenthésés → on le saute
+                h = []
+                i += 1
+            else:
+                h = [s]
+                i += 1
+            while i < len(cl) and not HADITH_START.match(cl[i]) and not VERSE_START.match(cl[i]):
+                h.append(cl[i])
+                i += 1
+            matn, sharh = split_hadith(' '.join(h))
+            if matn:
+                blocks.append(('matn', matn))
+            if sharh:
+                blocks.append(('txt', sharh))
             continue
-        if PAGE_MARK.match(s):
-            continue
-        if SKIP_FULL.match(s):
-            continue
-        if BAB_HEADER.match(s):
-            continue
-        if is_toc_zone(i):
-            continue
-        # nettoyer le markdown résiduel (##, **)
-        s = re.sub(r'^#{1,6}\s*', '', s)
-        s = s.replace('**', '')
-        if not s.strip():
-            continue
-        if hadith_line(s):
-            out.append(('hadith', s))
-        else:
-            out.append(('txt', s))
-    return out
+        buf.append(s)
+        i += 1
+    flush()
+    return blocks
+
+
+def highlight_verses(s):
+    s = H.escape(s)
+    return re.sub(r'﴿[^﴾]*﴾', lambda m: f'<span class="q">{m.group(0)}</span>', s)
 
 
 def render(blocks):
-    # regrouper les blocs txt en paragraphes (couper aux fins de phrase)
     html = []
-    buf = []
     for typ, txt in blocks:
-        if typ == 'hadith':
-            if buf:
-                html.append('<p>' + ' '.join(H.escape(x) for x in buf) + '</p>')
-                buf = []
-            # surligner le verset coranique ﴿...﴾ en vert (tachkeel conservé)
-            h = H.escape(txt)
-            h = re.sub(r'﴿[^﴾]*﴾', lambda m: f'<span class="q">{m.group(0)}</span>', h)
-            html.append('<div class="matn">' + h + '</div>')
+        if typ == 'matn':
+            html.append('<div class="matn">' + highlight_verses(txt) + '</div>')
         else:
-            buf.append(txt)
-    if buf:
-        html.append('<p>' + ' '.join(H.escape(x) for x in buf) + '</p>')
+            html.append('<p>' + highlight_verses(txt) + '</p>')
     return '\n'.join(html)
 
 

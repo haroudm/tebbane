@@ -36,6 +36,12 @@ DIAC_RE = re.compile(r'[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\u0610-\u061A]')
 def strip_tashkeel(s: str) -> str:
     return DIAC_RE.sub('', s)
 
+# RÈGLE PERMANENTE : aucune mention de المكتبة الشاملة (Shamela) dans le contenu publié.
+SHAMELA_RE = re.compile(r'(تم إعداد هذا الملف.*?المكتبة الشاملة.*?|www\.shamela\.ws|المكتبة الشاملة)', re.S | re.I)
+
+def strip_shamela(text: str) -> str:
+    return SHAMELA_RE.sub('', text)
+
 # normalisation de matching : tachkeel + alef/hamza/ya/waw unifiés, espaces conservés
 def match_norm(s: str) -> str:
     import unicodedata
@@ -244,7 +250,6 @@ h1 { margin:.6rem 0 0; font-size:clamp(1.3rem,4vw,1.8rem); font-weight:700; colo
 .sec-title { margin:1.5rem 0 .6rem; padding:.55rem 1rem; border-radius:9px; font-size:1.15rem; font-weight:700; }
 .sec-matn { background:#eef6ef; color:#1a5c3a; border:1px solid #bcd9c6; }
 .sec-sharh { background:#eaf2fb; color:#1e4e79; border:1px solid #bcd3e8; }
-.sec-lughawi { background:#f6efe4; color:#7a5c20; border:1px solid #e0d4b4; }
 .sec-sub { display:block; font-size:.78rem; font-weight:400; color:#7a6f58; margin-top:.1rem; }
 article { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.5rem 1.4rem; font-size:1.08rem; text-align:justify; }
 article p { margin:.7rem 0; color:#44403c; }
@@ -267,7 +272,7 @@ b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y
 for(var k in p){p[k].classList.remove('active');}p[x.dataset.pane].classList.add('active');});});})();
 </script>"""
 
-def lesson_html(gn, title, matn_html, oral_html, ling_html, prev_href, next_href, chapter_ayah=''):
+def lesson_html(gn, title, matn_html, oral_html, prev_href, next_href, chapter_ayah=''):
     return f"""<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -299,12 +304,8 @@ def lesson_html(gn, title, matn_html, oral_html, ling_html, prev_href, next_href
 <h2 class="sec-title sec-sharh">الشيخ وليد<span class="sec-sub">نزهة الطالبين بشرح رياض الصالحين</span></h2>
 <div class="oral">{oral_html}</div>
 </section>
-<section>
-<h2 class="sec-title sec-lughawi">د. كمال الحوت<span class="sec-sub">قطوف الرياحين في شرح رياض الصالحين</span></h2>
-{ling_html}
-</section>
 </article>
-<footer>الرياض الصالحين — الإمام النووي · الشرح: د. وليد السمامعة · اللغوي: د. كمال الحوت</footer>
+<footer>الرياض الصالحين — الإمام النووي · الشرح: الشيخ وليد السمامعة</footer>
 </div>
 </body>
 </html>
@@ -344,15 +345,6 @@ def main():
     for gn in range(1, 16):
         lessons.append((f'{gn}.html', hadith_title(gn), gn))
 
-    # intro : explication détaillée = introduction du charh (قطوف الرياحين)
-    charh_lines = CHARH.read_text(encoding='utf-8').splitlines()
-    charh_intro = []
-    for i, l in enumerate(charh_lines):
-        if re.match(r'^[٠-٩0-9]+\s*[-–—]\s*باب', ndigits(l.strip())):
-            break
-        charh_intro.append(l)
-    intro_ling = '\n'.join(charh_intro)
-
     # intro orale (épisodes 1-2)
     intro_oral = clean_oral(load_episode(1) + '\n\n' + load_episode(2))
     # matn : مقدمة المؤلف
@@ -370,20 +362,15 @@ def main():
     idx = intro_matn.find('مقدمة المؤلف')
     if idx >= 0:
         intro_matn = intro_matn[idx:]
+    intro_matn = strip_shamela(intro_matn)
 
     def render_matn(gn):
         ch = hadiths[gn]['chapter']
         ayah = ''
         if ch in chapters and chapters[ch]['intro']:
             ayah = '<div class="chapter-ayah">' + H.escape(' '.join(chapters[ch]['intro'])) + '</div>'
-        m = H.escape(strip_tashkeel(hadiths[gn]['matn']))
+        m = H.escape(strip_shamela(strip_tashkeel(hadiths[gn]['matn'])))
         return ayah + f'<div class="matn">{m}</div>'
-
-    def render_ling(gn):
-        t = ling.get(gn, '')
-        if not t:
-            return '<p>لا يوجد شرح لغوي لهذا الحديث.</p>'
-        return para_html(t)
 
     def render_oral(gn):
         t = oral.get(gn, '')
@@ -398,10 +385,9 @@ def main():
         if gn is None:
             m = f'<div class="matn">{H.escape(intro_matn)}</div>'
             o = para_html(intro_oral)
-            l = para_html(intro_ling)
-            html = lesson_html(gn, title, m, o, l, prev_href, next_href)
+            html = lesson_html(gn, title, m, o, prev_href, next_href)
         else:
-            html = lesson_html(gn, title, render_matn(gn), render_oral(gn), render_ling(gn), prev_href, next_href)
+            html = lesson_html(gn, title, render_matn(gn), render_oral(gn), prev_href, next_href)
         (OUT / fname).write_text(html, encoding='utf-8')
         print('écrit', fname, title[:50])
 

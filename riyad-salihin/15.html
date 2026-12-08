@@ -20,12 +20,11 @@ h1 { margin:.6rem 0 0; font-size:clamp(1.3rem,4vw,1.8rem); font-weight:700; colo
 .sub { margin-top:.4rem; color:#7a6f58; font-size:1rem; }
 .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid var(--border); border-radius:10px; background:var(--card); }
 .vnav a { font-family:inherit; font-size:1rem; padding:.3rem .9rem; text-decoration:none; background:var(--green); color:#fff; border-radius:8px; }
-.tabs { display:flex; gap:.4rem; justify-content:center; margin:0 0 1rem; }
-.tabs button { font-family:inherit; font-size:1rem; padding:.4rem 1.1rem; cursor:pointer; background:#e9e1cf; color:var(--ink); border:1px solid var(--border); border-radius:9px 9px 0 0; }
-.tabs button.active { background:var(--green); color:#fff; border-color:var(--green); }
+.sec-title { margin:1.5rem 0 .6rem; padding:.55rem 1rem; border-radius:9px; font-size:1.15rem; font-weight:700; }
+.sec-matn { background:#eef6ef; color:#1a5c3a; border:1px solid #bcd9c6; }
+.sec-sharh { background:#eaf2fb; color:#1e4e79; border:1px solid #bcd3e8; }
+.sec-lughawi { background:#f6efe4; color:#7a5c20; border:1px solid #e0d4b4; }
 article { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.5rem 1.4rem; font-size:1.08rem; text-align:justify; }
-.pane { display:none; }
-.pane.active { display:block; }
 article p { margin:.7rem 0; color:#44403c; }
 .matn { background:#eef6ef; border:1px solid #bcd9c6; border-radius:10px; padding:.8rem 1rem; color:#1a5c3a; font-weight:600; }
 .oral { white-space:pre-wrap; }
@@ -45,15 +44,18 @@ footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; 
 <p class="sub">رياض الصالحين — متن — شرح — لغوي</p>
 </header>
 <div class="vnav"><a href="14.html">← السابق</a><a href="/riyad-salihin/">↑ الفهرس</a><a href="15.html">التالي →</a></div>
-<div class="tabs">
-<button class="active" data-pane="matn">المتن</button>
-<button data-pane="sharh">الشرح</button>
-<button data-pane="lughawi">اللغوي</button>
-</div>
 <article>
-<div class="pane active" id="pane-matn"><div class="chapter-ayah">قَالَ الله تَعَالَى: {يَا أَيُّهَا الَّذِينَ آمَنُوا اصْبِرُوا وَصَابِرُوا} \[آل عمران: 200\] وقال تعالى: {وَلَنَبْلُوَنَّكُمْ بِشَيْءٍ مِنَ الْخَوْفِ وَالْجُوعِ وَنَقْصٍ مِنَ الْأَمْوَالِ وَالْأَنْفُسِ وَالثَّمَرَاتِ وَبَشِّرِ الصَّابِرِينَ} \[البقرة: 155\] وَقالَ تَعَالَى: {إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُمْ بِغَيْرِ حِسَابٍ} \[الزمر: 10\] وَقالَ تَعَالَى: {وَلَمَنْ صَبَرَ وَغَفَرَ إِنَّ ذَلِكَ لَمِنْ عَزْمِ الْأُمُورِ} \[الشورى: 43\] وَقالَ تَعَالَى: {اسْتَعِينُوا بِالصَّبْرِ وَالصَّلاةِ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ} \[البقرة: 153\] وَقالَ تَعَالَى: {وَلَنَبْلُوَنَّكُمْ حَتَّى نَعْلَمَ الْمُجَاهِدِينَ مِنْكُمْ وَالصَّابِرِينَ} \[محمد: 31\] وَالآياتُ في الأمر بالصَّبْر وَبَيانِ فَضْلهِ كَثيرةٌ مَعْرُوفةٌ.</div><div class="matn">وعن أبي حمزة أنس بن مالك الأنصاري خادم رسول الله صلى الله عليه وسلم، رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: &quot;لله أفرح بتوبة عبده من أحدكم سقط على بعيره وقد أضله في أرض فلاة &quot;متفق عليه. وفي رواية لمسلم: &quot;لله أشد فرحا بتوبة عبده حين يتوب إليه من أحدكم كان على راحلته بأرض فلاة، فانفلتت منه وعليها طعامه وشرابه فأيس منها، فأتى شجرة فاضطجع في ظلها، وقد أيس من راحلته، فبينما هو كذلك إذ هو بها قائمة عنده، فأخذ بخطامها ثم قال من شدة الفرح: اللهم أنت عبدي وأنا ربك، أخطأ من شدة الفرح&quot;.</div></div>
-<div class="pane" id="pane-sharh"><div class="oral"><p>لا توجد حلقة صوتية لهذا الحديث.</p></div></div>
-<div class="pane" id="pane-lughawi"><p>١٥ - (وعن أبي حمزة بالحاء المهملة المفتوحة كني بذلك ببقلة فيها
+<section>
+<h2 class="sec-title sec-matn">المتن — رياض الصالحين</h2>
+<div class="chapter-ayah">قَالَ الله تَعَالَى: {يَا أَيُّهَا الَّذِينَ آمَنُوا اصْبِرُوا وَصَابِرُوا} \[آل عمران: 200\] وقال تعالى: {وَلَنَبْلُوَنَّكُمْ بِشَيْءٍ مِنَ الْخَوْفِ وَالْجُوعِ وَنَقْصٍ مِنَ الْأَمْوَالِ وَالْأَنْفُسِ وَالثَّمَرَاتِ وَبَشِّرِ الصَّابِرِينَ} \[البقرة: 155\] وَقالَ تَعَالَى: {إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُمْ بِغَيْرِ حِسَابٍ} \[الزمر: 10\] وَقالَ تَعَالَى: {وَلَمَنْ صَبَرَ وَغَفَرَ إِنَّ ذَلِكَ لَمِنْ عَزْمِ الْأُمُورِ} \[الشورى: 43\] وَقالَ تَعَالَى: {اسْتَعِينُوا بِالصَّبْرِ وَالصَّلاةِ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ} \[البقرة: 153\] وَقالَ تَعَالَى: {وَلَنَبْلُوَنَّكُمْ حَتَّى نَعْلَمَ الْمُجَاهِدِينَ مِنْكُمْ وَالصَّابِرِينَ} \[محمد: 31\] وَالآياتُ في الأمر بالصَّبْر وَبَيانِ فَضْلهِ كَثيرةٌ مَعْرُوفةٌ.</div><div class="matn">وعن أبي حمزة أنس بن مالك الأنصاري خادم رسول الله صلى الله عليه وسلم، رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: &quot;لله أفرح بتوبة عبده من أحدكم سقط على بعيره وقد أضله في أرض فلاة &quot;متفق عليه. وفي رواية لمسلم: &quot;لله أشد فرحا بتوبة عبده حين يتوب إليه من أحدكم كان على راحلته بأرض فلاة، فانفلتت منه وعليها طعامه وشرابه فأيس منها، فأتى شجرة فاضطجع في ظلها، وقد أيس من راحلته، فبينما هو كذلك إذ هو بها قائمة عنده، فأخذ بخطامها ثم قال من شدة الفرح: اللهم أنت عبدي وأنا ربك، أخطأ من شدة الفرح&quot;.</div>
+</section>
+<section>
+<h2 class="sec-title sec-sharh">الشرح — الشيخ وليد السمامعة</h2>
+<div class="oral"><p>لا توجد حلقة صوتية لهذا الحديث.</p></div>
+</section>
+<section>
+<h2 class="sec-title sec-lughawi">الشرح اللغوي — د. كمال الحوت</h2>
+<p>١٥ - (وعن أبي حمزة بالحاء المهملة المفتوحة كني بذلك ببقلة فيها
 حموذة أي حموضة كان يحبها (أنس) بفتح أوليه (ابن مالك) بن النضر</p><p>(1) الاستغفار والتوبة قد يكونان لذنب سبق وقد يكونان لمعنى الستر ستر القبيح أما للنبي
 فهو لطلب رفع الدرجات.</p><p>٦٣</p><p>الْأَنْصَارِيِّ رَضِيَ اللَّهُ عَنْهُ خَادِمِ رَسُولِ اللَّهِ ﷺ رَضِيَ اللَّهُ عَنْهُ قَالَ:
 قَالَ رَسُولُ اللَّهِ ﷺ : «لَلَّهُ أَفْرَحُ بِتَوْبَةِ عَبْدِهِ مِنْ أَحَدِكُمْ سَقَطَ عَلَى
@@ -113,14 +115,10 @@ footer { margin-top:2.5rem; text-align:center; font-size:.85rem; color:#a89a7d; 
 _____________________________________________________________
 فهو الزمام (ثم قال من) أجل (شدة الفرح) لدهشه بل ربما قال (اللهم
 أنت عبدي وأنا ربك) وقوله : (أخطأ من شدة الفرح) أي تجاوز الصواب
-من أجل شدة الفرح.</p></div>
+من أجل شدة الفرح.</p>
+</section>
 </article>
 <footer>الرياض الصالحين — الإمام النووي · الشرح: د. وليد السمامعة · اللغوي: د. كمال الحوت</footer>
 </div>
-<script>
-(function(){var b=document.querySelectorAll('.tabs button');var p={matn:document.getElementById('pane-matn'),sharh:document.getElementById('pane-sharh'),lughawi:document.getElementById('pane-lughawi')};
-b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.classList.remove('active');});x.classList.add('active');
-for(var k in p){p[k].classList.remove('active');}p[x.dataset.pane].classList.add('active');});});})();
-</script>
 </body>
 </html>

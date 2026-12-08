@@ -241,12 +241,11 @@ h1 { margin:.6rem 0 0; font-size:clamp(1.3rem,4vw,1.8rem); font-weight:700; colo
 .sub { margin-top:.4rem; color:#7a6f58; font-size:1rem; }
 .vnav { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; padding:.6rem .8rem; margin-bottom:1rem; border:1px solid var(--border); border-radius:10px; background:var(--card); }
 .vnav a { font-family:inherit; font-size:1rem; padding:.3rem .9rem; text-decoration:none; background:var(--green); color:#fff; border-radius:8px; }
-.tabs { display:flex; gap:.4rem; justify-content:center; margin:0 0 1rem; }
-.tabs button { font-family:inherit; font-size:1rem; padding:.4rem 1.1rem; cursor:pointer; background:#e9e1cf; color:var(--ink); border:1px solid var(--border); border-radius:9px 9px 0 0; }
-.tabs button.active { background:var(--green); color:#fff; border-color:var(--green); }
+.sec-title { margin:1.5rem 0 .6rem; padding:.55rem 1rem; border-radius:9px; font-size:1.15rem; font-weight:700; }
+.sec-matn { background:#eef6ef; color:#1a5c3a; border:1px solid #bcd9c6; }
+.sec-sharh { background:#eaf2fb; color:#1e4e79; border:1px solid #bcd3e8; }
+.sec-lughawi { background:#f6efe4; color:#7a5c20; border:1px solid #e0d4b4; }
 article { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.5rem 1.4rem; font-size:1.08rem; text-align:justify; }
-.pane { display:none; }
-.pane.active { display:block; }
 article p { margin:.7rem 0; color:#44403c; }
 .matn { background:#eef6ef; border:1px solid #bcd9c6; border-radius:10px; padding:.8rem 1rem; color:#1a5c3a; font-weight:600; }
 .oral { white-space:pre-wrap; }
@@ -289,19 +288,22 @@ def lesson_html(gn, title, matn_html, oral_html, ling_html, prev_href, next_href
 <p class="sub">{SERIES} — {SUB}</p>
 </header>
 <div class="vnav"><a href="{prev_href}">← السابق</a><a href="/riyad-salihin/">↑ الفهرس</a><a href="{next_href}">التالي →</a></div>
-<div class="tabs">
-<button class="active" data-pane="matn">المتن</button>
-<button data-pane="sharh">الشرح</button>
-<button data-pane="lughawi">اللغوي</button>
-</div>
 <article>
-<div class="pane active" id="pane-matn">{chapter_ayah}{matn_html}</div>
-<div class="pane" id="pane-sharh"><div class="oral">{oral_html}</div></div>
-<div class="pane" id="pane-lughawi">{ling_html}</div>
+<section>
+<h2 class="sec-title sec-matn">المتن — رياض الصالحين</h2>
+{chapter_ayah}{matn_html}
+</section>
+<section>
+<h2 class="sec-title sec-sharh">الشرح — الشيخ وليد السمامعة</h2>
+<div class="oral">{oral_html}</div>
+</section>
+<section>
+<h2 class="sec-title sec-lughawi">الشرح اللغوي — د. كمال الحوت</h2>
+{ling_html}
+</section>
 </article>
 <footer>الرياض الصالحين — الإمام النووي · الشرح: د. وليد السمامعة · اللغوي: د. كمال الحوت</footer>
 </div>
-{TABS_JS}
 </body>
 </html>
 """
@@ -339,6 +341,15 @@ def main():
     lessons.append(('0.html', 'المقدمة والتعريف بالإمام النووي', None))
     for gn in range(1, 16):
         lessons.append((f'{gn}.html', hadith_title(gn), gn))
+
+    # intro : explication détaillée = introduction du charh (قطوف الرياحين)
+    charh_lines = CHARH.read_text(encoding='utf-8').splitlines()
+    charh_intro = []
+    for i, l in enumerate(charh_lines):
+        if re.match(r'^[٠-٩0-9]+\s*[-–—]\s*باب', ndigits(l.strip())):
+            break
+        charh_intro.append(l)
+    intro_ling = '\n'.join(charh_intro)
 
     # intro orale (épisodes 1-2)
     intro_oral = clean_oral(load_episode(1) + '\n\n' + load_episode(2))
@@ -385,7 +396,7 @@ def main():
         if gn is None:
             m = f'<div class="matn">{H.escape(intro_matn)}</div>'
             o = para_html(intro_oral)
-            l = '<p>هذه المقدمة تشمل التعريف بالإمام النووي وكتابه.</p>'
+            l = para_html(intro_ling)
             html = lesson_html(gn, title, m, o, l, prev_href, next_href)
         else:
             html = lesson_html(gn, title, render_matn(gn), render_oral(gn), render_ling(gn), prev_href, next_href)

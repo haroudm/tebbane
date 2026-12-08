@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Riyad as-Salihin — Lot 1 (nouvelle approche : 3 niveaux par hadith).
+"""Riyad as-Salihin — Lot 1 (nouvelle approche : 2 niveaux par hadith).
 
-Une leçon = un hadith, trois onglets :
-  - متن      : le texte du hadith (رياض الصالحين, Shamela)
-  - شرح      : la transcription orale nettoyée (نزهة الطالبين — وليد السمامعة)
-  - لغوي     : le commentaire linguistique formel (قطوف الرياحين — كمال الحوت)
+Une leçon = un hadith, deux sections :
+  - متن      : le texte du hadith (رياض الصالحين)
+  - الشيخ وليد : la transcription orale nettoyée (نزهة الطالبين)
 
 Lot 1 = introduction (épisodes 1-2) + باب الإخلاص (hadiths 1-12) + باب التوبة
 (hadiths 13-15).
@@ -19,11 +18,10 @@ OUT = ROOT / 'riyad-salihin'
 OUT.mkdir(parents=True, exist_ok=True)
 
 MATN = OCR / 'رياض الصاحين (1).md'
-CHARH = OCR / 'CHARH RIYAD SAALIHIINE_ocr_gemini.md'
 EPISODES = sorted(OCR.glob('0*.md'))
 
 SERIES = 'رياض الصالحين'
-SUB = 'متن — شرح — لغوي'
+SUB = 'متن — شرح'
 
 # ─── Normalisation ───────────────────────────────────────────────────────
 DIG = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
@@ -115,34 +113,6 @@ def parse_matn():
     if cur_chapter is not None and chapter_intro:
         chapters[cur_chapter]['intro'] = chapter_intro
     return chapters, hadiths
-
-
-# ─── Charh formel (قطوف الرياحين) ────────────────────────────────────────
-def parse_charh():
-    lines = CHARH.read_text(encoding='utf-8').splitlines()
-    # commentaires linguistiques : « N - (وعن » / « N - (عن » (N global, « ه »=٥)
-    starts = {}   # gn -> line_index
-    for i, raw in enumerate(lines):
-        t = ndigits(raw.strip())
-        t = re.sub(r'^ه\s*[-–—]', '5 -', t)  # « ه » lu pour « ٥ »
-        m = re.match(r'^(\d{1,3})\s*[-–—]\s*\(\s*(وَعَنْ|وعن|عَنْ|عن)\b', t)
-        if m:
-            gn = int(m.group(1))
-            if gn not in starts and 1 <= gn <= 2000:
-                starts[gn] = i
-    gns = sorted(n for n in starts if 1 <= n <= 20)  # 16+ servent de bornes
-    result = {}
-    for k, gn in enumerate(gns):
-        if gn > 15:
-            continue
-        s = starts[gn]
-        e = starts[gns[k + 1]] if k + 1 < len(gns) else s + 400
-        result[gn] = '\n'.join(lines[s:e])
-    # hadith 1 : commentaire sans marqueur — depuis « ### باب الإخلاص » jusqu'au commentaire 2
-    if 2 in starts:
-        chap = next((i for i in range(starts[2]) if ndigits(lines[i].strip()).startswith('### باب')), 0)
-        result[1] = '\n'.join(lines[chap:starts[2]])
-    return result
 
 
 # ─── Oral (نزهة الطالبين) — mapping par marqueurs « الحديث N » ─────────────
@@ -337,7 +307,6 @@ def hadith_title(gn):
 
 def main():
     chapters, hadiths = parse_matn()
-    ling = parse_charh()
     oral = parse_oral(hadiths)
 
     lessons = []  # (filename, title, gn or None for intro)

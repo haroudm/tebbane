@@ -14,6 +14,8 @@ Hébergé sur **Cloudflare Pages**, déployé à l'adresse
 - **Aucune mention de `المكتبة الشاملة` / `Shamela`** ne doit apparaître dans le
   contenu publié (métadonnées, en-têtes, pieds de page). Le script
   `build_riyad_lot1.py` applique un filtre `strip_shamela` à cet effet.
+- **Aucune mention de `د. كمال الحوت` / `قطوف الرياحين`** dans le contenu publié
+  (l'ancienne approche `charh-riyad` a été supprimée).
 
 ---
 

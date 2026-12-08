@@ -139,16 +139,14 @@ def parse_charh():
     return result
 
 
-# ─── Oral (نزهة الطالبين) — mapping par phrases clés ──────────────────────
-# phrase clé d'un hadith = début du texte cité « ... » dans le matn
-def key_phrase(matn_text: str) -> str:
-    quotes = re.findall(r'"([^"]{10,})"', matn_text)
-    if not quotes:
-        quotes = re.findall(r'«([^»]{10,})»', matn_text)
-    if not quotes:
-        return match_norm(matn_text)[:40]
-    return match_norm(quotes[0])[:40]
-
+# ─── Oral (نزهة الطالبين) — mapping par marqueurs « الحديث N » ─────────────
+ORDINALS = {
+    'الأول': 1, 'الاول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5,
+    'السادس': 6, 'السابع': 7, 'الثامن': 8, 'التاسع': 9, 'العاشر': 10,
+    'الحادي عشر': 11, 'الثاني عشر': 12, 'الثالث عشر': 13, 'الرابع عشر': 14, 'الخامس عشر': 15,
+}
+ORDINAL_KEYS = sorted(ORDINALS, key=len, reverse=True)
+MARKER = re.compile(r'الحديث\s+(' + '|'.join(re.escape(k) for k in ORDINAL_KEYS) + r')')
 
 # affectation manuelle hadith -> épisode(s) (d'après l'analyse des transcriptions)
 ORAL_MAP = {
@@ -176,7 +174,6 @@ def clean_oral(text: str) -> str:
     text = re.sub(r'\[قراءة نص\]', '', text)
     text = re.sub(r'\[/قراءة نص\]', '', text)
     text = re.sub(r'\[.*?\]', '', text)  # tout marqueur résiduel
-    # normaliser espaces
     text = re.sub(r'\s+', ' ', text).strip()
     return text
 
@@ -199,35 +196,34 @@ def load_episode(n: int) -> str:
 
 
 def parse_oral(hadiths):
-    # index des épisodes en texte normalisé pour le repérage des phrases
     ep_text = {}
-    ep_norm = {}
+    ep_markers = {}  # n -> [(char_pos, gn)] triés
     for n in range(1, 11):
         t = load_episode(n)
         ep_text[n] = t
-        ep_norm[n] = match_norm(t)
+        ms = sorted((m.start(), ORDINALS[m.group(1)]) for m in MARKER.finditer(t))
+        ep_markers[n] = ms
 
     result = {}
     for gn in sorted(hadiths):
-        kp = key_phrase(hadiths[gn]['matn'])
-        eps = ORAL_MAP.get(gn, [])
         chunks = []
-        for n in eps:
-            if n not in ep_text:
-                continue
-            t = ep_text[n]
-            # découper à partir de la phrase clé si trouvée
-            norm = ep_norm[n]
-            idx = norm.find(kp) if kp else -1
-            if idx >= 0:
-                # position approximative dans le texte original (ratio)
-                ratio = len(norm) and (idx / len(norm)) or 0
-                cut = int(len(t) * ratio)
-                chunk = t[cut:]
-            else:
-                chunk = t
-            chunks.append(clean_oral(chunk))
-        result[gn] = '\n\n'.join(chunks)
+        for n in ORAL_MAP.get(gn, []):
+            t = ep_text.get(n, '')
+            ms = ep_markers.get(n, [])
+            # dernière occurrence du marqueur : l'intro peut citer le hadith,
+            # puis le sheikh le relit avant d'en donner le commentaire
+            segs = []
+            for i, (pos, mgn) in enumerate(ms):
+                if mgn == gn:
+                    end = ms[i + 1][0] if i + 1 < len(ms) else len(t)
+                    segs.append(t[pos:end])
+            seg = segs[-1] if segs else None
+            if seg is not None:
+                chunks.append(seg)
+            elif not ms:
+                # épisode de continuation (aucun marqueur) : tout l'épisode
+                chunks.append(t)
+        result[gn] = '\n\n'.join(clean_oral(c) for c in chunks if clean_oral(c))
     return result
 
 

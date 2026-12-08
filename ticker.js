@@ -14,26 +14,40 @@
     }).join('<span class="tick-sep">•</span>');
     // dupliqué pour une boucle continue
     track.innerHTML = seg + '<span class="tick-sep">•</span>' + seg;
-    // contrôle de vitesse : facteur 4 (1/4) à 16 (1/16) de la vitesse de base
-    var slider = document.getElementById('ticker-speed');
-    if (slider) {
-      var apply = function () {
-        track.style.animationDuration = (BASE * (+slider.value)) + 's';
-      };
-      apply();
-      slider.addEventListener('input', apply);
-    }
-    // pause au pointeur (souris ou tactile) pour rendre les liens cliquables
+    // défilement par scrollLeft (les liens restent cliquables — pas de transform)
     var ticker = track.parentElement;
-    if (ticker) {
-      var pause = function () { track.style.animationPlayState = 'paused'; };
-      var resume = function () {
-        if (!ticker.matches(':hover')) track.style.animationPlayState = '';
-      };
-      ticker.addEventListener('pointerdown', pause);
-      ticker.addEventListener('pointerup', function () { setTimeout(resume, 2500); });
-      ticker.addEventListener('pointercancel', resume);
-    }
+    if (!ticker) return;
+    var slider = document.getElementById('ticker-speed');
+    var pxPerSec = 0;
+    var applySpeed = function () {
+      var factor = slider ? (+slider.value) : 16;
+      pxPerSec = (track.scrollWidth / 2) / (BASE * factor);
+    };
+    applySpeed();
+    if (slider) slider.addEventListener('input', applySpeed);
+    // pause au survol / au pointeur (lecture + tap stable)
+    var paused = false;
+    ticker.addEventListener('mouseenter', function () { paused = true; });
+    ticker.addEventListener('mouseleave', function () { paused = false; });
+    ticker.addEventListener('pointerdown', function () { paused = true; });
+    ticker.addEventListener('pointerup', function () { setTimeout(function () { paused = false; }, 1200); });
+    ticker.addEventListener('pointercancel', function () { paused = false; });
+    // boucle scrollLeft
+    var last = performance.now();
+    var step = function (now) {
+      var dt = (now - last) / 1000;
+      last = now;
+      if (!paused) {
+        var half = track.scrollWidth / 2;
+        if (ticker.scrollLeft >= half) {
+          ticker.scrollLeft -= half;
+        } else {
+          ticker.scrollLeft += pxPerSec * dt;
+        }
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', build);

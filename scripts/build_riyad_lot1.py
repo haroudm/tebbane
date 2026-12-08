@@ -305,7 +305,7 @@ def lesson_html(gn, title, matn_html, oral_html, prev_href, next_href, chapter_a
 <div class="oral">{oral_html}</div>
 </section>
 </article>
-<footer>الرياض الصالحين — الإمام النووي · الشرح: الشيخ وليد السمامعة</footer>
+<footer>الرياض الصالحين — الإمام النووي · الشرح: الشيخ وليد</footer>
 </div>
 </body>
 </html>

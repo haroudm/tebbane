@@ -491,6 +491,7 @@ async function main() {
     const dx = ev.clientX - downX;
     downX = null;
     if (Math.abs(dx) < 40) return;
+    if (window.getSelection && window.getSelection().toString().length > 0) return;
     const cur = getState();
     const step = stepForMode(cur.mode);
     if (dx < 0) update({ page: cur.page + step });

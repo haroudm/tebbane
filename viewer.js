@@ -39,7 +39,7 @@ function setStoredDimLevel(level) {
 }
 
 const WPM_MIN = 100;
-const WPM_MAX = 3000;
+const WPM_MAX = 1000;
 const WPM_DEFAULT = 300;
 
 function clampWpm(n) {

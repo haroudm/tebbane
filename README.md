@@ -71,6 +71,8 @@ fichier soit autonome.
   l'écran en mode page unique / memorize).
 - **Fonte** : taille par défaut **28 px**, réglable via un **slider**
   (`min=16`, `max=60`, `step=1`) — le même contrôle que le mode memorize.
+- **Swipe** : ignoré lorsque du texte est sélectionné (`viewer.js`), afin
+  d'éviter un changement de page involontaire lors de la sélection d'un verset.
 - Versets en **Warsh** (pas de conversion depuis Hafs).
 
 ---
@@ -112,17 +114,34 @@ balises par verset quand une question en cite plusieurs).
 
 ---
 
-## 6. Déploiement
+## 6. Développement local & Déploiement
+
+### Lancer en local (avec URLs sans `.html`, comme sur Cloudflare Pages)
+
+```bash
+python3 -c '
+import http.server, os
+class H(http.server.SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        p = super().translate_path(path)
+        if (not os.path.exists(p) or (os.path.isdir(p) and not os.path.exists(os.path.join(p, "index.html")))) and os.path.isfile(p + ".html"):
+            return p + ".html"
+        return p
+http.server.ThreadingHTTPServer(("", 8788), H).serve_forever()
+'
+```
+
+Puis ouvrir `http://localhost:8788/` (ex. `http://localhost:8788/mushaf#p=1&mode=single`).
+
+### Déploiement
 
 ```bash
 # envoyer sur GitHub
 git push
 
-# déployer sur Cloudflare Pages (compte haroudm, projet tebbane)
-wrangler pages deploy /media/malek/DONNEES/pydev/tebbane --project-name tebbane
+# déployer sur Cloudflare Pages (depuis la racine du dépôt, compte haroudm)
+../geberlms/node_modules/.bin/wrangler pages deploy . --project-name tebbane
 ```
-
-`wrangler` : `/media/malek/DONNEES/pydev/geberlms/node_modules/.bin/wrangler`.
 
 ---
 

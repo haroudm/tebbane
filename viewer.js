@@ -38,6 +38,34 @@ function setStoredDimLevel(level) {
   } catch {}
 }
 
+const WPM_MIN = 100;
+const WPM_MAX = 3000;
+const WPM_DEFAULT = 300;
+
+function clampWpm(n) {
+  if (!Number.isFinite(n)) return WPM_DEFAULT;
+  return Math.max(WPM_MIN, Math.min(WPM_MAX, Math.trunc(n)));
+}
+
+function wpmToMs(wpm) {
+  return 60000 / clampWpm(wpm);
+}
+
+function getStoredWpm() {
+  try {
+    const v = localStorage.getItem("mushafVisualWpm");
+    return v == null ? WPM_DEFAULT : clampWpm(Number(v));
+  } catch {
+    return WPM_DEFAULT;
+  }
+}
+
+function setStoredWpm(wpm) {
+  try {
+    localStorage.setItem("mushafVisualWpm", String(clampWpm(wpm)));
+  } catch {}
+}
+
 function parseHash() {
   const raw = (location.hash || "").replace(/^#/, "");
   const qs = new URLSearchParams(raw);
@@ -94,7 +122,19 @@ function tokenizeLine(line) {
   return tokens;
 }
 
-function lineToHtmlLongest(line, dimColor) {
+function stripDiacritics(s) {
+  return s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "");
+}
+
+function isSurahHeaderOrBasmala(line) {
+  const raw = line.trim();
+  if (!raw) return true;
+  if (raw.startsWith("سُورَةُ ") && !/[\u0660-\u0669]/.test(raw)) return true;
+  if (stripDiacritics(raw) === "بسم الله الرحمن الرحيم") return true;
+  return false;
+}
+
+function lineToHtmlLongest(line, dimColor, markVerseWords = false) {
   if (!line.length) return "&nbsp;";
   const tokens = tokenizeLine(line);
   const strong = new Set(
@@ -110,9 +150,11 @@ function lineToHtmlLongest(line, dimColor) {
   for (let idx = 0; idx < tokens.length; idx++) {
     const t = tokens[idx];
     out += escapeHtml(line.slice(pos, t.start));
-    const color = strong.has(idx) ? "#000" : dimColor;
-    const cls = strong.has(idx) ? "" : ' class="w-dim"';
-    out += `<span${cls} style="color:${color}">${escapeHtml(line.slice(t.start, t.end))}</span>`;
+    const isStrong = strong.has(idx);
+    const color = isStrong ? "#000" : dimColor;
+    const cls = isStrong ? "" : ' class="w-dim"';
+    const vw = (markVerseWords && t.letters > 0) ? ' data-vw="1"' : "";
+    out += `<span${cls}${vw} style="color:${color}">${escapeHtml(line.slice(t.start, t.end))}</span>`;
     pos = t.end;
   }
   out += escapeHtml(line.slice(pos));
@@ -124,7 +166,8 @@ function linesToHtmlLongest(pageObj, dimColor) {
   const out = [];
   for (let k = 1; k <= 15; k++) {
     const t = pageObj[`line${k}`] ? String(pageObj[`line${k}`]) : "";
-    out.push(lineToHtmlLongest(t, dimColor));
+    const markVerseWords = !isSurahHeaderOrBasmala(t);
+    out.push(lineToHtmlLongest(t, dimColor, markVerseWords));
   }
   return out.join("<br>");
 }
@@ -266,6 +309,10 @@ async function main() {
   const dimWrap = byId("dimWrap");
   const dimRange = document.getElementById("dimRange");
   const dimValue = document.getElementById("dimValue");
+  const visualBtn = document.getElementById("visualBtn");
+  const wpmWrap = document.getElementById("wpmWrap");
+  const wpmRange = document.getElementById("wpmRange");
+  const wpmValue = document.getElementById("wpmValue");
   const tafseerLink = document.getElementById("tafseerLink");
 
   let pages;
@@ -314,12 +361,80 @@ async function main() {
     return null;
   }
 
+  let visualWpm = getStoredWpm();
+  let visualActive = false;
+  let visualTimer = null;
+  let visualIdx = -1;
+  let visualPage = null;
+  let visualWords = [];
+
+  function getVisualStepMs() {
+    return wpmToMs(visualWpm);
+  }
+
+  function syncVisualButton() {
+    if (!visualBtn) return;
+    visualBtn.classList.toggle("active", visualActive);
+    visualBtn.setAttribute("aria-pressed", visualActive ? "true" : "false");
+  }
+
+  function clearVisualHighlight() {
+    for (const el of document.querySelectorAll("#rightText .w-visual")) {
+      el.classList.remove("w-visual");
+    }
+  }
+
+  function stopVisual() {
+    if (visualTimer != null) {
+      clearTimeout(visualTimer);
+      visualTimer = null;
+    }
+    visualActive = false;
+    visualIdx = -1;
+    visualPage = null;
+    visualWords = [];
+    clearVisualHighlight();
+    syncVisualButton();
+  }
+
+  function stepVisual() {
+    visualTimer = null;
+    if (!visualActive) return;
+    if (visualIdx >= 0 && visualIdx < visualWords.length) {
+      visualWords[visualIdx].classList.remove("w-visual");
+    }
+    visualIdx += 1;
+    if (visualIdx >= visualWords.length) {
+      stopVisual();
+      return;
+    }
+    visualWords[visualIdx].classList.add("w-visual");
+    visualTimer = setTimeout(stepVisual, getVisualStepMs());
+  }
+
+  function startVisual(page) {
+    stopVisual();
+    const words = Array.from(document.querySelectorAll("#rightText [data-vw]"));
+    if (!words.length) return;
+    visualActive = true;
+    visualPage = page;
+    visualWords = words;
+    visualIdx = 0;
+    visualWords[0].classList.add("w-visual");
+    syncVisualButton();
+    visualTimer = setTimeout(stepVisual, getVisualStepMs());
+  }
+
   function applyState(next) {
     const page = clampPage(next.page);
     const mode = next.mode === "spread" ? "spread" : next.mode === "memorize" ? "memorize" : "single";
     const normalizedPage = normalizePageForMode(mode, page);
     pageInput.value = String(normalizedPage);
     modeSelect.value = mode;
+
+    if (visualActive && (mode !== "memorize" || normalizedPage !== visualPage)) {
+      stopVisual();
+    }
 
     const dimLevel = mode === "memorize"
       ? (next.dim != null ? clampDimLevel(next.dim) : getStoredDimLevel())
@@ -328,6 +443,15 @@ async function main() {
 
     if (mode === "spread") renderSpread(pages, normalizedPage, dimColor);
     else renderSingle(pages, normalizedPage, dimColor);
+
+    if (visualActive && mode === "memorize" && normalizedPage === visualPage) {
+      visualWords = Array.from(document.querySelectorAll("#rightText [data-vw]"));
+      if (visualIdx >= 0 && visualIdx < visualWords.length) {
+        visualWords[visualIdx].classList.add("w-visual");
+      } else {
+        stopVisual();
+      }
+    }
 
     const suraNo = currentSuraNoForPage(normalizedPage);
     if (suraNo != null) suraSelect.value = String(suraNo);
@@ -344,6 +468,13 @@ async function main() {
       document.body.classList.add("memorize-mode");
       fontSizeWrap.classList.add("visible");
       dimWrap.classList.add("visible");
+      if (visualBtn) {
+        visualBtn.classList.add("visible");
+        syncVisualButton();
+      }
+      if (wpmWrap) wpmWrap.classList.add("visible");
+      if (wpmRange) wpmRange.value = String(visualWpm);
+      if (wpmValue) wpmValue.textContent = `${visualWpm} ك/د`;
       const fs = next.fs != null ? clampFontSizePx(next.fs) : getStoredFontSize();
       fontSize.value = String(fs);
       fontSizeValue.textContent = `${fs}px`;
@@ -356,6 +487,8 @@ async function main() {
       document.body.classList.remove("memorize-mode");
       fontSizeWrap.classList.add("visible");
       dimWrap.classList.remove("visible");
+      if (visualBtn) visualBtn.classList.remove("visible");
+      if (wpmWrap) wpmWrap.classList.remove("visible");
       if (dimValue) dimValue.textContent = "";
       const fs = next.fs != null ? clampFontSizePx(next.fs) : getStoredFontSize();
       fontSize.value = String(fs);
@@ -366,6 +499,8 @@ async function main() {
       document.body.classList.remove("memorize-mode");
       fontSizeWrap.classList.remove("visible");
       dimWrap.classList.remove("visible");
+      if (visualBtn) visualBtn.classList.remove("visible");
+      if (wpmWrap) wpmWrap.classList.remove("visible");
       fontSizeValue.textContent = "";
       if (dimValue) dimValue.textContent = "";
       for (const el of document.querySelectorAll(".mushaf")) el.style.removeProperty("font-size");
@@ -431,6 +566,30 @@ async function main() {
       for (const el of document.querySelectorAll(".mushaf .w-dim")) el.style.color = color;
       if (cur.mode === "memorize") {
         setHash({ page: cur.page, mode: cur.mode, fs: clampFontSizePx(Number(fontSize.value)), dim: level });
+      }
+    });
+  }
+
+  if (visualBtn) {
+    visualBtn.addEventListener("click", () => {
+      const cur = getState();
+      if (cur.mode !== "memorize") return;
+      if (visualActive) {
+        stopVisual();
+      } else {
+        startVisual(normalizePageForMode(cur.mode, clampPage(cur.page)));
+      }
+    });
+  }
+
+  if (wpmRange) {
+    wpmRange.addEventListener("input", () => {
+      visualWpm = clampWpm(Number(wpmRange.value));
+      if (wpmValue) wpmValue.textContent = `${visualWpm} ك/د`;
+      setStoredWpm(visualWpm);
+      if (visualActive) {
+        if (visualTimer != null) clearTimeout(visualTimer);
+        visualTimer = setTimeout(stepVisual, getVisualStepMs());
       }
     });
   }
